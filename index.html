@@ -1,0 +1,1594 @@
+<!DOCTYPE html>
+<html lang="ms">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Genius Cilik - Ebook Digital untuk Anak-Anak</title>
+    <script
+      src="https://kit.fontawesome.com/a62dd69ab2.js"
+      crossorigin="anonymous"
+    ></script>
+
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Font yang sesuai untuk anak-anak -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Piedra&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Lilita+One&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Boldonse&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Konfigurasi Tailwind tambahan -->
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              purple: {
+                50: "#f5f3ff",
+                100: "#ede9fe",
+                200: "#ddd6fe",
+                300: "#c4b5fd",
+                400: "#a78bfa",
+                500: "#8b5cf6",
+                600: "#7c3aed",
+                700: "#6d28d9",
+                800: "#5b21b6",
+                900: "#4c1d95",
+              },
+            },
+          },
+        },
+      };
+    </script>
+    <!-- Meta Pixel Code -->
+    <!-- Meta Pixel Code -->
+    <script>
+      !(function (f, b, e, v, n, t, s) {
+        if (f.fbq) return;
+        n = f.fbq = function () {
+          n.callMethod
+            ? n.callMethod.apply(n, arguments)
+            : n.queue.push(arguments);
+        };
+        if (!f._fbq) f._fbq = n;
+        n.push = n;
+        n.loaded = !0;
+        n.version = "2.0";
+        n.queue = [];
+        t = b.createElement(e);
+        t.async = !0;
+        t.src = v;
+        s = b.getElementsByTagName(e)[0];
+        s.parentNode.insertBefore(t, s);
+      })(
+        window,
+        document,
+        "script",
+        "https://connect.facebook.net/en_US/fbevents.js"
+      );
+      fbq("init", "2059480467905195");
+      fbq("track", "PageView");
+    </script>
+    <noscript
+      ><img
+        height="1"
+        width="1"
+        style="display: none"
+        src="https://www.facebook.com/tr?id=2059480467905195&ev=PageView&noscript=1"
+    /></noscript>
+    <!-- End Meta Pixel Code -->
+    <!-- End Meta Pixel Code -->
+  </head>
+  <body>
+    <div
+      id="app"
+      class="min-h-screen bg-gradient-to-b from-purple-50 to-blue-50 overflow-hidden"
+    >
+      <!-- Elemen dekoratif animasi -->
+      <div
+        class="fixed -top-20 -left-20 w-40 h-40 bg-yellow-200 rounded-full opacity-30 animate-spin-slow"
+      ></div>
+      <div
+        class="fixed top-1/4 -right-16 w-32 h-32 bg-blue-200 rounded-full opacity-30 animate-float"
+      ></div>
+      <div
+        class="fixed bottom-1/3 -left-10 w-24 h-24 bg-pink-200 rounded-full opacity-30 animate-bounce-slow"
+      ></div>
+      <div
+        class="fixed -bottom-16 right-10 w-36 h-36 bg-green-200 rounded-full opacity-30 animate-pulse-scale"
+      ></div>
+
+      <!-- Navbar with rounded pill design -->
+      <nav class="container mx-auto px-4 py-4 relative z-10">
+        <div
+          class="bg-white rounded-full shadow-lg py-3 px-6 flex items-center justify-between"
+        >
+          <div class="flex items-center gap-2">
+            <i
+              data-lucide="book-open"
+              class="h-8 w-8 text-purple-600 animate-wiggle"
+            ></i>
+            <span class="font-bold text-xl text-purple-600">Genius Cilik</span>
+          </div>
+          <div class="hidden md:flex space-x-1">
+            <button
+              class="px-4 py-2 rounded-full text-sm font-medium transition-colors bg-purple-600 text-white btn-pop"
+            >
+              Utama
+            </button>
+            <button
+              class="px-4 py-2 rounded-full text-sm font-medium transition-colors hover:bg-purple-100 text-gray-700 btn-pop"
+            >
+              <a href="#kami"> Buku </a>
+            </button>
+            <button
+              class="px-4 py-2 rounded-full text-sm font-medium transition-colors hover:bg-purple-100 text-gray-700 btn-pop"
+            >
+              Tentang Kami
+            </button>
+          </div>
+          <button
+            class="bg-yellow-400 hover:bg-yellow-500 text-purple-900 rounded-full px-3 sm:px-5 py-2 font-bold text-sm flex items-center gap-2 transition-all btn-pop"
+          >
+            <a href="#kami" class="flex gap-2">
+              <i data-lucide="shopping-cart" class="h-4 w-4"></i>
+              <span class="hidden sm:inline">Beli Sekarang</span></a
+            >
+          </button>
+        </div>
+      </nav>
+
+      <!-- Hero Section -->
+      <section class="container mx-auto px-4 py-12 md:py-20 fade-in">
+        <div class="flex flex-col md:flex-row items-center gap-8">
+          <div class="md:w-1/2 space-y-6">
+            <div
+              class="inline-block bg-yellow-200 text-yellow-800 px-4 py-1 rounded-full font-medium text-sm animate-pulse-scale"
+            >
+              Edisi Terbaru!
+            </div>
+            <h1
+              class="text-4xl md:text-5xl lg:text-6xl font-regular text-pink-600 leading-tight animate__animated animate__lightSpeedInRight"
+            >
+              Buat Buku Digital & Interaktif Game
+            </h1>
+            <span
+              class="text-4xl md:text-5xl lg:text-6xl font-regular text-purple-900 leading-tight animate__animated animate__lightSpeedInRight"
+              style="font-family: 'Lilita One', sans-serif"
+              >Hari ini !,
+            </span>
+            <br />
+
+            <p
+              class="text-2xl font-bold text-purple-600 animate__animated animate__bounceInDown"
+            >
+              Jana Income Dengan Hanya Buat Sendiri Produk Digital Dengan AI &
+              Canva, Lengkap Dengan Template!
+            </p>
+            <div class="flex flex-wrap gap-4">
+              <button
+                class="bg-purple-600 hover:bg-purple-700 text-white rounded-full px-8 py-3 font-bold text-lg flex items-center gap-2 shadow-lg btn-pop"
+              >
+                <a href="#kami">Lihat Koleksi</a>
+                <i data-lucide="chevron-right" class="h-5 w-5"></i>
+              </button>
+              <button
+                class="bg-white hover:bg-gray-100 text-purple-600 border-2 border-purple-600 rounded-full px-8 py-3 font-bold text-lg shadow-lg btn-pop"
+              >
+                <a href="/demo.html">Lihat Demo</a>
+              </button>
+            </div>
+          </div>
+          <div class="md:w-1/2 relative">
+            <div
+              class="absolute -top-6 -left-6 w-24 h-24 bg-yellow-300 rounded-full opacity-50 animate-pulse-scale"
+            ></div>
+            <div
+              class="absolute -bottom-6 -right-6 w-32 h-32 bg-blue-300 rounded-full opacity-50 animate-float"
+            ></div>
+            <img
+              src="/img/page depan-01.png"
+              alt="Anak-anak membaca buku digital"
+              class="relative z-10 rounded-2xl shadow-xl transform rotate-2 border-8 border-white animate-wiggle"
+            />
+          </div>
+        </div>
+      </section>
+      <!-- marquee -->
+      <div class="overflow-hidden relative w-full p-4 bg-yellow-300 p-1">
+        <div
+          class="marquee text-sm text-center text-gray-700 whitespace-nowrap"
+        >
+          <span class="mr-10 space-x-4 font-bold">
+            Khas nak belajar buat buku digital dan jual semula
+          </span>
+        </div>
+      </div>
+      <!-- sale -->
+      <div
+        class="sale grid grid-cols-1 gap-8 max-w-5xl mx-auto mt-5 mb-6 justify-center text-center items-center"
+      >
+        <h1
+          class="font-regular text-5xl text-fuchsia-600 animate-bounce-medium"
+        >
+          Promosi Untuk 100 Orang Terawal !
+        </h1>
+        <div class="harga text-4xl text-gray-600 line-through animate-wigglex">
+          <h1>Harga Asal: RM99</h1>
+        </div>
+        <div
+          class="card items-center text-center justify-center grid grid-col-1"
+        >
+          <div
+            class="flip-container bg-indigo-200 max-w-sm p-6 rounded-xl border-b-8 border-indigo-200 shadow-indigo-600 shadow-md hover:bg-indigo-300 border-indigo-400"
+          >
+            <div class="flipper">
+              <div
+                class="front line-through text-red-500"
+                style="font-family: 'Lilita One', sans-serif"
+              >
+                RM99
+              </div>
+              <div
+                class="back text-white"
+                style="font-family: 'Lilita One', sans-serif"
+              >
+                RM39
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div
+        class="grid grid-cols-1 md:grid-col-2 gap-8 max-w-5xl mx-auto mt-5 mb-6 justify-center"
+      >
+        <div
+          class="bg-gradient-to-br from-pink-500 to-orange-400 rounded-3xl overflow-hidden shadow-lg card-hover"
+        >
+          <div class="relative">
+            <div
+              class="absolute top-4 left-4 bg-yellow-400 text-purple-900 px-4 py-1 rounded-full font-bold text-sm z-10 animate-pulse-scale"
+            >
+              Terlaris!
+            </div>
+            <img
+              src="/img/thumbnailbasic-02.png"
+              alt="Petualangan di Hutan Ajaib"
+              class="w-full h-64 object-cover card-image"
+            />
+          </div>
+          <div
+            class="p-6 bg-white rounded-t-3xl -mt-6 relative z-10 card-content"
+          >
+            <div class="flex justify-between items-start mb-4">
+              <h3 class="text-2xl font-bold text-purple-900">Genius Cilik</h3>
+              <div
+                class="bg-purple-100 text-purple-600 px-3 py-1 rounded-full font-bold animate-wiggle"
+              >
+                RM39.99
+              </div>
+            </div>
+
+            <p class="text-purple-600 mb-6 text-warp">
+              <span class=""
+                ><i class="fa-solid fa-circle-check"></i> 30 Ebook dalam Format
+                PDF & Canva (boleh Edit)</span
+              >
+              <br />
+              <span class=""
+                ><i class="fa-solid fa-circle-check"></i> Permainan Interaktif
+                boleh install di PC/Smartphone</span
+              >
+              <br />
+
+              <span class="text-purple-600"
+                ><i class="fa-solid fa-circle-check"></i> Jual Semula Ebook
+              </span>
+              <br />
+              <span class="text-purple-600"
+                ><i class="fa-solid fa-circle-check"></i> Free Prompt Generate
+                Image
+              </span>
+              <br />
+              <span class="text-purple-600"
+                ><i class="fa-solid fa-circle-check"></i> Tutorial Set
+              </span>
+              <br />
+
+              <span class="text-purple-600"
+                ><i class="fa-solid fa-circle-check"></i> 3 Website Template
+              </span>
+              <br />
+              <span class="text-red-400"
+                ><i class="fa-solid fa-circle-xmark text-red-400"></i>
+                Dapat kemas kini
+              </span>
+              <br />
+            </p>
+            <div class="flex flex-wrap gap-2 mb-6">
+              <span
+                class="bg-green-100 text-green-600 px-3 py-1 rounded-full text-sm"
+                >Permainan Interaktif</span
+              >
+              <span
+                class="bg-purple-100 text-purple-600 px-3 py-1 rounded-full text-sm"
+                >30 Ebook</span
+              >
+              <span
+                class="bg-cyan-100 text-cyan-600 px-3 py-1 rounded-full text-sm"
+                >Jom Belajar</span
+              >
+              <span
+                class="bg-yellow-100 text-yellow-600 px-3 py-1 rounded-full text-sm"
+                >Buku Cerita Kanak-kanak</span
+              >
+              <span
+                class="bg-rose-100 text-rose-600 px-3 py-1 rounded-full text-sm"
+                >Buku Mewarna</span
+              >
+              <span
+                class="bg-violet-100 text-violet-600 px-3 py-1 rounded-full text-sm"
+                >Busy Book</span
+              >
+              <span
+                class="bg-gray-100 text-gray-600 px-3 py-1 rounded-full text-sm"
+                >Flash Card</span
+              >
+            </div>
+            <button
+              class="w-full bg-gradient-to-r from-pink-500 to-orange-400 text-white rounded-full py-3 font-bold text-lg shadow-lg hover:shadow-xl transition-shadow btn-pop"
+            >
+              <a href="#kami">Beli Sekarang</a>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- modul video -->
+      <section
+        class="bg-gradient-to-b from-purple-50 to-blue-50 py-16 text-white relative overflow-hidden object-cover card-image"
+      >
+        <!-- Elemen dekoratif -->
+        <div
+          class="absolute top-0 left-1/4 w-20 h-20 bg-yellow-300 opacity-20 rounded-full animate-float"
+        ></div>
+        <div
+          class="absolute bottom-0 right-1/3 w-16 h-16 bg-pink-300 opacity-20 rounded-full animate-bounce-slow"
+        ></div>
+
+        <div class="container mx-auto px-4 relative z-10">
+          <div class="text-center mb-12 fade-in">
+            <h2
+              class="text-2xl md:text-4xl font-regular mb-4 animate-bounce-medium text-purple-900"
+            >
+              Modul Praktikal Step By Step Cara Buat Buku & Interaktif Game
+              Hanya Guna AI Boleh Dijual Semula! Buat Sale Di Website Sahaja
+            </h2>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-1 gap-8">
+            <div class="grid-cols-1 text-center">
+              <div
+                class="flex items-center text-center justify-center gap-2 bg-white text-black rounded-lg w-full p-2 shadow-lg shadow-purple-300 space-x-2"
+              >
+                <i
+                  data-lucide="circle-check"
+                  class="h-8 w-8 text-white animate-wiggle bg-purple-900 rounded-full"
+                ></i>
+                <span class="font-bold text-lg">Modul Video</span>
+              </div>
+            </div>
+            <div class="grid-cols-1 text-center">
+              <div
+                class="flex items-center text-center justify-center gap-2 bg-white text-black rounded-lg w-full p-2 shadow-lg shadow-purple-300 space-x-2"
+              >
+                <i
+                  data-lucide="circle-check"
+                  class="h-8 w-8 text-white animate-wiggle bg-purple-900 rounded-full"
+                ></i>
+                <span class="font-bold text-lg">Siap Template Canva</span>
+              </div>
+            </div>
+            <div class="grid-cols-1 text-center">
+              <div
+                class="flex items-center text-center justify-center gap-2 bg-white text-black rounded-lg w-full p-2 shadow-lg shadow-purple-300 space-x-2"
+              >
+                <i
+                  data-lucide="circle-check"
+                  class="h-8 w-8 text-white animate-wiggle bg-purple-900 rounded-full"
+                ></i>
+                <span class="font-bold text-lg"
+                  >Buat Buku Aktiviti,<br />Buku Cerita Kanak-kanak
+                  <br />Interaktif Game</span
+                >
+              </div>
+            </div>
+
+            <!-- <div
+            class="bg-gray-600 backdrop-blur-sm rounded-xl p-3 text-center hover:transform btn-pop"
+          >
+            <img
+              src="/img/1.PNG"
+              alt=""
+              class="w-full h-64 object-cover card-image"
+            />
+            <div
+              class="bg-blue-400 text-purple-900 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4 mt-3 animate-bounce-slow"
+            >
+              <i data-lucide="gamepad-2" class="h-8 w-8 text-white"></i>
+            </div>
+            <h3 class="text-xl font-bold mb-2">Permainan Interaktif</h3>
+            <p class="text-blue-100">
+              Lebih dari 10+ permainan interaktif dan aktiviti yang membantu
+              pembelajaran yang boleh di install pada
+              <strong class="text-white font-bold">SmartPhone & PC</strong>
+            </p>
+            <button
+              class="bg-white hover:bg-gray-100 text-purple-600 mt-3 mb-3 border-2 border-purple-600 rounded-full px-8 py-3 font-bold text-lg shadow-lg btn-pop"
+            >
+              <a href="/demo.html">Lihat Demo</a>
+            </button>
+          </div> -->
+
+            <!-- <div
+            class="bg-gray-600 backdrop-blur-sm rounded-xl p-3 text-center hover:transform btn-pop"
+          >
+            <img
+              src="/img/2.PNG"
+              alt=""
+              class="w-full h-64 object-cover card-image"
+            />
+            <div
+              class="bg-green-400 text-purple-900 w-16 h-16 rounded-full mt-3 flex items-center justify-center mx-auto mb-4 animate-float"
+            >
+              <i data-lucide="book-open" class="h-8 w-8 text-white"></i>
+            </div>
+            <h3 class="text-xl font-bold mb-2">Buku Cerita Ai</h3>
+            <p class="text-blue-100">
+              Buku cerita AI interaktif dengan ilustrasi menarik & jalan
+              cerita mendidik,Boleh digunakan untuk bahan bacaan dan <br />
+              <strong class="font-bold text-white">Dijual Semula</strong>
+            </p>
+            <button
+              class="bg-white hover:bg-gray-100 text-purple-600 mt-3 mb-3 border-2 border-purple-600 rounded-full px-8 py-3 font-bold text-lg shadow-lg btn-pop"
+            >
+              <a href="/demo.html">Lihat Demo</a>
+            </button>
+          </div> -->
+
+            <!-- <div
+            class="bg-gray-600 backdrop-blur-sm rounded-xl p-3 text-center hover:transform btn-pop"
+          >
+            <img
+              src="/img/Untitled design.png"
+              alt=""
+              class="w-full h-64 object-cover card-image"
+            />
+            <div
+              class="bg-pink-400 text-purple-900 w-16 h-16 rounded-full flex items-center mt-3 justify-center mx-auto mb-4 animate-pulse-scale"
+            >
+              <i data-lucide="graduation-cap" class="h-8 w-8 text-white"></i>
+            </div>
+            <h3 class="text-xl font-bold mb-2">Buku Aktiviti</h3>
+            <p class="text-blue-100">
+              Buku aktiviti interaktif seperti
+              <strong class="font-bold text-white">
+                Busy Book, Flashcard, Jom Belajar & Buku Mewarna!</strong
+              >
+              oleh digunakan untuk bahan bacaan Printable,
+              <strong class="font-bold text-white">Dijual Semula</strong>
+            </p>
+            <button
+              class="bg-white hover:bg-gray-100 text-purple-600 mt-3 mb-3 border-2 border-purple-600 rounded-full px-8 py-3 font-bold text-lg shadow-lg btn-pop"
+            >
+              <a href="/demo.html">Lihat Demo</a>
+            </button>
+          </div> -->
+          </div>
+        </div>
+      </section>
+
+      <!-- Information Section -->
+      <section
+        class="bg-gradient-to-r from-blue-500 to-purple-600 py-16 text-white relative overflow-hidden"
+      >
+        <!-- Elemen dekoratif -->
+        <div
+          class="absolute top-0 left-1/4 w-20 h-20 bg-yellow-300 opacity-20 rounded-full animate-float"
+        ></div>
+        <div
+          class="absolute bottom-0 right-1/3 w-16 h-16 bg-pink-300 opacity-20 rounded-full animate-bounce-slow"
+        ></div>
+
+        <div class="container mx-auto px-4 relative z-10">
+          <div class="text-center mb-12 fade-in">
+            <h2
+              class="text-3xl md:text-4xl text-yellow-400 font-bold mb-4 animate-bounce-medium"
+            >
+              Mengapa Ebook Ini Istimewa?
+            </h2>
+            <p class="text-xl text-yellow-400 max-w-3xl mx-auto font-bold">
+              Hanya Perlu Prompt & Generate Idea Ikut Kita Nak,Semuanya Pakai AI
+              Sahaja
+            </p>
+            <div
+              class="font-bold bg-white rounded-lg text-purple-900 p-2 mt-2 border-4 border-dashed border-purple-900 animate-pulse-scale shadow-lg shadow-purple-900 gap-2"
+            >
+              Total Semua Produk ini <br />
+              <span class="text-2xl font-bold text-red-500">RM900</span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div
+              class="bg-white/25 backdrop-blur-sm rounded-xl p-3 text-center hover:transform btn-pop"
+            >
+              <img
+                src="/img/1.PNG"
+                alt=""
+                class="w-full h-64 object-cover card-image"
+              />
+              <div
+                class="bg-yellow-400 text-purple-900 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4 mt-3 animate-bounce-slow"
+              >
+                <i data-lucide="gamepad-2" class="h-8 w-8"></i>
+              </div>
+              <h3 class="text-xl font-bold mb-2">Permainan Interaktif</h3>
+              <p class="text-blue-100">
+                Lebih dari 10+ permainan interaktif dan aktiviti yang membantu
+                pembelajaran yang boleh di install pada
+                <strong class="text-white font-bold">SmartPhone & PC</strong>
+              </p>
+              <button
+                class="bg-white hover:bg-gray-100 text-purple-600 mt-3 mb-3 border-2 border-purple-600 rounded-full px-8 py-3 font-bold text-lg shadow-lg btn-pop"
+              >
+                <a href="/demo.html">Lihat Demo</a>
+              </button>
+            </div>
+
+            <div
+              class="bg-white/25 backdrop-blur-sm rounded-xl p-3 text-center hover:transform btn-pop"
+            >
+              <img
+                src="/img/2.PNG"
+                alt=""
+                class="w-full h-64 object-cover card-image"
+              />
+              <div
+                class="bg-green-400 text-purple-900 w-16 h-16 rounded-full mt-3 flex items-center justify-center mx-auto mb-4 animate-float"
+              >
+                <i data-lucide="book-open" class="h-8 w-8"></i>
+              </div>
+              <h3 class="text-xl font-bold mb-2">Buku Cerita Ai</h3>
+              <p class="text-blue-100">
+                Buku cerita AI interaktif dengan ilustrasi menarik & jalan
+                cerita mendidik,Boleh digunakan untuk bahan bacaan dan <br />
+                <strong class="font-bold text-white">Dijual Semula</strong>
+              </p>
+              <button
+                class="bg-white hover:bg-gray-100 text-purple-600 mt-3 mb-3 border-2 border-purple-600 rounded-full px-8 py-3 font-bold text-lg shadow-lg btn-pop"
+              >
+                <a href="/demo.html">Lihat Demo</a>
+              </button>
+            </div>
+
+            <div
+              class="bg-white/25 backdrop-blur-sm rounded-xl p-3 text-center hover:transform btn-pop"
+            >
+              <img
+                src="/img/Untitled design.png"
+                alt=""
+                class="w-full h-64 object-cover card-image"
+              />
+              <div
+                class="bg-pink-400 text-purple-900 w-16 h-16 rounded-full flex items-center mt-3 justify-center mx-auto mb-4 animate-pulse-scale"
+              >
+                <i data-lucide="graduation-cap" class="h-8 w-8"></i>
+              </div>
+              <h3 class="text-xl font-bold mb-2">Buku Aktiviti</h3>
+              <p class="text-blue-100">
+                Buku aktiviti interaktif seperti
+                <strong class="font-bold text-white">
+                  Busy Book, Flashcard, Jom Belajar & Buku Mewarna!</strong
+                >
+                oleh digunakan untuk bahan bacaan Printable,
+                <strong class="font-bold text-white">Dijual Semula</strong>
+              </p>
+              <button
+                class="bg-white hover:bg-gray-100 text-purple-600 mt-3 mb-3 border-2 border-purple-600 rounded-full px-8 py-3 font-bold text-lg shadow-lg btn-pop"
+              >
+                <a href="/demo.html">Lihat Demo</a>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Kenapa Section -->
+      <!-- modul video -->
+      <section
+        class="bg-gradient-to-b from-purple-50 to-blue-50 py-16 text-white relative overflow-hidden object-cover card-image"
+      >
+        <!-- Elemen dekoratif -->
+        <div
+          class="absolute top-0 left-1/4 w-20 h-20 bg-yellow-300 opacity-20 rounded-full animate-float"
+        ></div>
+        <div
+          class="absolute bottom-0 right-1/3 w-16 h-16 bg-pink-300 opacity-20 rounded-full animate-bounce-slow"
+        ></div>
+
+        <div class="container mx-auto px-4 relative z-10">
+          <div class="text-center mb-12 fade-in">
+            <h2
+              class="text-4xl md:text-4xl font-regular mb-4 animate-bounce-medium text-pink-600"
+            >
+              Hanya Menjual Sahaja Buku Digital Ini
+            </h2>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-1 gap-8">
+            <div class="grid-cols-1 text-center">
+              <div
+                class="bg-yellow-400 backdrop-blur-sm rounded-xl p-3 text-center shadow-md shadow-gray/100 hover:transform btn-pop"
+              >
+                <img
+                  src="/img/hasil-01.jpg"
+                  alt=""
+                  class="w-full h-full md:w-full h-64 xl: w-full h-64 object-cover card-image"
+                />
+                <p class="font-bold text-xl mt-2 text-black">
+                  Ini Hasil Bulan Lepas Hanya Buat Buku Digital Sahaja
+                </p>
+              </div>
+            </div>
+
+            <!-- <div
+          class="bg-gray-600 backdrop-blur-sm rounded-xl p-3 text-center hover:transform btn-pop"
+        >
+          <img
+            src="/img/1.PNG"
+            alt=""
+            class="w-full h-64 object-cover card-image"
+          />
+          <div
+            class="bg-blue-400 text-purple-900 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4 mt-3 animate-bounce-slow"
+          >
+            <i data-lucide="gamepad-2" class="h-8 w-8 text-white"></i>
+          </div>
+          <h3 class="text-xl font-bold mb-2">Permainan Interaktif</h3>
+          <p class="text-blue-100">
+            Lebih dari 10+ permainan interaktif dan aktiviti yang membantu
+            pembelajaran yang boleh di install pada
+            <strong class="text-white font-bold">SmartPhone & PC</strong>
+          </p>
+          <button
+            class="bg-white hover:bg-gray-100 text-purple-600 mt-3 mb-3 border-2 border-purple-600 rounded-full px-8 py-3 font-bold text-lg shadow-lg btn-pop"
+          >
+            <a href="/demo.html">Lihat Demo</a>
+          </button>
+        </div> -->
+
+            <!-- <div
+          class="bg-gray-600 backdrop-blur-sm rounded-xl p-3 text-center hover:transform btn-pop"
+        >
+          <img
+            src="/img/2.PNG"
+            alt=""
+            class="w-full h-64 object-cover card-image"
+          />
+          <div
+            class="bg-green-400 text-purple-900 w-16 h-16 rounded-full mt-3 flex items-center justify-center mx-auto mb-4 animate-float"
+          >
+            <i data-lucide="book-open" class="h-8 w-8 text-white"></i>
+          </div>
+          <h3 class="text-xl font-bold mb-2">Buku Cerita Ai</h3>
+          <p class="text-blue-100">
+            Buku cerita AI interaktif dengan ilustrasi menarik & jalan
+            cerita mendidik,Boleh digunakan untuk bahan bacaan dan <br />
+            <strong class="font-bold text-white">Dijual Semula</strong>
+          </p>
+          <button
+            class="bg-white hover:bg-gray-100 text-purple-600 mt-3 mb-3 border-2 border-purple-600 rounded-full px-8 py-3 font-bold text-lg shadow-lg btn-pop"
+          >
+            <a href="/demo.html">Lihat Demo</a>
+          </button>
+        </div> -->
+
+            <!-- <div
+          class="bg-gray-600 backdrop-blur-sm rounded-xl p-3 text-center hover:transform btn-pop"
+        >
+          <img
+            src="/img/Untitled design.png"
+            alt=""
+            class="w-full h-64 object-cover card-image"
+          />
+          <div
+            class="bg-pink-400 text-purple-900 w-16 h-16 rounded-full flex items-center mt-3 justify-center mx-auto mb-4 animate-pulse-scale"
+          >
+            <i data-lucide="graduation-cap" class="h-8 w-8 text-white"></i>
+          </div>
+          <h3 class="text-xl font-bold mb-2">Buku Aktiviti</h3>
+          <p class="text-blue-100">
+            Buku aktiviti interaktif seperti
+            <strong class="font-bold text-white">
+              Busy Book, Flashcard, Jom Belajar & Buku Mewarna!</strong
+            >
+            oleh digunakan untuk bahan bacaan Printable,
+            <strong class="font-bold text-white">Dijual Semula</strong>
+          </p>
+          <button
+            class="bg-white hover:bg-gray-100 text-purple-600 mt-3 mb-3 border-2 border-purple-600 rounded-full px-8 py-3 font-bold text-lg shadow-lg btn-pop"
+          >
+            <a href="/demo.html">Lihat Demo</a>
+          </button>
+        </div> -->
+          </div>
+        </div>
+      </section>
+      <!-- testimoni -->
+      <section
+        class="max-w-5xl mx-auto mt-10 p-6 bg-white rounded-xl shadow-lg text-center"
+      >
+        <h2 class="text-5xl font-bold text-rose-600">Testimoni Pelanggan</h2>
+        <p class="text-gray-600 mt-2">
+          Lihat apa kata mereka yang sudah berjaya!
+        </p>
+        <div class="mt-6 grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="bg-gray-100 p-6 rounded-lg shadow-lg text-center">
+            <p class="text-sm italic">
+              "Senang je nak guna , Saya dah berjaya buat ebook saya sendiri
+              dalam 30 minit je"
+            </p>
+            <span class="text-blue-500 font-bold block mt-2">- Aiman</span>
+          </div>
+          <div class="bg-gray-100 p-6 rounded-lg shadow-lg text-center">
+            <p class="text-sm italic">
+              "Best! Boleh jual balik dan jana income sendiri!"
+            </p>
+            <span class="text-blue-500 font-bold block mt-2">- Lisa</span>
+          </div>
+          <div class="bg-gray-100 p-6 rounded-lg shadow-lg text-center">
+            <p class="text-sm italic">
+              "Memang berbaloi, Siap ada template skli!"
+            </p>
+            <span class="text-blue-500 font-bold block mt-2">- Hafiz</span>
+          </div>
+        </div>
+      </section>
+      <!-- modul video -->
+      <section
+        class="bg-gradient-to-b from-purple-50 to-blue-50 py-16 text-white relative overflow-hidden object-cover card-image"
+      >
+        <!-- Elemen dekoratif -->
+        <div
+          class="absolute top-0 left-1/4 w-20 h-20 bg-yellow-300 opacity-20 rounded-full animate-float"
+        ></div>
+        <div
+          class="absolute bottom-0 right-1/3 w-16 h-16 bg-pink-300 opacity-20 rounded-full animate-bounce-slow"
+        ></div>
+
+        <div class="container mx-auto px-4 relative z-10">
+          <div class="text-center mb-12 fade-in">
+            <h2
+              class="text-4xl md:text-4xl font-regular animate-bounce-medium text-purple-900"
+            >
+              Nak Mula
+            </h2>
+            <h2
+              class="text-4xl md:text-4xl font-regular mb-4 animate-bounce-medium text-orange-400"
+            >
+              Tapi Selalu Masalah Ini
+            </h2>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-1 gap-8">
+            <div class="grid-cols-1 text-center">
+              <div
+                class="items-center text-center justify-center bg-gradient-to-r from-fuchsia-600 to-pink-600 text-white rounded-lg w-full p-4 shadow-lg shadow-purple-300 space-x-2"
+              >
+                <div
+                  class="flex gap-2 space-x-2 items-center text-center justify-center"
+                >
+                  <i
+                    data-lucide="x"
+                    class="h-8 w-8 text-red-400 animate-wiggle bg-white rounded p-2 font-bold text-4xl mb-4"
+                  ></i>
+                  <h2 class="text-2xl">Tak ada Idea</h2>
+                  <br />
+                </div>
+                <span class="font-bold text-lg"
+                  >Nak Buat Sale,Asyik Tak Jadi , Ads Selalu Kene Reject, Stuck
+                  Tak Buat Sales</span
+                >
+              </div>
+            </div>
+            <div class="grid-cols-1 text-center">
+              <div
+                class="items-center text-center justify-center bg-gradient-to-r from-fuchsia-600 to-pink-600 text-white rounded-lg w-full p-4 shadow-lg shadow-purple-300 space-x-2"
+              >
+                <div
+                  class="flex gap-2 space-x-2 items-center text-center justify-center"
+                >
+                  <i
+                    data-lucide="x"
+                    class="h-8 w-8 text-red-400 animate-wiggle bg-white rounded p-2 font-bold text-4xl mb-4"
+                  ></i>
+                  <h2 class="text-2xl">Tak ada Sale</h2>
+                  <br />
+                </div>
+                <span class="font-bold text-lg"
+                  >Asyik Jual Produk , Tapi Untung sikit</span
+                >
+              </div>
+            </div>
+            <div class="grid-cols-1 text-center">
+              <div
+                class="items-center text-center justify-center bg-gradient-to-r from-fuchsia-600 to-pink-600 text-white rounded-lg w-full p-4 shadow-lg shadow-purple-300 space-x-2"
+              >
+                <div
+                  class="flex gap-2 space-x-2 items-center text-center justify-center"
+                >
+                  <i
+                    data-lucide="x"
+                    class="h-8 w-8 text-red-400 animate-wiggle bg-white rounded p-2 font-bold text-4xl mb-4"
+                  ></i>
+                  <h2 class="text-2xl">Boleh Ke Buat Duit</h2>
+                  <br />
+                </div>
+                <span class="font-bold text-lg"
+                  >Modul Ini Akan Membantu Anda Dapat Buat Semuanya Sendiri
+                  Untuk Jana Income</span
+                >
+              </div>
+            </div>
+
+            <!-- <div
+           class="bg-gray-600 backdrop-blur-sm rounded-xl p-3 text-center hover:transform btn-pop"
+         >
+           <img
+             src="/img/1.PNG"
+             alt=""
+             class="w-full h-64 object-cover card-image"
+           />
+           <div
+             class="bg-blue-400 text-purple-900 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4 mt-3 animate-bounce-slow"
+           >
+             <i data-lucide="gamepad-2" class="h-8 w-8 text-white"></i>
+           </div>
+           <h3 class="text-xl font-bold mb-2">Permainan Interaktif</h3>
+           <p class="text-blue-100">
+             Lebih dari 10+ permainan interaktif dan aktiviti yang membantu
+             pembelajaran yang boleh di install pada
+             <strong class="text-white font-bold">SmartPhone & PC</strong>
+           </p>
+           <button
+             class="bg-white hover:bg-gray-100 text-purple-600 mt-3 mb-3 border-2 border-purple-600 rounded-full px-8 py-3 font-bold text-lg shadow-lg btn-pop"
+           >
+             <a href="/demo.html">Lihat Demo</a>
+           </button>
+         </div> -->
+
+            <!-- <div
+           class="bg-gray-600 backdrop-blur-sm rounded-xl p-3 text-center hover:transform btn-pop"
+         >
+           <img
+             src="/img/2.PNG"
+             alt=""
+             class="w-full h-64 object-cover card-image"
+           />
+           <div
+             class="bg-green-400 text-purple-900 w-16 h-16 rounded-full mt-3 flex items-center justify-center mx-auto mb-4 animate-float"
+           >
+             <i data-lucide="book-open" class="h-8 w-8 text-white"></i>
+           </div>
+           <h3 class="text-xl font-bold mb-2">Buku Cerita Ai</h3>
+           <p class="text-blue-100">
+             Buku cerita AI interaktif dengan ilustrasi menarik & jalan
+             cerita mendidik,Boleh digunakan untuk bahan bacaan dan <br />
+             <strong class="font-bold text-white">Dijual Semula</strong>
+           </p>
+           <button
+             class="bg-white hover:bg-gray-100 text-purple-600 mt-3 mb-3 border-2 border-purple-600 rounded-full px-8 py-3 font-bold text-lg shadow-lg btn-pop"
+           >
+             <a href="/demo.html">Lihat Demo</a>
+           </button>
+         </div> -->
+
+            <!-- <div
+           class="bg-gray-600 backdrop-blur-sm rounded-xl p-3 text-center hover:transform btn-pop"
+         >
+           <img
+             src="/img/Untitled design.png"
+             alt=""
+             class="w-full h-64 object-cover card-image"
+           />
+           <div
+             class="bg-pink-400 text-purple-900 w-16 h-16 rounded-full flex items-center mt-3 justify-center mx-auto mb-4 animate-pulse-scale"
+           >
+             <i data-lucide="graduation-cap" class="h-8 w-8 text-white"></i>
+           </div>
+           <h3 class="text-xl font-bold mb-2">Buku Aktiviti</h3>
+           <p class="text-blue-100">
+             Buku aktiviti interaktif seperti
+             <strong class="font-bold text-white">
+               Busy Book, Flashcard, Jom Belajar & Buku Mewarna!</strong
+             >
+             oleh digunakan untuk bahan bacaan Printable,
+             <strong class="font-bold text-white">Dijual Semula</strong>
+           </p>
+           <button
+             class="bg-white hover:bg-gray-100 text-purple-600 mt-3 mb-3 border-2 border-purple-600 rounded-full px-8 py-3 font-bold text-lg shadow-lg btn-pop"
+           >
+             <a href="/demo.html">Lihat Demo</a>
+           </button>
+         </div> -->
+          </div>
+        </div>
+      </section>
+      <section
+        class="bg-gradient-to-r from-blue-200 to-cyan-200 py-16 text-white relative overflow-hidden object-cover card-image"
+      >
+        <!-- Elemen dekoratif -->
+        <div
+          class="absolute top-0 left-1/4 w-20 h-20 bg-yellow-300 opacity-20 rounded-full animate-float"
+        ></div>
+        <div
+          class="absolute bottom-0 right-1/3 w-16 h-16 bg-pink-300 opacity-20 rounded-full animate-bounce-slow"
+        ></div>
+
+        <div class="container mx-auto px-4 relative z-10">
+          <div class="text-center mb-12 fade-in">
+            <h2
+              class="text-3xl md:text-4xl font-regular mb-4 animate-bounce-medium text-blue-900"
+            >
+              Hanya Perlu Ikut Step By Step Yang Kami Bagi
+            </h2>
+            <span class="text-xl text-rose-400 font-bold animate-bounce-medium"
+              >Semua Ada Dalam Modul
+            </span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-1 gap-8">
+            <div class="grid-cols-1 text-center">
+              <div
+                class="flex justify-center gap-2 bg-white text-black rounded-lg w-full p-2 shadow-lg shadow-purple-300"
+              >
+                <i
+                  data-lucide="x"
+                  class="h-16 w-16 text-purple-900 animate-wiggle font-bold text-2xl"
+                ></i>
+                <span class="font-bold text-lg"
+                  >Tak Perlu Faham Prompt , Biarkan Ai Buat Kerja</span
+                >
+              </div>
+            </div>
+
+            <div class="grid-cols-1 text-center">
+              <div
+                class="flex justify-center items-center text-center gap-2 bg-white text-black rounded-lg w-full p-2 shadow-lg shadow-purple-300 space-x-2"
+              >
+                <i
+                  data-lucide="x"
+                  class="h-10 w-10 text-purple-900 animate-wiggle font-bold text-2xl"
+                ></i>
+                <span class="font-bold text-lg"
+                  >Tak Perlu Buat Dari Stratch</span
+                >
+              </div>
+            </div>
+            <div class="grid-cols-1 text-center">
+              <div
+                class="flex justify-center items-center text-center gap-2 bg-white text-black rounded-lg w-full p-2 shadow-lg shadow-purple-300 space-x-2"
+              >
+                <i
+                  data-lucide="x"
+                  class="h-10 w-10 text-purple-900 animate-wiggle font-bold text-2xl"
+                ></i>
+                <span class="font-bold text-lg">Tak Perlu Keluar Duit Pon</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Product Section -->
+      <section class="container mx-auto px-4 py-16 fade-in">
+        <div class="text-center mb-12">
+          <h2
+            id="kami"
+            class="text-3xl md:text-4xl font-bold text-purple-900 mb-4 animate-wigglex"
+          >
+            Koleksi Ebook Kami
+          </h2>
+          <p class="text-lg text-gray-700 max-w-3xl mx-auto">
+            Pilih dari koleksi ebook digital kami yang menyeronokkan dan
+            mendidik
+          </p>
+          <br />
+          <button
+            class="bg-white hover:bg-gray-100 text-purple-600 border-2 border-purple-600 rounded-full px-8 py-3 font-bold text-lg shadow-lg btn-pop"
+          >
+            <a href="/demo.html">Lihat Demo</a>
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+          <!-- Product Card 1 -->
+          <div
+            class="bg-gradient-to-br from-pink-500 to-orange-400 rounded-3xl overflow-hidden shadow-xl card-hover"
+          >
+            <div class="relative">
+              <div
+                class="absolute top-4 left-4 bg-yellow-400 text-purple-900 px-4 py-1 rounded-full font-bold text-sm z-10 animate-pulse-scale"
+              >
+                Terlaris!
+              </div>
+              <img
+                src="/img/thumbnailbasic-02.png"
+                alt="Petualangan di Hutan Ajaib"
+                class="w-full h-64 object-cover card-image"
+              />
+            </div>
+            <div
+              class="p-6 bg-white rounded-t-3xl -mt-6 relative z-10 card-content"
+            >
+              <div class="flex justify-between items-start mb-4">
+                <h3 class="text-2xl font-bold text-purple-900">
+                  Genius Cilik - Basic
+                </h3>
+                <div
+                  class="bg-purple-100 text-purple-600 px-3 py-1 rounded-full font-bold animate-wiggle"
+                >
+                  RM39.99
+                </div>
+              </div>
+              <!-- <div class="flex items-center mb-4">
+                <div class="flex">
+                  <i
+                    data-lucide="star"
+                    class="h-5 w-5 text-yellow-400 fill-yellow-400"
+                  ></i>
+                  <i
+                    data-lucide="star"
+                    class="h-5 w-5 text-yellow-400 fill-yellow-400"
+                  ></i>
+                  <i
+                    data-lucide="star"
+                    class="h-5 w-5 text-yellow-400 fill-yellow-400"
+                  ></i>
+                  <i
+                    data-lucide="star"
+                    class="h-5 w-5 text-yellow-400 fill-yellow-400"
+                  ></i>
+                  <i
+                    data-lucide="star"
+                    class="h-5 w-5 text-yellow-400 fill-yellow-400"
+                  ></i>
+                </div>
+                <span class="text-gray-600 ml-2 text-sm">(0 ulasan)</span>
+              </div> -->
+              <p class="text-purple-600 mb-6 text-warp">
+                <span class=""
+                  ><i class="fa-solid fa-circle-check"></i> 30 Ebook dalam
+                  Format PDF & Canva (boleh Edit)</span
+                >
+                <br />
+                <span class=""
+                  ><i class="fa-solid fa-circle-check"></i> Permainan Interaktif
+                  boleh install di PC/Smartphone</span
+                >
+                <br />
+
+                <span class="text-purple-600"
+                  ><i class="fa-solid fa-circle-check"></i> Jual Semula Ebook
+                </span>
+                <br />
+                <span class="text-purple-600"
+                  ><i class="fa-solid fa-circle-check"></i> Free Prompt Generate
+                  Image
+                </span>
+                <br />
+                <span class="text-purple-600"
+                  ><i class="fa-solid fa-circle-check"></i> Tutorial Set
+                </span>
+                <br />
+
+                <span class="text-purple-600"
+                  ><i class="fa-solid fa-circle-check"></i> 3 Website Template
+                </span>
+                <br />
+                <span class="text-red-400"
+                  ><i class="fa-solid fa-circle-xmark text-red-400"></i>
+                  Dapat kemas kini
+                </span>
+                <br />
+              </p>
+              <div class="flex flex-wrap gap-2 mb-6">
+                <!-- <span
+                  class="bg-blue-100 text-blue-600 px-3 py-1 rounded-full text-sm"
+                  >Umur 5-8</span
+                > -->
+                <span
+                  class="bg-green-100 text-green-600 px-3 py-1 rounded-full text-sm"
+                  >Permainan Interaktif</span
+                >
+                <span
+                  class="bg-purple-100 text-purple-600 px-3 py-1 rounded-full text-sm"
+                  >30 Ebook</span
+                >
+                <span
+                  class="bg-cyan-100 text-cyan-600 px-3 py-1 rounded-full text-sm"
+                  >Jom Belajar</span
+                >
+                <span
+                  class="bg-yellow-100 text-yellow-600 px-3 py-1 rounded-full text-sm"
+                  >Buku Cerita Kanak-kanak</span
+                >
+                <span
+                  class="bg-rose-100 text-rose-600 px-3 py-1 rounded-full text-sm"
+                  >Buku Mewarna</span
+                >
+                <span
+                  class="bg-violet-100 text-violet-600 px-3 py-1 rounded-full text-sm"
+                  >Busy Book</span
+                >
+                <span
+                  class="bg-gray-100 text-gray-600 px-3 py-1 rounded-full text-sm"
+                  >Flash Card</span
+                >
+              </div>
+              <button
+                class="w-full bg-gradient-to-r from-pink-500 to-orange-400 text-white rounded-full py-3 font-bold text-lg shadow-lg hover:shadow-xl transition-shadow btn-pop"
+              >
+                <a href="set1.html">Beli Sekarang</a>
+              </button>
+            </div>
+          </div>
+
+          <!-- Product Card 2 -->
+          <div
+            class="bg-gradient-to-br from-blue-500 to-teal-400 rounded-3xl overflow-hidden shadow-xl card-hover"
+          >
+            <div class="relative">
+              <div
+                class="absolute top-4 left-4 bg-purple-400 text-white px-4 py-1 rounded-full font-bold text-sm z-10 animate-pulse-scale"
+              >
+                Baru!
+              </div>
+              <img
+                src="/img//thumbnailpro-02.png"
+                alt="Rahsia Angkasa Lepas"
+                class="w-full h-64 object-cover card-image"
+              />
+            </div>
+            <div
+              class="p-6 bg-white rounded-t-3xl -mt-6 relative z-10 card-content"
+            >
+              <div class="flex justify-between items-start mb-4">
+                <h3 class="text-2xl font-bold text-purple-900">
+                  Genius Cilik - Pro
+                </h3>
+                <div
+                  class="bg-purple-100 text-purple-600 px-3 py-1 rounded-full font-bold animate-wiggle"
+                >
+                  RM49.99
+                </div>
+              </div>
+              <!-- <div class="flex items-center mb-4">
+                <div class="flex">
+                  <i
+                    data-lucide="star"
+                    class="h-5 w-5 text-yellow-400 fill-yellow-400"
+                  ></i>
+                  <i
+                    data-lucide="star"
+                    class="h-5 w-5 text-yellow-400 fill-yellow-400"
+                  ></i>
+                  <i
+                    data-lucide="star"
+                    class="h-5 w-5 text-yellow-400 fill-yellow-400"
+                  ></i>
+                  <i
+                    data-lucide="star"
+                    class="h-5 w-5 text-yellow-400 fill-yellow-400"
+                  ></i>
+                  <i data-lucide="star" class="h-5 w-5 text-yellow-400"></i>
+                </div>
+                <span class="text-gray-600 ml-2 text-sm">(0 ulasan)</span>
+              </div> -->
+              <p class="text-purple-600 mb-6 text-warp">
+                <span class="text-balance"
+                  ><i class="fa-solid fa-circle-check"></i> 100+ Ebook dalam
+                  Format PDF & Canva (boleh edit)</span
+                >
+                <br />
+                <span class=""
+                  ><i class="fa-solid fa-circle-check"></i> Permainan Interaktif
+                  boleh install di PC/Smartphone</span
+                >
+                <br />
+                <span class=""
+                  ><i class="fa-solid fa-circle-check"></i> Jual semula
+                  Ebook</span
+                >
+                <br />
+                <span class="text-purple-600"
+                  ><i class="fa-solid fa-circle-check"></i> Dapat kemas kini
+                </span>
+                <br />
+                <span class="text-purple-600"
+                  ><i class="fa-solid fa-circle-check"></i> Boleh dicetak dan
+                  disunting di Canva
+                </span>
+                <br />
+                <span class="text-purple-600"
+                  ><i class="fa-solid fa-circle-check"></i> Free Prompt Generate
+                  Image & Prompt Idea
+                </span>
+                <br />
+                <span class="text-purple-600"
+                  ><i class="fa-solid fa-circle-check"></i> Tutorial Set
+                </span>
+              </p>
+              <br />
+              <span class="text-purple-600"
+                ><i class="fa-solid fa-circle-check"></i> Semua Webiste Template
+              </span>
+              <br />
+              <div class="flex flex-wrap gap-2 mb-6">
+                <!-- <span
+                  class="bg-blue-100 text-blue-600 px-3 py-1 rounded-full text-sm"
+                  >Umur 7-10</span
+                > -->
+                <span
+                  class="bg-green-100 text-green-600 px-3 py-1 rounded-full text-sm"
+                  >Permainan Interaktif</span
+                >
+                <span
+                  class="bg-purple-100 text-purple-600 px-3 py-1 rounded-full text-sm"
+                  >100+ Ebook</span
+                >
+                <span
+                  class="bg-cyan-100 text-cyan-600 px-3 py-1 rounded-full text-sm"
+                  >Jom Belajar</span
+                >
+                <span
+                  class="bg-yellow-100 text-yellow-600 px-3 py-1 rounded-full text-sm"
+                  >Buku Cerita Kanak-kanak</span
+                >
+                <span
+                  class="bg-rose-100 text-rose-600 px-3 py-1 rounded-full text-sm"
+                  >Buku Mewarna</span
+                >
+                <span
+                  class="bg-violet-100 text-violet-600 px-3 py-1 rounded-full text-sm"
+                  >Busy Book</span
+                >
+                <span
+                  class="bg-gray-100 text-gray-600 px-3 py-1 rounded-full text-sm"
+                  >Flash Card</span
+                >
+              </div>
+              <button
+                class="w-full bg-gradient-to-r from-blue-500 to-teal-400 text-white rounded-full py-3 font-bold text-lg shadow-lg hover:shadow-xl transition-shadow btn-pop"
+              >
+                <a href="set2.html">Beli Sekarang</a>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Payment Section -->
+      <!-- <section
+        class="bg-gradient-to-b from-purple-100 to-purple-200 py-16 rounded-t-[3rem] fade-in"
+      >
+        <div class="container mx-auto px-4">
+          <div
+            class="max-w-3xl mx-auto bg-white rounded-3xl shadow-xl overflow-hidden"
+          >
+            <div
+              class="bg-gradient-to-r from-purple-600 to-blue-500 py-6 px-8 text-white"
+            >
+              <h2 class="text-2xl md:text-3xl font-bold">Buat Pesanan Anda</h2>
+              <p class="text-purple-100">
+                Lengkapkan pembayaran untuk mula menikmati ebook kami
+              </p>
+            </div>
+
+            <div class="p-8">
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
+                <div>
+                  <h3 class="text-lg font-bold text-purple-900 mb-4">
+                    Maklumat Peribadi
+                  </h3>
+                  <div class="space-y-4">
+                    <div>
+                      <label
+                        class="block text-sm font-medium text-gray-700 mb-1"
+                        >Nama Penuh</label
+                      >
+                      <input
+                        type="text"
+                        class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-purple-500 transition-all"
+                        placeholder="Masukkan nama penuh anda"
+                      />
+                    </div>
+                    <div>
+                      <label
+                        class="block text-sm font-medium text-gray-700 mb-1"
+                        >E-mel</label
+                      >
+                      <input
+                        type="email"
+                        class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-purple-500 transition-all"
+                        placeholder="contoh@email.com"
+                      />
+                    </div>
+                    <div>
+                      <label
+                        class="block text-sm font-medium text-gray-700 mb-1"
+                        >Nombor Telefon</label
+                      >
+                      <input
+                        type="tel"
+                        class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-purple-500 transition-all"
+                        placeholder="01x-xxxxxxx"
+                      />
+                    </div>
+                  </div>
+                </div>
+
+                <div>
+                  <h3 class="text-lg font-bold text-purple-900 mb-4">
+                    Maklumat Pembayaran
+                  </h3>
+                  <div class="space-y-4">
+                    <div>
+                      <label
+                        class="block text-sm font-medium text-gray-700 mb-1"
+                        >Nombor Kad</label
+                      >
+                      <input
+                        type="text"
+                        class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-purple-500 transition-all"
+                        placeholder="xxxx xxxx xxxx xxxx"
+                      />
+                    </div>
+                    <div class="grid grid-cols-2 gap-4">
+                      <div>
+                        <label
+                          class="block text-sm font-medium text-gray-700 mb-1"
+                          >Tarikh Luput</label
+                        >
+                        <input
+                          type="text"
+                          class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-purple-500 transition-all"
+                          placeholder="MM/YY"
+                        />
+                      </div>
+                      <div>
+                        <label
+                          class="block text-sm font-medium text-gray-700 mb-1"
+                          >CVV</label
+                        >
+                        <input
+                          type="text"
+                          class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-purple-500 transition-all"
+                          placeholder="xxx"
+                        />
+                      </div>
+                    </div>
+                    <div>
+                      <label
+                        class="block text-sm font-medium text-gray-700 mb-1"
+                        >Nama pada Kad</label
+                      >
+                      <input
+                        type="text"
+                        class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-purple-500 transition-all"
+                        placeholder="Masukkan nama pada kad"
+                      />
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="border-t border-gray-200 pt-6">
+                <div class="flex justify-between mb-2">
+                  <span class="text-gray-600">Subtotal</span>
+                  <span class="font-medium">RM64.98</span>
+                </div>
+                <div class="flex justify-between mb-6">
+                  <span class="text-gray-600">Diskaun (10%)</span>
+                  <span class="font-medium text-green-600">-RM6.50</span>
+                </div>
+                <div
+                  class="flex justify-between text-lg font-bold text-purple-900 mb-6"
+                >
+                  <span>Jumlah</span>
+                  <span class="animate-pulse-scale">RM58.48</span>
+                </div>
+
+                <button
+                  class="w-full bg-gradient-to-r from-purple-600 to-blue-500 text-white rounded-full py-4 font-bold text-lg shadow-lg hover:shadow-xl transition-all btn-pop flex items-center justify-center gap-2"
+                >
+                  <i data-lucide="credit-card" class="h-5 w-5"></i>
+                  Bayar Sekarang
+                </button>
+
+                <p class="text-center text-sm text-gray-500 mt-4">
+                  Dengan membuat pesanan, anda bersetuju dengan
+                  <a href="#" class="text-purple-600 hover:underline">
+                    Terma & Syarat</a
+                  >
+                  kami
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section> -->
+
+      <!-- Footer -->
+      <footer class="bg-purple-900 text-white py-12">
+        <div class="container mx-auto px-4">
+          <div class="flex flex-col md:flex-row justify-between items-center">
+            <div class="flex items-center gap-2 mb-6 md:mb-0">
+              <i
+                data-lucide="book-open"
+                class="h-8 w-8 text-yellow-400 animate-wiggle"
+              ></i>
+              <span class="font-bold text-xl">Genius Cilik</span>
+            </div>
+            <div class="flex flex-wrap justify-center gap-6">
+              <a href="#" class="hover:text-yellow-400 transition-colors"
+                >Utama</a
+              >
+              <a href="#" class="hover:text-yellow-400 transition-colors"
+                >Buku</a
+              >
+              <a href="#" class="hover:text-yellow-400 transition-colors"
+                >Tentang Kami</a
+              >
+              <a href="#" class="hover:text-yellow-400 transition-colors"
+                >Hubungi Kami</a
+              >
+              <a href="#" class="hover:text-yellow-400 transition-colors"
+                >Soalan Lazim</a
+              >
+            </div>
+          </div>
+          <div
+            class="border-t border-purple-800 mt-8 pt-8 text-center text-sm text-purple-300"
+          >
+            <p>
+              ©
+              <script>
+                document.write(new Date().getFullYear());
+              </script>
+              Genius Cilik. Hak Cipta Terpelihara.
+            </p>
+          </div>
+        </div>
+      </footer>
+      <a
+        href="https://wa.me/60104366505"
+        class="whatsapp-btn animate-pulse-shadow"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="30"
+          height="30"
+          viewBox="0 0 24 24"
+          fill="white"
+          stroke="white"
+          stroke-width="1"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path
+            d="M17.498 14.382c-.301-.15-1.767-.867-2.04-.966-.273-.101-.473-.15-.673.15-.197.295-.771.964-.944 1.162-.175.195-.349.21-.646.075-.3-.15-1.263-.465-2.403-1.485-.888-.795-1.484-1.77-1.66-2.07-.174-.3-.019-.465.13-.615.136-.135.301-.345.451-.523.146-.181.194-.301.297-.496.1-.21.049-.375-.025-.524-.075-.15-.672-1.62-.922-2.206-.24-.584-.487-.51-.672-.51-.172-.015-.371-.015-.571-.015-.2 0-.523.074-.797.359-.273.3-1.045 1.02-1.045 2.475s1.07 2.865 1.219 3.075c.149.195 2.105 3.195 5.1 4.485.714.3 1.27.48 1.704.629.714.227 1.365.195 1.88.121.574-.091 1.767-.721 2.016-1.426.255-.705.255-1.29.18-1.425-.074-.135-.27-.21-.57-.345m-5.446 7.443h-.016c-1.77 0-3.524-.48-5.055-1.38l-.36-.214-3.75.975 1.005-3.645-.239-.375a9.869 9.869 0 0 1-1.516-5.26c0-5.445 4.455-9.885 9.942-9.885a9.865 9.865 0 0 1 7.021 2.91 9.788 9.788 0 0 1 2.909 6.99c-.004 5.444-4.46 9.885-9.935 9.885M20.52 3.449C18.24 1.245 15.24 0 12.045 0 5.463 0 .104 5.334.101 11.893c0 2.096.549 4.14 1.595 5.945L0 24l6.335-1.652a12.062 12.062 0 0 0 5.71 1.447h.006c6.585 0 11.946-5.336 11.949-11.896 0-3.176-1.24-6.165-3.495-8.411"
+          />
+        </svg>
+      </a>
+    </div>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        // Dapatkan semua tombol "Tambah ke Troli"
+        const addToCartButtons = document.querySelectorAll(
+          "button:not(.add-recommendation)"
+        );
+
+        // Inisialisasi cart di localStorage jika belum ada
+        if (!localStorage.getItem("cart")) {
+          localStorage.setItem("cart", JSON.stringify([]));
+        }
+
+        // Tambahkan event listener untuk setiap tombol
+        addToCartButtons.forEach((button) => {
+          if (button.textContent.includes("Tambah ke Troli")) {
+            button.addEventListener("click", function () {
+              // Dapatkan informasi produk dari elemen terdekat
+              const productCard = this.closest("div");
+              const productName = productCard.querySelector("h3").textContent;
+              const priceText = productCard.querySelector(
+                ".bg-purple-100.text-purple-600"
+              ).textContent;
+              const price = parseFloat(priceText.replace("RM", ""));
+
+              // Dapatkan gambar produk
+              const productImage = productCard.querySelector("img").src;
+
+              // Buat ID unik berdasarkan nama produk
+              const productId = productName.replace(/\s+/g, "-").toLowerCase();
+
+              // Dapatkan cart dari localStorage
+              const cart = JSON.parse(localStorage.getItem("cart"));
+
+              // Cek apakah produk sudah ada di cart
+              const existingProductIndex = cart.findIndex(
+                (item) => item.id === productId
+              );
+
+              if (existingProductIndex !== -1) {
+                // Jika produk sudah ada, tambah kuantitas
+                cart[existingProductIndex].quantity += 1;
+              } else {
+                // Jika produk belum ada, tambahkan ke cart
+                cart.push({
+                  id: productId,
+                  name: productName,
+                  price: price,
+                  image: productImage,
+                  quantity: 1,
+                });
+              }
+
+              // Simpan kembali ke localStorage
+              localStorage.setItem("cart", JSON.stringify(cart));
+
+              // Tampilkan notifikasi
+              alert("Produk telah ditambahkan ke troli!");
+
+              // Opsional: Redirect ke halaman cart
+              // window.location.href = 'cart.html';
+            });
+          }
+        });
+      });
+      lucide.createIcons();
+    </script>
+  </body>
+</html>
