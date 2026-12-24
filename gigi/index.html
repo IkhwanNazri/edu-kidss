@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<title>Masuk dalam gigi</title>
+<meta name="claude:search" content="Game sains 3D Bahasa Melayu untuk murid sekolah rendah tentang gigi, berpandukan topik Gigi Sains Tahun 3 KSSR. Pemain masuk ke dalam mulut watak kartun, mengenal gigi kacip, taring dan geraham, memberi Adam makan epal, ayam goreng dan nasi lemak dengan gigi yang betul, meneroka enamel, dentin, gusi, saraf dan salur darah, kemudian memberus kuman. Permainan pendidikan interaktif, tooth anatomy learning game for kids.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap">
+<style>
+:root{color-scheme:light;--ink:#3d0f26;--paper:#fff6ef;--mint:#19c3b2;--mintd:#0b8a7e;--berry:#8d1f45;--sun:#ffc93c}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0;overflow:hidden;background:#f58a7c;color:var(--ink);font:500 17px/1.35 "Baloo 2",ui-rounded,"Trebuchet MS",sans-serif;user-select:none;-webkit-user-select:none}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+button{font:inherit;color:inherit;border:0;cursor:pointer;min-height:44px}
+button:focus-visible{outline:4px solid var(--sun);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{position:fixed;z-index:3;top:0;left:0;right:0;display:flex;gap:8px;align-items:center;padding:10px 12px;pointer-events:none}
+header>*{pointer-events:auto}
+nav{display:flex;gap:6px;flex:1;justify-content:center}
+nav button{background:#fff6efd9;border-radius:99px;padding:0 clamp(8px,2.6vw,16px);font-weight:700;font-size:clamp(13.500px,3.7vw,16px);white-space:nowrap}
+nav button[aria-current=true]{background:var(--berry);color:#fff}
+#snd{width:44px;border-radius:50%;background:#fff6efd9;display:grid;place-items:center;padding:0}
+#bar{position:fixed;z-index:3;top:64px;left:50%;width:min(320px,70vw);margin-left:calc(min(320px,70vw)/-2);height:18px;border-radius:99px;background:#3d0f2640;padding:3px;display:none}
+#bar i{display:block;height:100%;width:0;border-radius:99px;background:var(--mint)}
+</style>
+<canvas id="c" aria-label="Pemandangan 3D gigi. Ketuk gigi untuk bermain."></canvas>
+<header>
+<nav aria-label="Tahap">
+<button id="n1">Jenis</button><button id="n4">Makan</button><button id="n2">Dalam</button><button id="n3">Kuman</button>
+</nav>
+<button id="snd" aria-label="Bunyi hidup atau senyap" aria-pressed="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path id="wave" d="M17 9q2.5 3 0 6M20 6.500q4.500 5.500 0 11"/></svg></button>
+</header>
+<div id="bar" role="progressbar" aria-label="Kebersihan gigi"><i></i></div>
+<style>
+#labels b{position:fixed;z-index:2;left:0;top:0;background:var(--paper);border-radius:99px;padding:2px 12px;font-size:16px;font-weight:700;pointer-events:none;white-space:nowrap;box-shadow:0 3px 0 #3d0f2633}
+#panel{position:fixed;z-index:3;left:50%;bottom:max(14px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(560px,calc(100vw - 24px));background:var(--paper);border-radius:26px;padding:14px 18px 16px;box-shadow:0 6px 0 #3d0f2640;text-align:center}
+#panel h1{font-size:clamp(23px,6vw,32px);line-height:1.08;margin:2px 0 4px;font-weight:800;text-wrap:balance}
+#panel p{margin:0;font-size:17px;text-wrap:balance}
+#go{display:block;width:100%;margin-top:12px;background:var(--mint);color:#06302b;font-weight:800;font-size:20px;border-radius:18px;min-height:54px;box-shadow:0 5px 0 var(--mintd)}
+#go:active{transform:translateY(4px);box-shadow:0 1px 0 var(--mintd)}
+#go[hidden]{display:none}
+#iris{position:fixed;inset:0;z-index:4;pointer-events:none;background:#c43a55;opacity:0;transition:opacity .32s}
+#iris.on{opacity:1}
+</style>
+<div id="labels"></div>
+<section id="panel" aria-live="polite"><h1 id="h">Masuk dalam gigi</h1><p id="p">Sedang menyiapkan mulut besar…</p><button id="go" hidden>Mula</button></section>
+<div id="iris"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i), T=window.THREE;
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+if(!T){$('p').textContent='Game tak dapat dimuatkan. Semak internet, kemudian buka semula halaman ini.'}
+else{
+/* ---------- bunyi ---------- */
+let ac,on=true,scrubGain;
+const wake=()=>{ if(!ac){const A=window.AudioContext||window.webkitAudioContext;if(!A)return;ac=new A();
+  const n=ac.createBuffer(1,ac.sampleRate,ac.sampleRate),d=n.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
+  const s=ac.createBufferSource();s.buffer=n;s.loop=true;const f=ac.createBiquadFilter();f.type='bandpass';f.frequency.value=3200;f.Q.value=.8;
+  scrubGain=ac.createGain();scrubGain.gain.value=0;s.connect(f).connect(scrubGain).connect(ac.destination);s.start()}
+  if(ac.state==='suspended')ac.resume().catch(()=>{}) };
+const tone=(f,t=.15,type='sine',v=.18,to=f,at=0)=>{if(!ac||!on)return;const o=ac.createOscillator(),g=ac.createGain(),s=ac.currentTime+at;o.type=type;o.frequency.setValueAtTime(f,s);o.frequency.exponentialRampToValueAtTime(to,s+t);g.gain.setValueAtTime(v,s);g.gain.exponentialRampToValueAtTime(.001,s+t);o.connect(g).connect(ac.destination);o.start(s);o.stop(s+t)};
+const sfx={ok(){[660,880,1175].forEach((f,i)=>tone(f,.2,'triangle',.2,f,i*.08))},no(){tone(220,.22,'square',.06,150)},pop(){tone(420+Math.random()*300,.12,'sine',.25,1300)},
+  crunch(){for(let i=0;i<4;i++)tone(rnd(90,260),.05,'square',.1,60,i*.035)},gulp(){tone(320,.22,'sine',.3,110);tone(140,.2,'sine',.25,260,.2)},bleh(){tone(300,.5,'sawtooth',.08,120)},zap(){tone(900,.4,'sawtooth',.1,120)},whoosh(){tone(180,.6,'sine',.2,700)},win(){[523,659,784,1047,1319].forEach((f,i)=>tone(f,.3,'triangle',.2,f,i*.11))}};
+
+/* ---------- pentas ---------- */
+const R=new T.WebGLRenderer({canvas:$('c'),antialias:true});
+R.setPixelRatio(Math.min(devicePixelRatio,2));R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=1.05;
+const S=new T.Scene(),cam=new T.PerspectiveCamera(42,1,.1,200);
+{const e=new T.Scene();e.background=new T.Color('#7a5560');
+ for(const [x,y,z,w,h,i] of [[0,8,3,8,4,9],[-8,3,4,3,6,4],[8,2,2,2,6,3]]){const m=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({color:new T.Color(i,i*.95,i*.9),side:T.DoubleSide}));m.position.set(x,y,z);m.lookAt(0,0,0);e.add(m)}
+ const g=new T.PMREMGenerator(R);S.environment=g.fromScene(e,.04).texture}
+S.add(new T.HemisphereLight('#fff1e6','#b0385a',.9));
+const sun=new T.DirectionalLight('#fff4e0',2.1);sun.position.set(-4,9,13);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);
+Object.assign(sun.shadow.camera,{left:-7,right:7,top:7,bottom:-7,near:1,far:32});sun.shadow.bias=-.0006;sun.shadow.normalBias=.03;S.add(sun);
+const mat=(color,rough=.4,extra={})=>new T.MeshPhysicalMaterial({color,roughness:rough,clearcoat:.5,clearcoatRoughness:.3,envMapIntensity:.6,...extra});
+const mesh=(g,m,p,parent,shadow=true)=>{const o=new T.Mesh(g,m);p&&o.position.set(...p);o.castShadow=o.receiveShadow=shadow;parent.add(o);return o};
+const lerp=(a,b,t)=>a+(b-a)*t, clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)), rnd=(a,b)=>a+Math.random()*(b-a);
+
+/* gigi penuh: korona menghala +y */
+function toothGeo(kind){
+ const g=new T.SphereGeometry(1,40,30),v=g.attributes.position,sq=(x,e)=>Math.sign(x)*Math.abs(x)**e;
+ for(let i=0;i<v.count;i++){let x=sq(v.getX(i),.62),y=sq(v.getY(i),.72),z=sq(v.getZ(i),.62);const t=(y+1)/2;
+  if(kind==='kacip'){x*=lerp(.72,1,t);z*=lerp(1,.32,t**1.3)*.8;y*=1.2}
+  if(kind==='taring'){const k=lerp(1,.12,t**1.9);x*=k*.98;z*=k*.95;y=y*1.2+t*.32}
+  if(kind==='geraham'){x*=lerp(.84,1,t);z*=lerp(.84,1,t);if(t>.6){const k=(t-.6)/.4;y+=k*(.2*Math.cos(x*4.2+Math.PI)*Math.cos(z*4.2+Math.PI)-.12*Math.exp(-(x*x+z*z)*5))}}
+  v.setXYZ(i,x,y,z)}
+ g.computeVertexNormals();return g}
+const TG={kacip:toothGeo('kacip'),taring:toothGeo('taring'),geraham:toothGeo('geraham')};
+
+/* ---------- mulut ---------- */
+const mouth=new T.Group();S.add(mouth);const teeth=[];
+{const skin=mat('#eeb185',.6,{clearcoat:.1}),pink=mat('#ef7181',.32),deep=mat('#a32743',.5,{side:T.BackSide});
+ const EA=2.05,EB=2.95,pt=a=>new T.Vector3(EA*Math.sin(a),0,EB*Math.cos(a));
+ const half=[['kacip',.37],['kacip',.35],['taring',.39],['geraham',.43],['geraham',.45],['geraham',.6],['geraham',.6],['geraham',.56]];
+ for(const up of [0,1]){
+  const jaw=new T.Group();jaw.position.set(0,up?1.25:-1.25,-.6);jaw.rotation.x=up?-.5:.56;mouth.add(jaw);(mouth.userData.jaws??=[]).push(jaw);
+  const pts=[];for(let a=-1.72;a<=1.721;a+=.1)pts.push(pt(a));
+  const gum=mesh(new T.TubeGeometry(new T.CatmullRomCurve3(pts),70,.5,14),pink,[0,0,0],jaw);gum.scale.y=.82;gum.position.y=up?.42:-.42;
+  for(const e of [0,pts.length-1])mesh(new T.SphereGeometry(.5,18,14),pink,[pts[e].x,up?.42:-.42,pts[e].z],jaw).scale.y=.82;
+  const pal=mesh(new T.SphereGeometry(1,30,18),pink,[0,up?.75:-.75,.3],jaw);pal.scale.set(1.9,.45,2.4);
+  for(const s of [-1,1]){let a=0;const adv=d=>{for(let k=0;k<8;k++)a+=(d/8)/Math.hypot(EA*Math.cos(a),EB*Math.sin(a))};
+   for(const [kind,w] of half){adv(w/2);const m=mat('#fffaf0',.18,{clearcoat:1,clearcoatRoughness:.08}),q=pt(a);
+    const o=mesh(TG[kind],m,[s*q.x,up?-.12:.12,q.z],jaw),big=kind==='geraham';
+    o.scale.set(w*.5,big?.43:.47,big?w*.52:.3);o.rotation.order='YXZ';
+    const ny=Math.atan2(Math.sin(a)*EB,Math.cos(a)*EA)*s;o.rotation.y=ny;if(up){o.rotation.x=Math.PI}
+    o.userData={kind,y:o.position.y,up,base:o.scale.clone(),rx:o.rotation.x};teeth.push(o);adv(w/2)}}
+  if(!up){const g=new T.SphereGeometry(1,40,28),v=g.attributes.position;for(let i=0;i<v.count;i++){const x=v.getX(i),y=v.getY(i);if(y>0)v.setY(i,y-.3*Math.exp(-x*x*30)*y)}g.computeVertexNormals();
+   const t=mesh(g,mat('#e8526e',.42),[0,-.12,.1],jaw);t.scale.set(1.22,.5,2.15);mouth.userData.tongue=t}}
+ const cav=mesh(new T.SphereGeometry(4.6,40,28),deep,[0,0,-.6],mouth,false);cav.scale.set(.86,.9,1);cav.receiveShadow=true;
+ mesh(new T.CircleGeometry(1.05,32),new T.MeshBasicMaterial({color:'#3c0717'}),[0,.05,-4.6],mouth,false).scale.y=1.2;
+ const uv=mesh(new T.CapsuleGeometry(.2,.65,8,16),mat('#f0647a',.3),[0,.75,-3.7],mouth);mouth.userData.uvula=uv;
+ /* muka */
+ const f=new T.Shape();f.absellipse(0,1.1,6.1,6.3,0,Math.PI*2);const hole=new T.Path();hole.absellipse(0,0,3.05,3.05,0,Math.PI*2,true);f.holes.push(hole);
+ const face=mesh(new T.ExtrudeGeometry(f,{depth:.9,bevelEnabled:true,bevelSize:.5,bevelThickness:.6,bevelSegments:8,curveSegments:64}),skin,[0,0,2.5],mouth);face.castShadow=false;
+ mesh(new T.TorusGeometry(3,.2,18,72),mat('#e58d74',.45),[0,0,4],mouth).castShadow=false;
+ const hs=new T.Shape();hs.absarc(0,1.1,7.05,.12,Math.PI-.12,false);const fr=[[-6.2,3.2],[-5.6,4.9],[-4.4,5.3],[-3.6,6.5],[-2.2,5.95],[-1.2,6.75],[.4,6.05],[1.5,6.8],[3,5.9],[4.1,6.1],[5.3,4.6],[6.2,3.2]];fr.forEach(p=>hs.lineTo(...p));hs.closePath();
+ mesh(new T.ExtrudeGeometry(hs,{depth:1.1,bevelEnabled:true,bevelSize:.22,bevelThickness:.3,bevelSegments:5,curveSegments:40}),mat('#4a2c20',.6,{clearcoat:.2}),[0,0,3],mouth).castShadow=false;
+ mesh(new T.SphereGeometry(.36,20,16),mat('#d9925f',.6,{clearcoat:.1}),[0,3.95,4.05],mouth,false).scale.set(1.2,.8,.8);
+ for(const s of [-1,1])mesh(new T.SphereGeometry(1.1,20,16),skin,[s*6.55,.9,2.9],mouth,false).scale.z=.6;
+ for(const s of [-1,1]){const e=new T.Group();e.position.set(s*2.15,4.65,4);mouth.add(e);
+  mesh(new T.SphereGeometry(.86,28,20),mat('#fff',.15),[0,0,0],e,false).scale.set(1,1.12,.5);
+  mesh(new T.SphereGeometry(.5,24,18),mat('#2b1408',.1),[-s*.08,-.12,.3],e,false).scale.z=.5;
+  mesh(new T.SphereGeometry(.15,12,10),new T.MeshBasicMaterial({color:'#fff'}),[.12,.14,.58],e,false);
+  mesh(new T.SphereGeometry(.85,20,14),mat('#ef8b6d',.8,{clearcoat:0}),[s*2.2,-2.6,-.05],e,false).scale.z=.2;
+  mesh(new T.SphereGeometry(1.1,20,16),skin,[s*4.2,-3.4,-1.3],e,false);
+  (mouth.userData.eyes??=[]).push(e)}
+}
+
+/* ---------- keratan gigi ---------- */
+const cut=new T.Group();cut.visible=false;S.add(cut);const parts={},hits=[];let hole,enamelPts;
+{const ex=(s,z,d,m,b=.05)=>mesh(new T.ExtrudeGeometry(s,{depth:d,bevelEnabled:true,bevelSize:b,bevelThickness:b,bevelSegments:4,curveSegments:24}),m,[0,0,z-d],cut);
+ const mir=(s,c)=>{for(const k of c)s.bezierCurveTo(...k)};
+ const en=new T.Shape();en.moveTo(-1.75,-.05);mir(en,[[-2.3,.9,-2.25,2.3,-1.5,2.65],[-1,2.85,-.6,2.25,0,2.2],[.6,2.25,1,2.85,1.5,2.65],[2.25,2.3,2.3,.9,1.75,-.05]]);
+ enamelPts=en.getSpacedPoints(60).filter(p=>p.y>.35);
+ const de=new T.Shape();de.moveTo(-1.62,0);mir(de,[[-1.8,.9,-1.75,1.85,-1.25,2],[-.8,2.15,-.5,1.7,0,1.65],[.5,1.7,.8,2.15,1.25,2],[1.75,1.85,1.8,.9,1.62,0],[1.6,-1.2,1.5,-2.6,1.1,-3.3],[.85,-3.6,.55,-3.1,.5,-2.5],[.45,-1.6,.25,-1.1,0,-1.1],[-.25,-1.1,-.45,-1.6,-.5,-2.5],[-.55,-3.1,-.85,-3.6,-1.1,-3.3],[-1.5,-2.6,-1.6,-1.2,-1.62,0]]);
+ const pu=new T.Shape();pu.moveTo(0,.8);mir(pu,[[.4,.85,.65,1.35,.85,1.2],[1.15,.9,1.05,-.4,1.12,-1.2],[1.15,-2,1.05,-2.6,.98,-3.05],[.9,-3.1,.85,-3.05,.84,-2.9],[.8,-1.6,.6,-.5,0,-.45],[-.6,-.5,-.8,-1.6,-.84,-2.9],[-.85,-3.05,-.9,-3.1,-.98,-3.05],[-1.05,-2.6,-1.15,-2,-1.12,-1.2],[-1.05,-.4,-1.15,.9,-.85,1.2],[-.65,1.35,-.4,.85,0,.8]]);
+ const gu=new T.Shape();gu.moveTo(-14,-16);gu.lineTo(-14,-.4);gu.lineTo(-7,-.4);mir(gu,[[-4.5,-.4,-3.3,-.75,-2.8,-.5],[-2.3,-.2,-2.1,.25,-1.7,.25]]);gu.lineTo(1.7,.25);mir(gu,[[2.1,.25,2.3,-.2,2.8,-.5],[3.3,-.75,4.5,-.4,7,-.4]]);gu.lineTo(14,-.4);gu.lineTo(14,-16);
+ const bo=new T.Shape();bo.moveTo(-14,-16);bo.lineTo(-14,-1.9);mir(bo,[[-6,-1.7,-3,-2.1,-1.6,-1.5]]);bo.lineTo(1.6,-1.5);mir(bo,[[3,-2.1,6,-1.7,14,-1.9]]);bo.lineTo(14,-16);
+ const reg=(id,o)=>{o.userData.part=id;(parts[id]??=[]).push(o);hits.push(o);return o};
+ reg('enamel',ex(en,0,2.2,mat('#ffffff',.12,{clearcoat:1,envMapIntensity:1})));
+ reg('dentin',ex(de,.1,.5,mat('#f7cf7a',.5)));
+ const pul=ex(pu,.17,.2,mat('#f0808c',.4),.03);pul.userData.part='pulpa';hits.push(pul);
+ reg('gusi',ex(gu,-.12,3,mat('#ee6f80',.35),.12));
+ const bn=ex(bo,-.02,.6,mat('#ecd9bd',.8,{clearcoat:0}));bn.userData.part='tulang';hits.push(bn);
+ for(let i=0;i<46;i++){const x=rnd(-6.5,6.5),y=rnd(-5.5,-2.4);if(Math.abs(x)<1.75&&y>-3.9)continue;const d=mesh(new T.SphereGeometry(rnd(.05,.13),10,8),mat('#cfae86',.9,{clearcoat:0}),[x,y,.03],cut,false);d.scale.z=.3}
+ const tube=(id,col,r,ps)=>{const c=new T.CatmullRomCurve3(ps.map(p=>new T.Vector3(p[0],p[1],p[2]??.24)));reg(id,mesh(new T.TubeGeometry(c,50,r,10),mat(col,.3),[0,0,0],cut));
+  const h=reg(id,new T.Mesh(new T.TubeGeometry(c,24,.17,6),new T.MeshBasicMaterial({transparent:true,opacity:0,depthWrite:false})));h.userData.ghost=true;h.position.z=.12;cut.add(h)};
+ tube('saraf','#ffd52e',.065,[[1.05,-9],[1.02,-3.6],[.96,-2.4],[.92,-1],[.75,.1],[.72,.95]]);
+ tube('saraf','#ffd52e',.05,[[.75,.1],[.4,.2],[.15,.62]]);
+ tube('salur','#d81f3d',.065,[[-1.05,-9],[-1.02,-3.6],[-.96,-2.4],[-.92,-1],[-.75,.1],[-.72,.95]]);
+ tube('salur','#3b62d6',.05,[[-1.2,-9],[-1.14,-3.6],[-1.05,-2.4],[-1.03,-1],[-.88,0],[-.88,.7]]);
+ tube('salur','#d81f3d',.05,[[-.75,.1],[-.4,.2],[-.15,.62]]);
+ for(const s of [-1,1]){const o=mesh(TG.geraham,mat('#fffaf0',.18,{clearcoat:1}),[s*4.9,1,-1.4],cut);o.scale.set(1.75,1.55,1.3)}
+ const ho=new T.Shape();ho.moveTo(-.62,.3);ho.quadraticCurveTo(-.25,.02,0,.02);ho.quadraticCurveTo(.25,.02,.62,.3);mir(ho,[[.8,-.3,.45,-.5,.38,-.85],[.3,-1.25,.1,-1.45,0,-1.45],[-.15,-1.45,-.3,-1.2,-.4,-.8],[-.5,-.45,-.8,-.3,-.62,.3]]);
+ hole=new T.Group();hole.position.set(0,2.2,.2);hole.visible=false;cut.add(hole);
+ mesh(new T.ExtrudeGeometry(ho,{depth:.04,bevelEnabled:true,bevelSize:.07,bevelThickness:.03,curveSegments:20}),mat('#7a4a22',.8,{clearcoat:0}),[0,0,0],hole,false);
+ mesh(new T.ShapeGeometry(ho,20),new T.MeshBasicMaterial({color:'#2a1208'}),[0,-.02,.09],hole,false).scale.set(.82,.9,1);
+}
+
+/* gula, kuman, berus, buih */
+const act=new T.Group();cut.add(act);let germs=[];
+const GC=['#8e5bd8','#5fae35','#e0527c','#2f9bd0'];
+function germ(p,s=1){const g=new T.Group(),m=mat(GC[germs.length%4],.35);const b=mesh(new T.SphereGeometry(.3,22,16),m,[0,0,0],g);b.scale.y=.92;
+ for(let i=0;i<9;i++){const a=i/9*Math.PI*2;mesh(new T.SphereGeometry(.075,10,8),m,[Math.cos(a)*.31,Math.sin(a)*.29,0],g,false)}
+ for(const k of [-1,1]){mesh(new T.SphereGeometry(.1,14,10),mat('#fff',.1),[k*.11,.07,.24],g,false);mesh(new T.SphereGeometry(.052,10,8),new T.MeshBasicMaterial({color:'#1c0a12'}),[k*.1,.06,.325],g,false)}
+ const mo=mesh(new T.TorusGeometry(.09,.026,8,14,Math.PI),new T.MeshBasicMaterial({color:'#4a0d22'}),[0,-.13,.28],g,false);mo.rotation.z=Math.PI;
+ g.position.copy(p);g.userData={hp:1,p:p.clone(),s,k:0,ph:rnd(0,6)};g.scale.setScalar(.001);act.add(g);germs.push(g);return g}
+const edge=(t,off)=>{const n=enamelPts.length-1,i=Math.round(clamp(t)*n),p=enamelPts[i],a=enamelPts[Math.max(0,i-1)],b=enamelPts[Math.min(n,i+1)],d=new T.Vector2(b.x-a.x,b.y-a.y).normalize();return new T.Vector3(p.x-d.y*off,p.y+d.x*off,.12)};
+let plaque=[];
+function addPlaque(t){const o=mesh(new T.SphereGeometry(.34,18,12),mat('#e9c23f',.7,{transparent:true,opacity:.95}),null,act);o.position.copy(edge(t,.02));o.position.z=.02;o.scale.set(rnd(.8,1.15),rnd(.45,.65),.6);const e=edge(t,.4),q=edge(t,0);o.rotation.z=Math.atan2(e.y-q.y,e.x-q.x)-Math.PI/2;o.userData={hp:1,p:o.position.clone()};plaque.push(o)}
+const candy=new T.Group();cut.add(candy);candy.visible=false;for(let i=0;i<7;i++){const c=mesh(new T.BoxGeometry(.34,.34,.34),mat(['#ff5d8f','#ffd23f','#fff'][i%3],.25),[rnd(-1.3,1.3),rnd(0,1),rnd(0,.4)],candy);c.rotation.set(rnd(0,3),rnd(0,3),0);c.userData={x:c.position.x,d:i*.12}}
+const brush=new T.Group();cut.add(brush);brush.visible=false;
+{mesh(new T.CapsuleGeometry(.2,6,8,18),mat('#19b7d8',.25),[3.2,.5,0],brush).rotation.z=Math.PI/2-.06;mesh(new T.CapsuleGeometry(.26,1.1,8,18),mat('#19b7d8',.25),[0,.32,0],brush).rotation.z=Math.PI/2;
+ for(let i=0;i<9;i++)for(let j=0;j<3;j++)mesh(new T.CylinderGeometry(.055,.065,.5,8),mat((i+j)%3?'#ffffff':'#ff6f91',.6),[-.62+i*.155,-.1,-.14+j*.14],brush,false);brush.rotation.z=.12}
+const N=110,bub=new T.InstancedMesh(new T.SphereGeometry(1,12,10),new T.MeshPhysicalMaterial({color:'#ffffff',roughness:.05,transparent:true,opacity:.82,envMapIntensity:1.2}),N);bub.frustumCulled=false;cut.add(bub);
+const B=Array.from({length:N},()=>({l:0,p:new T.Vector3(),v:new T.Vector3(),s:0}));let bi=0;const M4=new T.Matrix4(),Q0=new T.Quaternion(),V3=new T.Vector3();
+const foam=(p,n,pw=1)=>{for(;n--;){const b=B[bi++%N];b.l=1;b.s=rnd(.05,.17);b.p.copy(p).add(V3.set(rnd(-.3,.3),rnd(-.2,.2),rnd(.2,.6)));b.v.set(rnd(-1,1)*pw,rnd(.2,1.6)*pw,rnd(0,.6))}};
+
+/* ---------- kamera & UI ---------- */
+const view={p:new T.Vector3(0,2.6,40),t:new T.Vector3(0,1.4,0),hw:6.6,hh:7.4,dy:.04,dx:0},cur={p:new T.Vector3(0,3,60),t:new T.Vector3(0,1.4,0)};
+let W=1,H=1,panelH=170;
+function fit(){W=innerWidth;H=innerHeight;R.setSize(W,H,false);cam.aspect=W/H;panelH=$('panel').offsetHeight+20;const topH=60,free=Math.max(160,H-panelH-topH);
+ cam.setViewOffset(W,H,0,Math.round((panelH-topH)/2),W,H);
+ const th=Math.tan(cam.fov*Math.PI/360),d=Math.max(view.hh/(th*free/H),view.hw/(th*W/H));view.p.set(view.t.x+view.dx*d,view.t.y+view.dy*d,view.t.z+d);cam.updateProjectionMatrix()}
+const look=(t,hw,hh,dy=0,dx=0,snap)=>{view.t.set(...t);Object.assign(view,{hw,hh,dy,dx});fit();if(snap||calm){cur.p.copy(view.p);cur.t.copy(view.t)}};
+new ResizeObserver(fit).observe($('panel'));addEventListener('resize',fit);
+let onGo=null;
+const say=(h,p,btn,fn)=>{$('h').textContent=h;$('p').textContent=p;$('go').hidden=!btn;$('go').textContent=btn||'';onGo=fn||null;fit()};
+$('go').onclick=()=>{wake();tone(520,.1,'triangle',.15,760);const f=onGo;onGo=null;f&&f()};
+let labels=[];const label=(t,p)=>{const b=document.createElement('b');b.textContent=t;$('labels').append(b);labels.push({b,p:new T.Vector3(...p)})},noLabels=()=>{labels.forEach(l=>l.b.remove());labels=[]};
+let timers=[];const after=(s,f)=>timers.push(setTimeout(f,s*1000));
+$('snd').onclick=()=>{wake();on=!on;$('snd').setAttribute('aria-pressed',on);$('wave').style.opacity=on?1:0;if(!on&&scrubGain)scrubGain.gain.value=0};
+const wipe=f=>{sfx.whoosh();$('iris').classList.add('on');after(.36,()=>{f();$('iris').classList.remove('on')})};
+let level=0,mode='',step=0,miss=0,shake=0,decay=0,decayTo=0,done=new Set();
+function reset(l){timers.forEach(clearTimeout);timers=[];$('iris').classList.remove('on');noLabels();level=l;step=0;mode='';glow=[];germs.forEach(g=>act.remove(g));plaque.forEach(g=>act.remove(g));germs=[];plaque=[];brush.visible=candy.visible=hole.visible=false;decay=decayTo=0;$('bar').style.display='none';
+ teeth.forEach(t=>{t.material.color.set('#fffaf0');t.material.emissive.set(0)});const inM=l<2||l===4;food&&mouth.remove(food);food=null;held=false;yuck=0;happy=0;chew=0;mouth.visible=inM;cut.visible=!inM;S.background=new T.Color(inM?'#ffb38a':'#ffd9c9');[1,2,3,4].forEach(i=>$('n'+i).setAttribute('aria-current',i===l))}
+let glow=[],food=null,held=false,yuck=0,happy=0,chew=0,near=null;
+for(const i of [1,2,3,4])$('n'+i).onclick=()=>{wake();wipe([,L1,L2,L3,L4][i])};
+
+/* mula */
+function intro(){reset(0);look([0,1.3,0],6.3,7.1,.04);say('Masuk dalam gigi','Jom masuk mulut Adam dan tengok apa yang tersembunyi!','Masuk mulut',()=>{sfx.whoosh();L1(true)})}
+
+/* tahap 1 */
+const KIND={kacip:['Gigi kacip','Ketuk gigi kacip. Ia di depan sekali dan tepinya nipis.','Gigi kacip memotong makanan, macam gunting.'],
+ taring:['Gigi taring','Ketuk gigi taring. Hujungnya tajam, di sebelah gigi kacip.','Gigi taring mengoyakkan makanan, macam daging.'],
+ geraham:['Gigi geraham','Ketuk gigi geraham. Ia lebar dan duduk di belakang.','Gigi geraham mengunyah makanan sampai lumat.']},KO=['kacip','taring','geraham'];
+function L1(keep){reset(1);look([0,0,.6],2.75,2.95,.02,0,!keep);ask1()}
+function ask1(){const k=KO[step];teeth.forEach(t=>{t.material.emissive.set(0);t.material.color.set('#fffaf0')});glow=[];
+ if(!k){done.add(1);say('Gigi kekal ada 32 batang','Gigi susu pula 20 batang. Gigi susu tercabut, lalu gigi kekal menggantikannya.','Beri Adam makan',()=>L4(true));return}
+ mode='type';say('Cari '+KIND[k][0].toLowerCase(),KIND[k][1])}
+function tap1(o){const k=KO[step],u=o.userData;u.k=1;if(u.kind===k){mode='';sfx.ok();glow=teeth.filter(t=>t.userData.kind===k);glow.forEach((t,i)=>{t.userData.k=1+i*.05;t.material.color.set('#7fe9d8')});step++;say('Betul! '+KIND[k][0],KIND[k][2],'Seterusnya',ask1)}
+ else{miss++;sfx.no();u.bad=1;say('Itu '+KIND[u.kind][0].toLowerCase(),KIND[k][1])}}
+
+/* Adam makan */
+const NC=90,crumb=new T.InstancedMesh(new T.IcosahedronGeometry(1,0),new T.MeshStandardMaterial({roughness:.6}),NC);crumb.frustumCulled=false;mouth.add(crumb);
+const C=Array.from({length:NC},()=>({l:0,p:new T.Vector3(),v:new T.Vector3(),s:0}));let ci=0;const col=new T.Color();
+for(let i=0;i<NC;i++)crumb.setColorAt(i,col.set('#fff'));
+const crumbs=(p,n,cs)=>{for(;n--;){const i=ci++%NC,b=C[i];b.l=1;b.s=rnd(.04,.12);b.p.copy(p).add(V3.set(rnd(-.4,.4),rnd(-.2,.4),rnd(.2,.7)));b.v.set(rnd(-2,2),rnd(1,3.4),rnd(0,1.8));crumb.setColorAt(i,col.set(cs[n%cs.length]))}crumb.instanceColor.needsUpdate=true};
+/* tukar bucu dalam sfera gigitan menjadi lekuk */
+const paint=(g,f)=>{const v=g.attributes.position,a=new Float32Array(v.count*3);for(let i=0;i<v.count;i++){col.set(f(v.getX(i),v.getY(i),v.getZ(i)));col.toArray(a,i*3)}g.setAttribute('color',new T.BufferAttribute(a,3))};
+function bite(m,c,rad,flesh){const g=m.geometry,v=g.attributes.position,k=g.attributes.color,q=new T.Vector3(),o=new T.Vector3(...c);col.set(flesh);
+ for(let i=0;i<v.count;i++){q.fromBufferAttribute(v,i);const d=q.distanceTo(o);if(d<rad){q.sub(o).setLength(rad*(1+.05*Math.sin(i*1.7))).add(o);v.setXYZ(i,q.x,q.y,q.z);k.setXYZ(i,col.r,col.g,col.b)}}
+ v.needsUpdate=k.needsUpdate=true;g.computeVertexNormals()}
+const vm=(rough,x)=>mat('#fff',rough,{vertexColors:true,...x});
+const FOOD=[
+ {kind:'kacip',name:'epal',job:'memotong',n:3,at:[0,0,3],sc:1,cs:['#fff3c9','#d92b2b'],verb:'Ketuk untuk gigit!',end:['Krap! Epal terpotong','Gigi kacip nipis dan tajam, jadi ia memotong makanan.'],
+  make(){const f=new T.Group(),g=new T.SphereGeometry(.85,72,54),v=g.attributes.position;for(let i=0;i<v.count;i++){const x=v.getX(i),y=v.getY(i),z=v.getZ(i),h=Math.hypot(x,z);v.setXYZ(i,x*(1+.1*y),y-.3*Math.sign(y)*Math.exp(-h*h*9),z*(1+.1*y))}paint(g,(x,y,z)=>y>.42&&Math.sin(x*9+z*7)>.5?'#f0632f':'#d8232f');g.computeVertexNormals();
+   f.userData.m=mesh(g,vm(.22,{clearcoat:1}),[0,0,0],f);mesh(new T.CylinderGeometry(.04,.055,.42,8),mat('#5b3a1e',.8),[0,.76,0],f).rotation.z=-.2;const l=mesh(new T.SphereGeometry(.24,16,10),mat('#4fae3a',.5),[.28,.86,0],f);l.scale.set(1.1,.18,.55);l.rotation.z=.4;return f},
+  hit(f,i){bite(f.userData.m,[[-.35,.72,.62],[.42,.6,.7],[.02,.05,1.02]][i],.52,'#fff1c4')}},
+ {kind:'taring',name:'ayam goreng',job:'mengoyak',n:3,at:[1.05,0,2.9],sc:.95,cs:['#f3dcb8','#b5651d','#8f4a12'],verb:'Ketuk untuk koyakkan!',end:['Ayam terkoyak!','Gigi taring tajam, jadi ia mengoyakkan makanan macam daging.'],
+  make(){const f=new T.Group(),g=new T.SphereGeometry(.8,72,54),v=g.attributes.position;for(let i=0;i<v.count;i++){let x=v.getX(i),y=v.getY(i),z=v.getZ(i);const t=(y+.8)/1.6,k=lerp(.5,1.05,Math.sqrt(clamp(t))),b=1+.03*Math.sin(x*9.3+y*4.1+Math.sin(z*7)*1.7)+.022*Math.sin(y*13.7+z*8.9+Math.cos(x*11)*2)+rnd(-.006,.006);v.setXYZ(i,x*k*b,y*1.12*b,z*k*b)}paint(g,(x,y,z)=>(()=>{const n=Math.sin(x*6.1+Math.sin(y*5.3+z*3)*2)+Math.sin(y*7.7+Math.cos(z*6.1)*2)+rnd(-.5,.5);return n>1?'#9a4a0c':n>-.2?'#c77722':'#dd9a3c'})());g.computeVertexNormals();
+   f.userData.m=mesh(g,vm(.55,{clearcoat:.35}),[0,.15,0],f);const bn=mat('#fff4df',.35);mesh(new T.CylinderGeometry(.13,.16,.9,14),bn,[0,-1.05,0],f);for(const s of [-1,1])mesh(new T.SphereGeometry(.19,16,12),bn,[s*.13,-1.5,0],f);f.rotation.z=.5;return f},
+  hit(f,i){bite(f.userData.m,[[-.3,.72,.55],[.4,.45,.62],[-.05,.0,.92]][i],.5,'#f6e2c4')}},
+ {kind:'geraham',name:'nasi lemak',job:'mengunyah sampai lumat',n:7,at:[1.35,.05,.75],sc:.72,cs:['#fffdf5','#fff','#d3391f','#ffd04a'],verb:'Ketuk laju-laju untuk kunyah!',end:['Nasi lemak dah lumat!','Gigi geraham lebar, jadi ia mengunyah makanan sampai lumat.'],
+  make(){const f=new T.Group(),u=f.userData,lf=mesh(new T.CylinderGeometry(1.25,1.15,.07,40),mat('#3f9b3f',.45),[0,-.52,0],f);u.leaf=lf;
+   const n=420,rice=new T.InstancedMesh(new T.CapsuleGeometry(.05,.1,3,8),mat('#fffdf3',.4),n),e=new T.Euler(),q=new T.Quaternion();for(let i=0;i<n;i++){const a=i*2.4,h=Math.acos(1-i/n),R=.86;q.setFromEuler(e.set(rnd(0,3),rnd(0,3),rnd(0,3)));M4.compose(V3.set(Math.sin(h)*Math.cos(a)*R,Math.cos(h)*R*.95-.45,Math.sin(h)*Math.sin(a)*R),q,new T.Vector3(1,1,1));rice.setMatrixAt(i,M4)}rice.castShadow=true;const core=mesh(new T.SphereGeometry(.82,28,20,0,6.3,0,1.6),mat('#f7f1df',.6),[0,-.47,0],f);
+   f.add(rice);const top=new T.Group();f.add(top);const eg=mesh(new T.SphereGeometry(.36,24,18),mat('#fff',.2),[-.42,.08,.68],top);eg.scale.set(1,1.2,.4);mesh(new T.SphereGeometry(.18,18,14),mat('#ffb52e',.4),[-.42,.06,.8],top).scale.z=.5;
+   const sb=mesh(new T.SphereGeometry(.38,24,18),mat('#c22a12',.2,{clearcoat:1}),[.12,.42,.32],top);sb.scale.set(1.15,.5,1);for(let i=0;i<4;i++){const c=mesh(new T.CylinderGeometry(.21,.21,.06,24),mat('#d6efb0',.4),[.36+i*.12,-.1-i*.07,.72-i*.06],top);c.rotation.x=1.3;mesh(new T.TorusGeometry(.205,.03,8,24),mat('#3b8f3a',.4),[0,0,0],c).rotation.x=Math.PI/2}
+   for(let i=0;i<5;i++)mesh(new T.SphereGeometry(.075,10,8),mat('#a3622c',.5),[rnd(-.5,.2),rnd(.2,.36),rnd(.45,.62)],top).scale.x=1.4;
+   const pm=mesh(new T.SphereGeometry(.7,30,22),mat('#f3c9a0',.35),[0,-.12,0],f);pm.scale.setScalar(.01);Object.assign(u,{rice,core,top,pm});return f},
+  hit(f,i){const u=f.userData,k=(i+1)/7;u.rice.scale.set(1+.15*k,1-.6*k,1+.15*k);u.core.scale.y=1-.6*k;u.top.scale.setScalar(Math.max(.01,1-k*1.15));u.pm.scale.set(.6+.6*k,.3+.35*k,.6+.6*k);if(k>.7){u.rice.scale.setScalar(.01);u.core.scale.setScalar(.01)}}}];
+const HOME=[0,-2.35,4.7],goal=new T.Vector3(...HOME);let fd=null,hits2=0,dragP=[0,0],fs=0,fsTo=1;
+const closeUp=()=>look([0,-.25,.6],2.85,3.7,.02),faceView=()=>look([0,1.3,0],6.3,7.1,.04);
+function L4(keep){reset(4);closeUp();if(!keep){cur.p.copy(view.p);cur.t.copy(view.t)}feed()}
+function feed(){glow=[];teeth.forEach(t=>{t.material.emissive.set(0);t.material.color.set('#fffaf0')});if(food)mouth.remove(food);food=null;happy=0;closeUp();fd=FOOD[step];
+ if(!fd){faceView();happy=1;say('Adam dah kenyang!','Kacip memotong, taring mengoyak, geraham mengunyah. Jom tengok apa ada dalam gigi.','Masuk dalam gigi',()=>{happy=0;look([1.45,-1.5,.6],.5,.5,.1);wipe(L2)});return}
+ food=fd.make();mouth.add(food);goal.set(...HOME);food.position.set(0,-6,5);fs=.2;fsTo=.85;hits2=0;mode='drag';held=false;ask4();sfx.pop()}
+const ask4=()=>say('Adam nak makan '+fd.name,'Tarik '+fd.name+' ke gigi yang boleh '+fd.job+'.');
+function nearest(x,y){let b=70,o=null;for(const t of teeth){t.getWorldPosition(V3).project(cam);const d=Math.hypot((V3.x+1)/2*W-x,(1-V3.y)/2*H-y)*(t.userData.kind==='taring'?.6:1);if(d<b){b=d;o=t.userData.kind}}return o}
+function hover(k){if(k===near)return;near=k;noLabels();teeth.forEach(t=>t.material.color.set(k&&t.userData.kind===k?'#a9f0e4':'#fffaf0'));if(k)label(KIND[k][0],[0,3.1,4])}
+function dragTo(e){aim(e);plane.constant=-4.3;if(ray.ray.intersectPlane(plane,hit))goal.set(hit.x,hit.y+.25,4.3);plane.constant=-.35;dragP=[e.clientX,e.clientY];hover(nearest(...dragP))}
+function drop(){held=false;const k=near;hover(null);if(!k){goal.set(...HOME);return}
+ if(k===fd.kind){mode='chew';goal.set(...fd.at);fsTo=fd.sc;if(food.userData.leaf)food.userData.leaf.visible=false;sfx.ok();say(fd.verb,'Gigi '+k+' sesuai untuk '+fd.name+'.')}
+ else{mode='';miss++;yuck=1.9;sfx.bleh();faceView();goal.set(0,-1.2,6);after(.25,()=>goal.set(...HOME));say('Eh, tak boleh!',KIND[k][0]+' bukan untuk '+fd.job+'. Cuba gigi lain.');after(1.9,()=>{closeUp();mode='drag';ask4()})}}
+function chomp(){if(food.position.distanceTo(goal)>.5)return;chew=1;const i=hits2++;after(.13,()=>{if(!food)return;sfx.crunch();fd.hit(food,i);crumbs(food.position,9,fd.cs);
+ if(i+1>=fd.n){after(.55,()=>{goal.set(0,-.1,-4.2);fsTo=.12;sfx.gulp()});after(1.2,()=>{food.visible=false;happy=1;faceView();sfx.win();step++;say(fd.end[0],fd.end[1],'Seterusnya',feed)})}});if(hits2>=fd.n)mode=''}
+
+/* tahap 2 */
+const PT=[['enamel','Enamel','Ketuk lapisan putih yang paling luar.','Enamel ialah bahagian paling keras. Ia melindungi gigi.',[0,2.95,.3]],
+ ['dentin','Dentin','Ketuk lapisan kuning di bawah enamel.','Dentin lebih lembut daripada enamel. Kalau enamel rosak, dentin terdedah.',[0,1.32,.4]],
+ ['gusi','Gusi','Ketuk bahagian merah jambu yang memeluk gigi.','Gusi memegang dan melindungi akar gigi.',[-2.55,-1.05,.4]],
+ ['saraf','Saraf','Ketuk urat kuning di dalam gigi.','Saraf buat kita rasa sejuk, panas dan sakit. Sebab itu gigi boleh ngilu!',[1.75,-2.65,.4]],
+ ['salur','Salur darah','Ketuk urat merah dan biru di dalam gigi.','Salur darah membawa oksigen dan nutrien kepada gigi.',[-1.75,-3.3,.4]]],
+ PN={pulpa:'pulpa, ruang lembut di tengah gigi',tulang:'tulang rahang',enamel:'enamel',dentin:'dentin',gusi:'gusi',saraf:'saraf',salur:'salur darah'};
+function L2(){reset(2);look([0,-.45,0],3.1,3.85,.14,.3,true);cur.p.z*=.55;ask2()}
+function ask2(){const q=PT[step];glow=[];if(!q){done.add(2);say('Kamu dah kenal struktur gigi!','Enamel, dentin, gusi, saraf dan salur darah. Sekarang tengok apa jadi kalau malas gosok gigi.','Tengok',()=>wipe(L3));return}
+ mode='part';say('Cari '+q[1].toLowerCase(),q[2])}
+function tap2(id){const q=PT[step];if(id===q[0]){mode='';sfx.ok();glow=parts[id];label(q[1],q[4]);if(id==='saraf'){shake=1;sfx.zap()}step++;say('Betul! '+q[1],q[3],'Seterusnya',ask2)}
+ else{miss++;sfx.no();say('Itu '+PN[id],q[2])}}
+
+/* tahap 3 */
+function L3(){reset(3);look([0,1.15,0],2.95,2.75,.14,.26,true);cur.p.z*=1.3;candy.visible=true;candy.children.forEach(c=>{c.position.y=6;c.scale.setScalar(1)});candy.userData.t=0;mode='story';
+ say('Adam makan gula-gula…','Lepas tu, dia tidur tanpa gosok gigi.');
+ after(2,()=>{[.3,.42,.5,.58,.7].forEach((t,i)=>after(i*.18,()=>{germ(edge(t,.3));sfx.pop()}));say('Kuman makan gula','Kuman dalam plak menghasilkan asid.')});
+ after(4.6,()=>{decayTo=.34;tone(300,.9,'sawtooth',.05,90);say('Asid merosakkan enamel','Hari demi hari, lubang kecil muncul.')});
+ after(7.4,()=>{decayTo=.68;tone(260,.9,'sawtooth',.05,80);say('Lubang sampai ke dentin','Dentin lebih lembut, jadi ia cepat rosak.')});
+ after(10.2,()=>{decayTo=1;after(.9,()=>{shake=1.6;sfx.zap();glow=parts.saraf});say('Aduh, sakit!','Lubang tak boleh baik sendiri. Adam kena jumpa doktor gigi.','Putar balik masa',L3b)})}
+function L3b(){reset(3);look([0,1.35,0],2.95,2.6,.12,.2);mode='brush';sfx.whoosh();for(let i=0;i<11;i++)addPlaque(.04+i*.092);for(let i=0;i<10;i++)after(.15+i*.09,()=>germ(edge(.06+i*.098,.36)));
+ brush.visible=true;brush.position.set(1.7,3.6,.5);$('bar').style.display='block';$('bar').firstElementChild.style.width='0';say('Gosok sampai bersih!','Tekan dan gerakkan berus di atas gigi.')}
+function winL3(){mode='';done.add(3);scrubGain&&(scrubGain.gain.value=0);sfx.win();for(let i=0;i<6;i++)after(i*.12,()=>foam(edge(i/5,.4),10,1.5));
+ say('Gigi Adam selamat!','Gosok gigi 2 kali sehari guna ubat gigi berfluorida. Kurangkan makanan manis.','Main lagi',()=>{miss=0;wipe(intro)})}
+
+/* ---------- sentuhan ---------- */
+const ray=new T.Raycaster(),mp=new T.Vector2(),plane=new T.Plane(new T.Vector3(0,0,1),-.35),hit=new T.Vector3();let down=false,last=null,scrub=0;
+const aim=e=>{mp.set(e.clientX/W*2-1,1-e.clientY/H*2);ray.setFromCamera(mp,cam)};
+const cv=$('c');
+cv.addEventListener('pointerdown',e=>{wake();aim(e);down=true;try{cv.setPointerCapture(e.pointerId)}catch{}
+ if(mode==='type'){let o=ray.intersectObjects(teeth)[0]?.object;
+  if(!o){let best=34;for(const t of teeth){t.getWorldPosition(V3).project(cam);const d=Math.hypot((V3.x+1)/2*W-e.clientX,(1-V3.y)/2*H-e.clientY);if(d<best){best=d;o=t}}}
+  o&&tap1(o)}
+ else if(mode==='part'){const h=ray.intersectObjects(hits)[0];h&&tap2(h.object.userData.part)}
+ else if(mode==='drag'){held=true;dragTo(e)}else if(mode==='chew')chomp();
+ else if(mode==='brush'){last=null;move(e)}});
+function move(e){if(mode==='drag'&&held)return dragTo(e);if(mode!=='brush'||!down)return;aim(e);if(!ray.ray.intersectPlane(plane,hit))return;brush.position.set(clamp(hit.x,-3.2,3.2),clamp(hit.y,-.3,4),.55);
+ if(last){const d=Math.min(hit.distanceTo(last),.6);let any=false;
+  for(const o of [...germs,...plaque]){const u=o.userData;if(u.hp<=0)continue;if(Math.hypot(u.p.x-hit.x,u.p.y-hit.y)<.72){any=true;u.hp-=d*(o.isMesh?.42:.5);u.hit=1;if(u.hp<=0){if(!o.isMesh){sfx.pop();foam(u.p,12,1.3)}else foam(u.p,4)}}}
+  if(any||hit.y<2.9&&Math.abs(hit.x)<2.3){scrub=Math.min(1,scrub+d*2);if(Math.random()<d*3)foam(hit,2,.6)}
+  const all=[...germs,...plaque];if(all.length>20){const left=all.reduce((s,o)=>s+Math.max(0,o.userData.hp),0)/all.length;$('bar').firstElementChild.style.width=(1-left)*100+'%';if(left<.05){for(const o of all){if(!o.isMesh&&o.userData.hp>0)foam(o.userData.p,12,1.3);o.userData.hp=0}$('bar').firstElementChild.style.width='100%';winL3()}}}
+ last=(last||new T.Vector3()).copy(hit)}
+cv.addEventListener('pointermove',move);for(const n of ['pointerup','pointercancel'])cv.addEventListener(n,()=>{down=false;last=null;if(held&&mode==='drag')drop()});
+
+/* ---------- gelung ---------- */
+let t0=performance.now(),time=0;
+function frame(now){const dt=Math.min(.05,(now-t0)/1000);t0=now;time+=dt;
+ const k=1-Math.exp(-dt*3.2);cur.p.lerp(view.p,k);cur.t.lerp(view.t,k);cam.position.copy(cur.p);const sway=calm?0:mouth.visible?.12:.18;cam.position.x+=Math.sin(time*.6)*sway;cam.position.y+=Math.cos(time*.5)*sway*.6;
+ shake=Math.max(0,shake-dt*1.6);if(shake&&!calm)cam.position.x+=Math.sin(time*70)*shake*.12;cam.lookAt(cur.t);
+ if(mouth.visible){const u=mouth.userData;u.uvula.rotation.z=Math.sin(time*2)*.14;yuck=Math.max(0,yuck-dt);chew=Math.max(0,chew-dt*4.2);const yk=clamp(yuck*2);u.tongue.position.y=-.12+Math.sin(time*1.4)*.04+yk*.5;u.tongue.position.z=.1+yk*(2.5+.25*Math.sin(time*22));
+  const gulp=happy?.32+.3*Math.abs(Math.sin(time*5)):0,ch=Math.max(Math.sin((1-chew)*Math.PI)*(chew>0?.62:0),gulp);u.jaws[0].rotation.x=.56-.42*ch;u.jaws[0].position.y=-1.25+.5*ch;u.jaws[1].rotation.x=-.5+.36*ch;u.jaws[1].position.y=1.25-.5*ch;
+  if(food){food.position.lerp(goal,1-Math.exp(-dt*(held?18:8)));fs=lerp(fs,fsTo,1-Math.exp(-dt*8));const sq=chew>0?Math.sin((1-chew)*Math.PI)*.22:0;food.scale.set(fs*(1+sq*.5),fs*(1-sq),fs*(1+sq*.5));if(mode==='drag'&&!held){food.position.y+=Math.sin(time*4)*.006;food.rotation.y=Math.sin(time*1.6)*.35}else food.rotation.y*=.85}
+  C.forEach((b,i)=>{if(b.l>0){b.l-=dt*1.2;b.v.y-=dt*9;b.p.addScaledVector(b.v,dt)}const s=b.l>0?b.s*Math.min(1,b.l*3):0;M4.compose(b.p,Q0,V3.set(s,s,s));crumb.setMatrixAt(i,M4)});crumb.instanceMatrix.needsUpdate=true;
+  const bl=yuck?.22:(time%3.7)<.13?.1:1;u.eyes.forEach(e=>{e.children[0].scale.y=1.12*bl;e.children[1].scale.y=bl;e.children[2].visible=bl>.5});
+  for(const o of teeth){const q=o.userData;if(q.k>0){q.k=Math.max(0,q.k-dt*1.7);const s=1+.24*Math.sin(clamp(1-q.k)*Math.PI);o.scale.copy(q.base).multiplyScalar(s);if(q.bad){o.rotation.z=Math.sin(q.k*30)*.16*q.k;if(!q.k)q.bad=0}}}}
+ const pulse=.25+.22*Math.sin(time*6);
+ for(const o of teeth){const g=glow.includes(o);if(g)o.material.emissive.setRGB(.04*pulse,.75*pulse,.65*pulse)}
+ for(const id in parts)for(const o of parts[id])if(!o.userData.ghost){const g=glow.includes(o),e=o.material.emissive;g?e.copy(o.material.color).multiplyScalar(pulse*.7):e.set(0)}
+ if(cut.visible){
+  if(candy.visible){candy.userData.t+=dt;candy.children.forEach(c=>{const t=candy.userData.t-c.userData.d;if(t>0){const g=clamp(t/.7),y=c.userData.x**2>.6?2.95:2.55;c.position.y=lerp(6,y,g*g);if(t<.8)c.rotation.x+=dt*5}if(candy.userData.t>3.2)c.scale.multiplyScalar(Math.exp(-dt*2))})}
+  decay+=clamp(decayTo-decay,-dt*.5,dt*.5);hole.visible=decay>.01;hole.scale.set(.35+.65*decay,Math.max(.01,decay),1);
+  for(const g of germs){const u=g.userData;u.k=Math.min(1,u.k+dt*3);u.hit=Math.max(0,(u.hit||0)-dt*5);let s=u.s*(1+.6*Math.sin(u.k*Math.PI)*(1-u.k))*u.k;if(u.hp<=0){u.dead=(u.dead||0)+dt*5;s*=Math.max(0,1-u.dead)}g.scale.setScalar(Math.max(.001,s*(1-.15*u.hit)));g.position.set(u.p.x+Math.sin(time*40)*.05*u.hit,u.p.y+Math.abs(Math.sin(time*4+u.ph))*.09,.2);g.rotation.z=Math.sin(time*3+u.ph)*.16}
+  for(const o of plaque)o.material.opacity=Math.max(0,o.userData.hp)*.95,o.visible=o.userData.hp>0;
+  if(brush.visible&&!down)brush.position.y+=Math.sin(time*3)*.002;
+  B.forEach((b,i)=>{if(b.l>0){b.l-=dt*1.1;b.p.addScaledVector(b.v,dt);b.v.multiplyScalar(1-dt*1.5)}const s=b.l>0?b.s*Math.min(1,b.l*3):0;M4.compose(b.p,Q0,V3.set(s,s,s));bub.setMatrixAt(i,M4)});bub.instanceMatrix.needsUpdate=true}
+ scrub=Math.max(0,scrub-dt*4);if(scrubGain)scrubGain.gain.setTargetAtTime(on&&mode==='brush'?scrub*.16:0,ac.currentTime,.03);
+ cam.updateMatrixWorld();for(const l of labels){V3.copy(l.p).project(cam);const w=l.b.offsetWidth/2,x=clamp((V3.x+1)/2*W,w+6,W-w-6),y=(1-V3.y)/2*H;l.b.style.transform=`translate(${x}px,${y}px) translate(-50%,-50%)`}
+ R.render(S,cam);requestAnimationFrame(frame)}
+document.fonts?.ready.then(fit);
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({level}));
+const boot=d=>{const l=d?.level;l>0&&l<5?[,L1,L2,L3,L4][l]():intro();requestAnimationFrame(frame)};
+hot?.ready?hot.ready(boot):boot(hot?.data);
+}}
+</script>
+</body>
+</html>
