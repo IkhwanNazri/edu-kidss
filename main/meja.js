@@ -1,4 +1,10 @@
 /* rangka permainan atas meja: semua arahan muncul di tempat kejadian, tiada panel bawah */
+/* modal arahan: besar, di tengah, permainan berhenti sekejap sampai budak tekan Okay */
+{let el=null,tm=0;const W=EK.w3,$=EK.$;
+EK.modalTutup=()=>{clearTimeout(tm);if(!el)return;el.remove();el=null;W.jeda=0;$('app').classList.remove('mdb')};
+EK.rehat=ms=>new Promise(r=>{let t=performance.now(),l=ms;const f=()=>{const n=performance.now();if(!W.jeda)l-=n-t;t=n;l<=0&&!W.jeda?r():setTimeout(f,Math.max(16,Math.min(80,l)))};f()});
+EK.modal=(h,{av='',bc='#ffc91f',ulang,auto}={})=>{EK.modalTutup();if(W.fast&&!EK.modalUji)return;const d=el=document.createElement('div');d.className='md';d.setAttribute('role','dialog');d.setAttribute('aria-live','polite');d.style.cssText=`--av:${av||'none'};--bc:${bc||'#ffc91f'}`;d.innerHTML=`<div class="mk${av?'':' xa'}">${av?'<i class="ma"></i>':''}<div class="mt">${h}</div><div class="mb">${ulang?`<button class="ms" aria-label="Dengar lagi">${EK.I.snd(true)}</button>`:''}<button class="go">Okay</button></div></div>`;$('app').append(d);W.jeda=24;$('app').classList.add('mdb');const t0=performance.now(),tt=()=>{if(el!=d)return;EK.sfx.tap();EK.modalTutup()};d.onclick=e=>{if(e.target.closest('.ms')){clearTimeout(tm);ulang();return}if(e.target.closest('.go')||performance.now()-t0>500)tt()};
+if(auto){d.classList.add('au');const ms=Math.max(2200,d.innerText.split(/\s+/).length*380);d.style.setProperty('--t',ms+'ms');tm=setTimeout(()=>el==d&&EK.modalTutup(),ms)}else d.querySelector('.go').focus({preventScroll:true,focusVisible:false})}}
 {
 const {$,qa,esc,S,sfx,sheet,shut,I,wait,calm}=EK,W=EK.w3;
 /* gambar kecil dari barang 3D sebenar */
@@ -14,11 +20,11 @@ EK.buat=(id,nm,o)=>{
 const sec=document.createElement('section');sec.id=id;sec.className='scr thru gm';sec.style.cssText=`background:${o.latar||'#7fd6f5'};--bc:${o.warna||'#ffcf3f'}`;sec.innerHTML=`<div class="at"><div class="top"><button class="ic" data-back aria-label="Balik"></button><h2>${nm}</h2><span class="bin"></span></div><div class="bb" aria-live="polite"></div></div>`;$('tabs').before(sec);
 const bb=sec.querySelector('.bb'),bin=sec.querySelector('.bin');
 let run=0,tm=0,T,V,wt=null,dr=null,fx=[],idle=0,pt=null;
-const g={id,sec,q:[],say(h,k,rate){bb.innerHTML=h;bb.classList.remove('p');void bb.offsetWidth;bb.classList.add('p');if(k)EK.cakap(k,rate);bb.onclick=k?()=>EK.cakap(k,rate):null;st.sc&&st.size()},
+const g={id,sec,q:[],say(...ar){const[h,k,rate]=ar;bb.innerHTML=h;g._tnyT&&g._tnyT(h);if(h&&(ar.length>1||!g._md1)&&!g._tnyT){const nm=k==null||k=='gi4'||/^n?\d+$/.test(''+k);g._md1=(g._md1||0)+1;EK.modal(h,{av:bb.style.getPropertyValue('--av'),bc:o.warna,ulang:k?()=>EK.cakap(k,rate):null,auto:nm&&g._md1>3})}bb.classList.remove('p');void bb.offsetWidth;bb.classList.add('p');if(k)EK.cakap(k,rate);bb.onclick=()=>{if(!h||g._tnyT)return;if(k)EK.cakap(k,rate);EK.modal(h,{av:bb.style.getPropertyValue('--av'),bc:o.warna,ulang:k?()=>EK.cakap(k,rate):null})};st.sc&&st.size()},
 bintang(i,n){bin.style.setProperty('--s',n>7?'14px':n>5?'18px':'24px');bin.innerHTML=Array.from({length:n},(_,j)=>`<span class="${j<i?'y':''}">${I.star}</span>`).join('')},
 /* semua janji hanya sambung jika permainan ini masih berjalan */
 hid(p){const my=run;return new Promise(r=>p.then(v=>my==run&&W.cur==st&&r(v)))},
-wait:ms=>g.hid(wait(ms)),tw:(d,f)=>g.hid(W.tw(d,f)),habis:ms=>g.hid(EK.habis(ms)),
+tnyTutup(){g._tnyT=null;sec.classList.remove('tny')},wait:ms=>g.hid(EK.rehat(ms)),tw:(d,f)=>g.hid(W.tw(d,f)),habis:ms=>g.hid(EK.habis(ms).then(()=>EK.rehat(0))),
 panah(k){pt=k;idle=0;st.pn&&(st.pn.ke=null)},
 ketuk(list,k){return g.hid(new Promise(r=>{wt={list,r};g.panah(k||null)}))},
 /* tunggu sampai pilihan betul */
@@ -36,8 +42,8 @@ async sentuh(p,{h=g.R,pin=1,grip=.4}={}){await g.hid(h.go(p,{pin,t:.24}));await 
 async bawa(q,to,{h=g.R,pin=1,arc=.7,t=.36,balik=1,tinggi=.35}={}){const p=g.wp(q);p.y+=tinggi;await g.hid(h.go(p,{pin,t:.24}));await g.hid(h.grip(.14,.52,pin,.08));const d=q.position.clone().sub(h.at(pin)),of=g.tiap(()=>q.position.copy(h.at(pin)).add(d));await g.hid(h.go(to.clone().sub(d),{pin,t,arc,grip:.52}));of();q.position.copy(to);sfx.letak();await g.hid(h.grip(.52,.14,pin,.07));if(balik)h.back()},
 sorak(t,p){EK.sorak(t);sfx.ok();W.burst(p||new T.Vector3(0,1,0),24,3,.08)},
 betul(p){sfx.ok();W.burst(p,12,2.4,.06)},
-tamat(tj,ms,lagi){g.panah(null);const s=Math.max(20,g.skor-g.silap*5);EK.finish(id,s,tj,ms,lagi||g.mula)},
-W,get T(){return T},get V(){return V},get K(){return V.kit},get R(){return st.R},get L(){return st.L},get st(){return st},get sc(){return st.sc},silap:0,skor:0,mula(){run++;g.silap=0;g.skor=0;EK.diam();o.menu?o.menu(g):o.main(g)},mulai(...a){run++;shut();g.silap=0;g.skor=0;g.baru();o.main(g,...a)}};
+tamat(tj,ms,lagi){EK.modalTutup();g.panah(null);const s=Math.max(20,g.skor-g.silap*5);EK.finish(id,s,tj,ms,lagi||g.mula)},
+W,get T(){return T},get V(){return V},get K(){return V.kit},get R(){return st.R},get L(){return st.L},get st(){return st},get sc(){return st.sc},silap:0,skor:0,mula(){EK.modalTutup();g.tnyTutup();g._md1=0;run++;g.silap=0;g.skor=0;EK.diam();o.menu?o.menu(g):o.main(g)},mulai(...a){EK.modalTutup();g.tnyTutup();g._md1=0;run++;shut();g.silap=0;g.skor=0;g.baru();o.main(g,...a)}};
 const keP=(e,y)=>{const r=W.cv.getBoundingClientRect(),v=new T.Vector3((e.clientX-r.left)/r.width*2-1,1-(e.clientY-r.top)/r.height*2,.5).unproject(st.cam).sub(st.cam.position).normalize();return st.cam.position.clone().addScaledVector(v,(y-st.cam.position.y)/v.y)};
 let dn=0,sx=0,sy=0;const st=g.stt={async init(){T=W.T;V=await EK.pov(W);st.sc=V.stage({tint:o.meja,latar:o.latar});if(o.av)bb.style.setProperty('--av',EK.muka(V,o.av));EK.bendera(V,st.sc);if(o.kain){const K=V.kit,t=K.cv(256,256,x=>{const[a,b]=o.kain;x.fillStyle=a;x.fillRect(0,0,256,256);x.fillStyle=b;x.globalAlpha=.5;x.fillRect(0,0,128,256);x.fillRect(0,0,256,128);x.globalAlpha=1;x.fillStyle='#ffffff18';for(let i=0;i<256;i+=4){x.fillRect(i,0,1.5,256);x.fillRect(0,i,256,1.5)}});t.wrapS=t.wrapT=T.RepeatWrapping;t.repeat.set(12,8.8);const c=K.ms(new T.PlaneGeometry(15.6,11.4),K.std({map:t,roughness:.95}),st.sc,0,.006,2.75);c.rotation.x=-1.5708;c.castShadow=false}st.cam=new T.PerspectiveCamera(34,1,.1,90);const H=o.home||{};st.R=await V.rig(st.sc,{home:H.R||[1.75,.6,4.3]});st.L=await V.rig(st.sc,{left:1,home:H.L||[-1.85,.35,4.4],yaw:.35,g0:.08});st.pn=EK.panah(V);st.sc.add(st.pn);o.sedia&&await o.sedia(g);
 st.h={onpointerdown(e){dn=1;sx=e.clientX;sy=e.clientY;idle=0;try{W.cv.setPointerCapture(e.pointerId)}catch(_){}if(dr){const d=dr,q=d.f(keP(e,d.y),'d',e);if(q){dr=null;d.r(q)}}},onpointermove(e){if(!dn||!dr)return;idle=0;const d=dr,q=d.f(keP(e,d.y),'m',e);if(q){dr=null;d.r(q)}},onpointerup(e){if(!dn)return;dn=0;if(dr){const d=dr,q=d.f(keP(e,d.y),'u',e);if(q){dr=null;d.r(q)}return}if(e.type=='pointercancel'||Math.hypot(e.clientX-sx,e.clientY-sy)>26||!wt)return;const h=W.hit(e,wt.list);if(!h)return;let x=h.object;while(x&&!wt.list.includes(x))x=x.parent;if(!x)return;const w=wt;wt=null;g.panah(null);sfx.tap();w.r(x)}}},
@@ -45,7 +51,7 @@ size(){const v=st.vw||o.vw||{t:[0,0,.6],v:3.3,w:2.6};V.fit(st,v.t,v.v,v.w,sec.qu
 tick(dt){tm+=dt;V.camt(st,dt);if(wt||dr)idle+=dt;if(dr&&dr.tk&&dr.tk()){const d=dr;dr=null;d.r(1)}st.pn.ke=pt&&idle>(pt.s??1.6)?pt:null;st.pn.tick(dt);st.R.tick(dt);st.L.tick(dt);for(const f of fx.slice())f(dt,tm)}};
 g.pandang=v=>{st.vw=v;st.size()};
 o.dunia&&EK.dunia(g,st,o,{tv(v){T=W.T;V=v},wt:()=>wt,dr:()=>dr,pt:()=>pt,idle:v=>v==null?idle:idle=v,jwb(x){const w=wt;if(!w)return;wt=null;g.panah(null);sfx.tap();w.r(x)},fx(dt){tm+=dt;for(const f of fx.slice())f(dt,tm)}});
-EK.G[id]={async enter(){bb.innerHTML='';if(await W.open(id,st)){o.dunia||g.pandang(null);g.baru();g.mula()}},leave(){run++;wt=dr=null;fx=[];o.keluar&&o.keluar(g);EK.diam();W.close()}};
+EK.G[id]={async enter(){bb.innerHTML='';if(await W.open(id,st)){o.dunia||g.pandang(null);g.baru();g.mula()}},leave(){EK.modalTutup();g.tnyTutup();run++;wt=dr=null;fx=[];o.keluar&&o.keluar(g);EK.diam();W.close()}};
 EK[id]=g;Object.defineProperty(g,'arah',{get:()=>pt});Object.defineProperty(g,'tunggu',{get:()=>wt});Object.defineProperty(g,'seretan',{get:()=>dr});
 return g};
 /* helaian pilih bergambar */

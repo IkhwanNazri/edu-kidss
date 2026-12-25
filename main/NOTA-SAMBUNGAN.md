@@ -57,3 +57,10 @@ Playwright: g_d.mjs (orang ketiga), g_m.mjs, g_n.mjs, g_10.mjs, g_h.mjs (peta). 
 - jaga.js (jh) Jaga Hutan, troli.js (tm) Teman Mak ke Pasar, sifat.js (tj) Tajam Tumpul, asing.js (oa) Jangan Ikut Orang
 - Dalam oa, kena tangkap mesti berakhir dengan polis selamatkan dan cuba lagi
 - Ujian tj: robot kadang-kadang terlajak di lantai licin bila komputer lembap; ulang ujian
+
+## Dialog arahan (modal)
+- g.say(teks, kunciSuara) = arahan baru, keluar sebagai modal besar di tengah dan permainan berhenti (W.jeda) sampai Okay. g.say(teks) tanpa kunci = maklum balas, kad di atas sahaja
+- Arahan biasa ('gi4', 'jom', null, nombor) selepas 3 modal pertama tutup sendiri ikut panjang ayat
+- g.tanya = panel soalan putih di bawah dengan jawapan besar. Ketuk kad di atas untuk buka semula arahan
+- Ujian: `MD=1 node g_d.mjs <id> 390x780` uji dengan modal; tanpa MD modal dilangkau
+- Pengguna tolak gaya "buku latihan" (rata, pucat). Kekalkan gaya ceria sekarang
