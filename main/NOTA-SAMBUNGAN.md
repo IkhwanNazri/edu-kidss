@@ -57,8 +57,3 @@ Playwright: g_d.mjs (orang ketiga), g_m.mjs, g_n.mjs, g_10.mjs, g_h.mjs (peta). 
 - jaga.js (jh) Jaga Hutan, troli.js (tm) Teman Mak ke Pasar, sifat.js (tj) Tajam Tumpul, asing.js (oa) Jangan Ikut Orang
 - Dalam oa, kena tangkap mesti berakhir dengan polis selamatkan dan cuba lagi
 - Ujian tj: robot kadang-kadang terlajak di lantai licin bila komputer lembap; ulang ujian
-
-## Gaya visual "buku latihan" (Dis 2026)
-- Warna: biru uniform #1f2f63, kertas putih, garis #cfdcee, kuning pensel #f3b62b (tindakan utama), hijau #3f8f55, pen merah cikgu #d8392f (pujian dan margin sahaja)
-- Font: Andika (dibuat untuk pembaca awal) untuk semua, Mali untuk tulisan pen merah (#sorak)
-- JANGAN guna: gradient pada butang, garis luar putih tebal, tulisan bergaris luar pada UI, butang pelangi, latar ungu, bendera warna-warni

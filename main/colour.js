@@ -1,12 +1,12 @@
 {
 const {$,qa,S,save,sfx,toast,finish,rnd,shuf,I,paint,ART,art,MODEL,alive}=EK,W=EK.w3;let T;
-const PAL=['#f0483e','#ff8a2b','#ffcf3f','#8fd14f','#2f9e5b','#8fdcf2','#2b7ec2','#6d549f','#ff8fb0','#9a5b2c','#ffe9c9','#4a3a36'];
+const PAL=['#f0483e','#ff8a2b','#ffcf3f','#8fd14f','#2f9e5b','#8fdcf2','#2b7ec2','#8a4fd0','#ff8fb0','#9a5b2c','#ffe9c9','#4a3a36'];
 S.a3=S.a3||{};let cur='ikan',mode='fill',col=PAL[0],sh=0,ob=null,sum=null,dirty=false,spin=0,vx=0,idle=0,live=0,tm=0,undo={};
 const pic=()=>S.a3[cur]=S.a3[cur]||{f:{},s:[]};
 let V,rig,br,jars;const st={async init(){T=W.T;V=await EK.pov(W);const sc=st.sc=V.stage({back:1});EK.bendera(V,st.sc);st.cam=new T.PerspectiveCamera(34,1,.1,90);const K=V.kit;
 /* pusingan tanah liat */
 const w=st.whl=new T.Group();K.ms(K.lathe([[.001,0],[1.5,0],[1.58,.05],[1.56,.14],[1.5,.17],[.001,.17]],72),K.std({color:'#9aa0a4',metalness:.9,roughness:.38}),w);for(const r of[.5,.85,1.2])K.ms(new T.TorusGeometry(r,.008,6,72),K.std({color:'#70767a',metalness:.9,roughness:.4}),w,0,.172,0).rotation.x=1.5708;w.position.set(0,0,-.2);sc.add(w);V.blob(3.1,3.1,sc).position.z=-.2;
-jars=new T.Group();[['#f0483e',-2.35,-2.2],['#ffcf3f',-1.6,-2.65],['#2f9e5b',1.55,-2.65],['#2b7ec2',2.3,-2.2],['#6d549f',2.75,-1.45],['#ff8a2b',-2.8,-1.45]].forEach(([c,x,z])=>{const j=V.jar(c);j.position.set(x,0,z);jars.add(j);V.blob(.55,.55,j)});sc.add(jars);
+jars=new T.Group();[['#f0483e',-2.35,-2.2],['#ffcf3f',-1.6,-2.65],['#2f9e5b',1.55,-2.65],['#2b7ec2',2.3,-2.2],['#8a4fd0',2.75,-1.45],['#ff8a2b',-2.8,-1.45]].forEach(([c,x,z])=>{const j=V.jar(c);j.position.set(x,0,z);jars.add(j);V.blob(.55,.55,j)});sc.add(jars);
 st.piv=new T.Group();st.piv.position.set(0,1.52,-.2);st.piv.scale.setScalar(.72);sc.add(st.piv);
 rig={R:await V.rig(sc,{home:[1.55,1.0,2.35]}),L:await V.rig(sc,{left:1,home:[-1.9,.32,2.6],yaw:.35,g0:.08})};br=V.brush();br.rotation.set(1.05,0,-.5);sc.add(br);
 let pt=0;const T0=W.touch(e=>tap(e),(dx,dy)=>{vx=dx*.011;spin+=vx;idle=0},()=>{});
