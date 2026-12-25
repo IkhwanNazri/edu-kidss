@@ -26,7 +26,7 @@ App game pendidikan KSSR (Darjah 1-6) untuk phone. three.js r160, JavaScript bia
 - dunia `pusing:1`: joystick tetap di penjuru kiri bawah, leret tempat lain untuk pusing kamera
 - brg.js: EK.brg(nama) barang, EK.hwn(nama) haiwan
 - home.js: peta pulau; EK.hias.<id> ialah model kecil di peta
-- suara.js, suara2.js, suara_mod.js: klip suara dan EK.cakap
+- suara.js, suara2.js, suara3.js, suara_mod.js: klip suara dan EK.cakap
 
 ## Tambah game baru
 1. Fail baru dengan EK.hias.<id> dan EK.buat('<id>', ...)
@@ -39,7 +39,7 @@ Id mesti dua huruf dan tak sama dengan mana-mana id DOM.
 - Game kemas, susun, sukan, hutan, haiwan: orang ketiga, tiada tangan
 - Game atas meja: tangan budak
 - Tiada panel teks di bawah, tiada skrol di peta
-- Guna suara yang dah ada saja
+- Suara baru dalam suara3.js (Ashraf = abang, Nurin = adik; vidIQ mod dialog, 1 kredit setiap 100 huruf). Kunci: zl_, zk_, z_ zoo; k_ katak; h_ hutan; gq_, gf_, g_ safari
 - Balasan ringkas, Bahasa Melayu santai
 
 ## Ujian
