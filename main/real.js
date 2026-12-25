@@ -53,5 +53,5 @@ R.fronds=(list,p,c='#3f9f4a')=>{if(!R._pf){const g=new T.PlaneGeometry(1.35,.62,
 /* air */
 const wn=(()=>{const q=new Uint8Array(N*N*4),H=(x,y)=>.5*g8(x/N*8,y/N*8)+.3*g16(x/N*16,y/N*16)+.2*g32(x/N*32,y/N*32);for(let y=0;y<N;y++)for(let x=0;x<N;x++){const i=(y*N+x)*4,a=(H(x-1,y)-H(x+1,y))*9,b=(H(x,y-1)-H(x,y+1))*9,l=Math.hypot(a,b,1);q[i]=(a/l*.5+.5)*255;q[i+1]=(b/l*.5+.5)*255;q[i+2]=(1/l*.5+.5)*255;q[i+3]=255}const t=new T.DataTexture(q,N,N);t.wrapS=t.wrapT=T.RepeatWrapping;t.magFilter=T.LinearFilter;t.minFilter=T.LinearMipmapLinearFilter;t.generateMipmaps=true;t.needsUpdate=true;return t})();
 R.water=(rep=26,c='#1c7f96')=>{wn.repeat.set(rep,rep);return new T.MeshStandardMaterial({color:c,roughness:.09,metalness:.05,normalMap:wn,normalScale:new T.Vector2(.55,.55),envMapIntensity:1.25})};
-R.tick=dt=>{wn.offset.x+=dt*.018;wn.offset.y+=dt*.011};
+R.nz=nz;R.wn=wn;R.tick=dt=>{wn.offset.x+=dt*.018;wn.offset.y+=dt*.011};
 return R};

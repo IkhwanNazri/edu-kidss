@@ -21,7 +21,7 @@ EK.hias.ml=()=>{const{T}=EK.S3(),g=new T.Group(),k=kapal('#ff4d5e');k.scale.setS
 EK.buat('ml','Kapal Melaka',{av:'atuk',warna:'#ffb51c',latar:'#8fdcff',dunia:{langit:['#3fb0f5','#e6f8ff'],bukit:['#8fd8a0','#63c07c'],kabus:['#d9f3ff',45,120],gnd:'#8fd0ff',laju:7.2,cam:{d:12.5,h:9.6,y:1.4,ah:4}},menu:g=>g.mulai(),
 async main(g){const{A,T,K,M,V,s,b,c}=EK.S3(),G=g.grp,H=g.hr,L=shuf(PD),Q=shuf(SO),N=L.length;g.bintang(0,N);g.senyap=1;
 /* laut */
-const tx=K.cv(256,256,x=>{x.fillStyle='#2fb0ee';x.fillRect(0,0,256,256);x.strokeStyle='#8fdcff';x.lineWidth=5;x.lineCap='round';for(let i=0;i<14;i++){const a=(i*71)%220,z=(i*113)%250;x.globalAlpha=.6;x.beginPath();x.moveTo(a,z);x.quadraticCurveTo(a+16,z-9,a+34,z);x.stroke()}});tx.wrapS=tx.wrapT=T.RepeatWrapping;tx.repeat.set(34,34);const lt=g.lnt=new T.Mesh(new T.PlaneGeometry(240,240),K.std({map:tx,roughness:.4}));lt.rotation.x=-PI/2;lt.receiveShadow=true;G.add(lt);g.tiap((d,t)=>{tx.offset.x=Math.sin(t*.3)*.12;tx.offset.y=t*.02});
+const lt=g.lnt=new T.Mesh(new T.PlaneGeometry(240,240),EK.gaya.air({c:'#1488d2',c2:'#3fc2f0',s:1.1,ombak:0,ka:.55}));lt.rotation.x=-PI/2;lt.receiveShadow=true;G.add(lt);
 /* pelabuhan */
 const pi=s(1,'#ffe2a0',G,0,-.6,-22,26,1.6,9,{roughness:1,clearcoat:0});s(1,'#7fd65a',G,0,-.4,-24,24,2.0,8.4,{roughness:1,clearcoat:0});pi.castShadow=false;
 for(const[x,z,k,q]of[[-9,-20,'#ff7a1f',1.7],[-4.8,-21.5,'#2fb859',1.6],[5,-21.5,'#f2488a',1.6],[9.5,-20,'#1b9bea',1.7]]){const h=V.house(k,q);h.position.set(x,1.1,z);G.add(h)}
