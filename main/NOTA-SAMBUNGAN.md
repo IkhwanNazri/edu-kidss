@@ -3,7 +3,7 @@
 App game pendidikan KSSR (Darjah 1-6) untuk phone. three.js r160, JavaScript biasa, satu fail HTML.
 
 - Artifact: https://claude.ai/artifact/V4UawSd3x3unhssZRWvdKm (slug e33c1d1e-3022-4f02-ba6e-de3d432fd468)
-- Versi masa nota ditulis: 1798239763-0c61. Semak versi terkini dengan get_artifact sebelum kemas kini.
+- Versi masa nota ditulis: 1798240829-a496. Semak versi terkini dengan get_artifact sebelum kemas kini.
 - 64 game, 19 pulau, 29 topik worksheet. Kod dalam branch claude/project-thread-gmzjv3 (dah gabung harimau-baru) sama dengan app hidup: bina dengan `python3 build.py`, terus terbitkan dist.html.
 - Kod: repo IkhwanNazri/edu-kidss, folder main/. Tolak ke repo lepas setiap kemas kini besar.
 
