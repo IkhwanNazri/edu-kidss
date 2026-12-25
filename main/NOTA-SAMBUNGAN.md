@@ -3,7 +3,7 @@
 App game pendidikan KSSR (Darjah 1-6) untuk phone. three.js r160, JavaScript biasa, satu fail HTML.
 
 - Artifact: https://claude.ai/artifact/V4UawSd3x3unhssZRWvdKm (slug e33c1d1e-3022-4f02-ba6e-de3d432fd468)
-- Versi masa nota ditulis: 1798218917-6357. Semak versi terkini dengan get_artifact sebelum kemas kini.
+- Versi masa nota ditulis: 1798239763-0c61. Semak versi terkini dengan get_artifact sebelum kemas kini.
 - 64 game, 19 pulau, 29 topik worksheet. Kod dalam branch claude/project-thread-gmzjv3 (dah gabung harimau-baru) sama dengan app hidup: bina dengan `python3 build.py`, terus terbitkan dist.html.
 - Kod: repo IkhwanNazri/edu-kidss, folder main/. Tolak ke repo lepas setiap kemas kini besar.
 
@@ -19,7 +19,7 @@ App game pendidikan KSSR (Darjah 1-6) untuk phone. three.js r160, JavaScript bia
 - kotak.js: SEMUA watak (hero, orang dalam game, potret, Reka Watak) dibina di sini, gaya kepala kotak ikut gambar Ikhwan. Tambah baju dalam BJ, rambut dalam RM, topi dalam TP. watak.js masih pegang bahan, benda di tangan, gerak, SIAP dan nama pilihan; bentuk badan, rambut dan topi lama di situ tak dipakai lagi (tinggal kuncinya untuk Reka Watak). kotak.js mesti dimuat sebelum watak.js. Baju labuh guna kaki nipis (senarai lb) supaya tak tembus kain masa berjalan
 - utama.js: main page (skrin `utama`, dibuka dulu): watak pilihan budak, kawan, dan 3 kad Game (peta), Worksheet, Cerita. Butang rumah di peta balik ke sini. core.js simpan `induk` supaya butang balik pulang ke skrin utama terakhir
 - cerita.js (cr): buku pop-up 3D. Tambah cerita dengan satu isi dalam CR; h ialah muka surat. Tiada suara pencerita lagi
-- lagu.js: lagu peti muzik WebAudio (melodi domain awam sahaja; jangan guna Bintang Kecil versi Indonesia, ada hak cipta). Main page Skip to My Lou; Darjah 1 Twinkle Twinkle, 2 Frère Jacques, 3 Mary Had a Little Lamb, 4 London Bridge, 5 Row Your Boat, 6 Old MacDonald. Lagu hanya di main page dan peta
+- lagu.js: lagu peti muzik WebAudio (melodi domain awam sahaja; jangan guna Bintang Kecil versi Indonesia, ada hak cipta). Ada 7 lagu dalam LG, dimainkan satu demi satu secara rawak: setiap lagu 4 pusingan (UL), kemudian tukar. Tukar darjah atau skrin TIDAK tukar lagu (kehendak Ikhwan). Lagu hanya di main page dan peta
 - padu.js: watak tak tembus objek dalam semua game dunia. Imbas g.grp sendiri; benda yang patut boleh dilalui letak `userData`/sifat `tembus=1`, saiz sendiri `padu=jejari` atau senarai {x,z,r}, tutup terus `dunia:{padu:0}`
 - tahap.js: menu tahap berkunci dan bintang (EK.tahap, EK.lulus, EK.thp), simpan dalam S.th. Dipakai hutan.js dan board.js
 - hutan.js + hutan2.js (hn): Wira Hutan Bersih (dulu Jejak Hutan), 5 tahap. board.js (bo): Keliling Malaysia, 5 tahap dalam LV, animasi bina di papan (live) dan pada kad (kelas .bn)

@@ -1029,12 +1029,14 @@ const tik=(ac,t,v)=>{if(!mst.nz){const b=ac.createBuffer(1,ac.sampleRate*.08,ac.
 const susun=L=>L.ev=L.ev||(()=>{const R=[],q=L.q||2,ks=L.k.split(' ');let t=0;for(const w of L.m.split(' ')){const[,a,o,d]=w.match(/^([a-g])([',]*)([\d.]*)$/),l=+d||1,n=NT[a]+(o=="'"?12:o==','?-12:0),c=KD[ks[Math.floor(t/q)]];/* suara kedua: not kord terdekat di atas */let h=n+3;while(!c.some(x=>(x-h)%12==0))h++;R.push([t,'m',n+L.t,l,h+L.t]);t+=l}L.pj=t;ks.forEach((k,i)=>{const c=KD[k],b=i*q;R.push([b,'b',c[0]-12+L.t,q*.8]);for(let j=1;j<q;j++)R.push([b+j,'k',c,.7],[b+j,'h',0,0]);R.push([b,'h',1,0])});R.sort((a,b)=>a[0]-b[0]);return R})();
 const mati=(t=.35)=>{if(!mst)return;const m=mst,ac=EK.ac();mst=null;kini=null;try{m.o.gain.cancelScheduledValues(ac.currentTime);m.o.gain.setTargetAtTime(0,ac.currentTime,t/3);setTimeout(()=>m.o.disconnect(),t*1000+400)}catch(e){}};
 const buka=k=>{const ac=EK.ac();if(!ac||ac.state!='running')return;mati(.25);const i=ac.createGain(),o=ac.createGain(),lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=5200;o.gain.value=0;i.connect(lp).connect(o).connect(ac.destination);mst={i,o};kini=k;susun(LG[k]);mula=ac.currentTime+.25;p=0;jt=0};
-const layar=()=>{const e=document.querySelector('.scr.on');return e?e.id=='utama'?'u':e.id=='home'?S.dj||1:null:null};
+/* satu lagu untuk main page dan semua darjah. Lepas UL pusingan, tukar lagu rawak; semua lagu dapat giliran sebelum berulang */
+const UL=4;let kini0=null,beg=[];const pilih=()=>{if(!beg.length){beg=EK.shuf(Object.keys(LG));if(beg[0]==kini0)beg.push(beg.shift())}return kini0=beg.shift()};
+const layar=()=>{const e=document.querySelector('.scr.on');return e&&(e.id=='utama'||e.id=='home')?kini0||pilih():null};
 const jalan=()=>{const k=sen&&S.snd&&S.lagu!==false&&!document.hidden?layar():null;if(k!=kini){if(k==null)mati();else buka(k)}if(!mst)return;const ac=EK.ac(),L=LG[kini],b=60/L.b,ev=L.ev;/* perlahan bila ada orang bercakap */mst.o.gain.setTargetAtTime(EK.baki&&EK.baki()>0?.16:.62,ac.currentTime,.12);
-for(;;){if(p>=ev.length){p=0;jt++;mula+=(L.pj+(L.q||2)*(jt%2?0:1))*b}const[t,j,n,l,h]=ev[p],w=mula+t*b;if(w>ac.currentTime+.45)break;p++;if(w<ac.currentTime-.05)continue;const s=l*b,g2=jt%2;
+for(;;){if(p>=ev.length){if(jt+1>=UL){/* tunggu not akhir habis, kemudian lagu baru */if(ac.currentTime>mula+L.pj*b+.8)pilih();break}p=0;jt++;mula+=(L.pj+(L.q||2)*(jt%2?0:1))*b}const[t,j,n,l,h]=ev[p],w=mula+t*b;if(w>ac.currentTime+.45)break;p++;if(w<ac.currentTime-.05)continue;const s=l*b,g2=jt%2;
 if(j=='m'){not(ac,hz(n+12),w,Math.min(1.5,s*1.4+.25),.13);not(ac,hz(n+24),w,Math.min(.6,s+.1),.035,'sine');if(g2)not(ac,hz(h),w,s+.15,.045,'sine')}else if(j=='b')not(ac,hz(n-12),w,s+.1,.15,'sine'),not(ac,hz(n),w,s*.7,.035);else if(j=='k')n.forEach(q=>not(ac,hz(q+L.t),w,.16,.026,'triangle'));else tik(ac,w,n?.05:.03)}};
 addEventListener('pointerdown',()=>{sen=1},{capture:true});addEventListener('visibilitychange',()=>document.hidden&&mati(.1));setInterval(jalan,110);
-EK.lagu={LG,get kini(){return kini},get main(){return!!mst},mati};
+EK.lagu={LG,get kini(){return kini},get main(){return!!mst},get ulang(){return jt},mati};
 }
 </script><script>
 /* Benda pejal: watak tak boleh tembus objek dalam dunia 3D. Berjalan sendiri untuk semua game EK.dunia.
