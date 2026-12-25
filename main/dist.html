@@ -336,7 +336,7 @@ $('ed').onclick=()=>prof(true);$('er2').onclick=()=>{sfx.tap();show('wt')};$('me
 if($('lc'))$('lc').onclick=()=>{S.stamp=0;S.cards++;S.credit+=100;save();paint();sfx.coin();toast('100 kredit masuk!');me()};
 $('rs').onclick=async()=>{const m=`Jom main EduKids dengan saya! Guna kod ${S.code}, dapat 50 kredit.`;try{if(navigator.share){await navigator.share({text:m});return}}catch(e){if(e.name=='AbortError')return}try{await navigator.clipboard.writeText(m);toast('Kod dah disalin')}catch(e){toast('Salin kod ini: '+S.code)}};
 if($('rg'))$('rg').onclick=()=>{const v=$('ri').value.trim().toUpperCase();if(v==S.code)return toast('Itu kod kamu sendiri');if(!/^EK[A-Z2-9]{5}$/.test(v))return toast('Kod bermula EK, 7 aksara');S.friend=v;S.credit+=50;save();paint();sfx.coin();toast('50 kredit masuk!');me()}};
-const NW=['Adam','Aina','Mei Lin','Kavin','Cikgu Hana','Doktor Lim','Abang Bomba','Chef Ravi','Tok Wan','Nek Yah','Rizal','Sara','Hakim','Pahlawan','Pari Bunga'];EK.NW=NW;
+const NW=['Adam','Aina','Mei Lin','Kavin','Cikgu Hana','Doktor Lim','Abang Bomba','Chef Ravi','Tok Wan','Nek Yah','Rizal','Sara','Hakim','Pahlawan','Pari Bunga','Iman'];EK.NW=NW;
 const rupa=()=>S.pot?`<img src="${S.pot}" alt="">`:I.kid(S.kid);
 const prof=back=>{const sm=S.wsim||[];let k=S.wo?'c':S.wk||0,dj=S.dj||1;const ci=S.wo?sm.findIndex(s=>JSON.stringify(s.o)==JSON.stringify(S.wo)):-1;if(ci>=0)k='s'+ci;const nm=()=>typeof k=='number'?NW[k]:'Nama kamu',siap=()=>{S.dj=dj;S.name=$('nm').value.trim()||(typeof k=='number'?NW[k]:'Adik')};sheet(`<h2>${back?'Tukar watak':'Pilih watak kamu'}</h2><div class="wpil" role="group" aria-label="Watak"><button class="reka" data-w="r"><i><svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3 3 6l2 5 2-1v11h10V10l2 1 2-5-5-3a4 4 0 0 1-8 0z"/></svg></i><b>Reka sendiri</b></button>${sm.map((s,i)=>`<button data-w="s${i}" aria-pressed="${k=='s'+i}"><span></span><b>${esc(s.nama)}</b></button>`).join('')}${NW.map((n,i)=>`<button data-w="${i}" aria-pressed="${i==k}"><span></span><b>${n}</b></button>`).join('')}</div><p class="lbl">Darjah</p><div class="dpil">${[1,2,3,4,5,6].map(i=>`<button data-j="${i}" aria-pressed="${i==dj}">${i}</button>`).join('')}</div><label for="nm" class="lbl">Nama panggilan</label><input id="nm" maxlength="12" autocomplete="off" placeholder="${nm()}"><div class="row">${back?'<button class="alt" id="pb">Batal</button>':''}<button class="go" id="pk">${back?'Simpan':'Jom main'}</button></div>`,{pb:()=>shut(),pk:()=>{const w0=EK.w3.wkey?EK.w3.wkey():'';siap();if(typeof k=='number'){if(S.wo||S.wk!=k)S.wp='';S.wk=k;S.wo=null;S.kid=[1,2,4,9,11,14].includes(k)?1:0}else if(k!='c'){const s=sm[+k.slice(1)];S.wo=JSON.parse(JSON.stringify(s.o));S.wp=s.pose}if(EK.w3.wkey()!=w0)S.pot='';save();shut();paint();if(back)me();EK.home&&EK.home.hero()}});$('nm').value=S.name;
 const B=qa('[data-w]',$('sheet'));B.forEach(b=>b.onclick=()=>{sfx.tap();const v=b.dataset.w;if(v=='r'){siap();if(S.wk==null)S.wk=0;save();shut();paint();show('wt');return}k=v[0]=='s'?v:+v;B.forEach(x=>x.setAttribute('aria-pressed',x==b));$('nm').placeholder=nm()});qa('[data-j]',$('sheet')).forEach(b=>b.onclick=()=>{sfx.tap();dj=+b.dataset.j;qa('[data-j]',$('sheet')).forEach(x=>x.setAttribute('aria-pressed',x==b))});const pl=B.find(b=>b.getAttribute('aria-pressed')=='true');pl&&pl!=B[1]&&pl.scrollIntoView({block:'nearest',inline:'center'});EK.potret&&EK.potret(B.slice(1).map(b=>[b.dataset.w,b.firstChild]))};
@@ -462,6 +462,86 @@ let gt;G.glow=(c='#ffd76a',r=1,op=.7)=>{if(!gt){const e=document.createElement('
 let st;G.sinar=(n=3,{c='#fff3c4',w=1.6,h=9,op=.13}={})=>{if(!st){const e=document.createElement('canvas');e.width=64;e.height=128;const x=e.getContext('2d'),I=x.createImageData(64,128);for(let j=0;j<128;j++)for(let i=0;i<64;i++){const k=(j*64+i)*4,a=Math.sin(i/63*Math.PI)**2*Math.sin(Math.min(1,j/40)*1.57)*(1-j/127)**.8;I.data[k]=I.data[k+1]=I.data[k+2]=255;I.data[k+3]=a*255}x.putImageData(I,0,0);st=new T.CanvasTexture(e)}const g=new T.Group();for(let i=0;i<n;i++){const o=new T.Mesh(new T.PlaneGeometry(w*(1+i%2*.7),h),new T.MeshBasicMaterial({map:st,color:c,transparent:true,opacity:op,blending:T.AdditiveBlending,depthWrite:false,toneMapped:false,fog:false,side:T.DoubleSide}));o.position.set((i-(n-1)/2)*w*1.9,0,-i*.4);o.rotation.z=-.42;o.raycast=()=>{};o.renderOrder=4;g.add(o)}g.tick=t=>g.children.forEach((o,i)=>o.material.opacity=op*(.72+.28*Math.sin(t*.7+i*2)));return daftar(g)};
 return G})();
 </script><script>
+/* Watak gaya kotak (kepala segi empat bulat, rambut besar) ikut gambar rujukan Ikhwan. Rangka sama dengan watak.js: legs, b, h, arms[i].f.p, setMuka, mood.
+   Dipanggil oleh WATAK bila pilihan gaya:'kotak'. A = {T,M,ms,cantum,gelap,ringan,MUKA} */
+window.KOTAK=(A,o)=>{
+const {T,M,ms,cantum,gelap,ringan,MUKA}=A,PI=Math.PI,V=(...p)=>new T.Vector3(...p),n=(a,m)=>ringan?m:a;
+/* kotak bucu bulat; ubah(v) untuk tirus. Normal dikira daripada bentuk supaya licin */
+const kb=(w,h,d,r,f,sg=n(14,8))=>{const g=new T.BoxGeometry(w,h,d,sg,sg,sg),p=g.attributes.position,q=g.attributes.normal,v=V(),c=V(),H=V(w/2-r,h/2-r,d/2-r),L=[w/2,h/2,d/2];
+/* rapatkan garisan ke bucu supaya lengkung cukup bulat */const rp=(x,l)=>{const t=Math.abs(x)/l,k=.45,e=1-r/l;return Math.sign(x)*l*(t<k?t/k*e:e+(t-k)/(1-k)*(1-e))};
+for(let i=0;i<p.count;i++){v.set(rp(p.getX(i),L[0]),rp(p.getY(i),L[1]),rp(p.getZ(i),L[2]));c.copy(v).clamp(H.clone().negate(),H);v.sub(c).normalize();q.setXYZ(i,v.x,v.y,v.z);v.multiplyScalar(r).add(c);f&&f(v);p.setXYZ(i,v.x,v.y,v.z)}
+return g};
+/* lok: tiub meruncing. P titik, a separuh lebar, b separuh tebal, N arah tebal (keluar dari kepala) */
+const lok=(P,a,b,N,sg=n(40,22),rs=n(20,12))=>{const c=new T.CatmullRomCurve3(P.map(p=>V(...p))),X=[],I=[],ni=(L,t)=>{const x=t*(L.length-1),i=Math.min(L.length-2,Math.floor(x)),k=x-i,p=L[Math.max(0,i-1)],q=L[i],r=L[i+1],w=L[Math.min(L.length-1,i+2)];return Math.max(.004,.5*(2*q+(r-p)*k+(2*p-5*q+4*r-w)*k*k+(3*q-p-3*r+w)*k*k*k))};
+for(let i=0;i<=sg;i++){const t=i/sg,p=c.getPoint(t),d=c.getTangent(t),nr=N?V(...N):V(p.x,p.y*.6,p.z+.12),s=V().crossVectors(d,nr).normalize(),u=V().crossVectors(s,d).normalize(),A1=ni(a,t),B1=ni(b,t);for(let j=0;j<=rs;j++){const q=j/rs*2*PI,cs=Math.cos(q),sn=Math.sin(q);const v=p.clone().addScaledVector(s,cs*A1).addScaledVector(u,sn*B1);X.push(v.x,v.y,v.z)}}
+for(let i=0;i<sg;i++)for(let j=0;j<rs;j++){const k=i*(rs+1)+j;I.push(k,k+rs+1,k+1,k+1,k+rs+1,k+rs+2)}
+const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(X,3));g.setIndex(I);g.computeVertexNormals();
+/* jahitan */const q=g.attributes.normal;for(let i=0;i<=sg;i++){const k=i*(rs+1),l=k+rs,v=V(q.getX(k)+q.getX(l),q.getY(k)+q.getY(l),q.getZ(k)+q.getZ(l)).normalize();q.setXYZ(k,v.x,v.y,v.z);q.setXYZ(l,v.x,v.y,v.z)}
+g.setAttribute('uv',new T.Float32BufferAttribute(new Float32Array(X.length/3*2),2));return g};
+const plat=(L,d=.02,e=.008,ln)=>{const s=ln||new T.Shape(L.map(p=>new T.Vector2(...p)));const g=new T.ExtrudeGeometry(s,{depth:d,bevelEnabled:e>0,bevelSize:e,bevelThickness:e,bevelSegments:n(4,2),curveSegments:n(12,8)});return g};
+const bola=(r,a=n(32,20),b=n(24,14))=>new T.SphereGeometry(r,a,b),kap=(r,l)=>new T.CapsuleGeometry(r,l,n(10,5),n(20,12));
+const g=new T.Group();g.o=o;const kl=M(o.kulit,'s'),rm=M(o.rc,'r'),bj=M(o.bc),sl=M(o.wc),bg=M(o.gc),ht=M('#2a272b','s'),tl=M(o.tali||'#262b5c');
+/* ---- kaki ---- */
+g.legs=[-1,1].map(s=>{const l=new T.Group();l.position.set(s*.175,.62,0);g.add(l);
+ms(kb(.3,.7,.34,.1,v=>{const k=1+(.0-v.y)*.2;v.x=v.x*k+s*(.02-v.y*.07);v.z*=k}),sl,-s*.012,-.02,0,l);
+ms(kb(.355,.13,.39,.045),sl,s*.034,-.335,0,l);
+const sh=ms(kb(.36,.27,.52,.14,v=>{const k=Math.max(0,v.y)/.135;v.z-=k*.04;if(v.z>.04)v.y-=k*(v.z-.04)*.14}),M(o.kasut,'r'),s*.04,-.475,.075,l);
+{const S=new T.Shape(),a=.185,z=.26,q=.13;S.absarc(a-q,z-q,q,0,PI/2);S.absarc(q-a,z-q,q,PI/2,PI);S.absarc(q-a,q-z,q,PI,PI*1.5);S.absarc(a-q,q-z,q,PI*1.5,PI*2);const e=plat(0,.05,.018,S);e.rotateX(PI/2);ms(e,M(gelap(o.kasut,.72),'r'),s*.04,-.552,.075,l)}
+ms(lok([[-.13,-.39,.15],[0,-.342,.165],[.13,-.39,.15]],[.02,.028,.02],[.016,.022,.016],[0,.6,1],8,8),M(gelap(o.kasut,.75),'r'),s*.04,0,0,l);return l});
+/* ---- badan ---- */
+const b=g.b=new T.Group();g.add(b);
+ms(kb(.54,.2,.36,.09),sl,0,.85,0,b);
+ms(kb(.545,.52,.37,.13,v=>{const k=1-Math.max(0,v.y+.05)*.26;v.x*=k;v.z*=1-Math.max(0,v.y)*.3}),bj,0,1.17,0,b);
+ms(kb(.57,.075,.39,.03),ht,0,.915,0,b);
+for(const s of[-1,1])ms(kb(.045,.095,.03,.01),sl,s*.165,.915,.195,b);
+/* kepala tali pinggang: bingkai */{const q=new T.Shape();q.absarc(.04,.02,.03,0,PI/2);q.absarc(-.04,.02,.03,PI/2,PI);q.absarc(-.04,-.02,.03,PI,PI*1.5);q.absarc(.04,-.02,.03,PI*1.5,PI*2);const h=new T.Path();h.moveTo(-.045,-.026);h.lineTo(.045,-.026);h.lineTo(.045,.026);h.lineTo(-.045,.026);q.holes.push(h);ms(plat(0,.014,.006,q),M('#b9b4b4','l'),0,.915,.2,b)}
+ms(new T.CylinderGeometry(.115,.125,.2,n(28,16)),kl,0,1.44,0,b);
+/* kolar */for(const s of[-1,1]){const k=ms(plat([[0,0],[.075,.085],[.165,.075],[.185,-.01],[.105,-.085]],.022,.014),bj,s*.004,1.375,.186,b);k.scale.x=s;k.rotation.set(-.42,s*.3,0)}
+ms(new T.TorusGeometry(.135,.035,n(12,8),n(36,20)),bj,0,1.425,-.01,b).rotation.x=PI/2+.12;
+/* tali leher */ms(plat([[-.047,.03],[.047,.03],[.03,-.045],[-.03,-.045]],.024,.01),tl,0,1.335,.196,b).rotation.x=-.12;
+ms(plat([[-.03,0],[.03,0],[.068,-.29],[0,-.345],[-.068,-.29]],.016,.009),tl,0,1.29,.196,b).rotation.x=.012;
+/* poket dan lencana */const pk=new T.Group();pk.position.set(.14,1.165,.186);pk.rotation.y=.1;b.add(pk);ms(plat([[-.055,.06],[.055,.06],[.055,-.045],[0,-.072],[-.055,-.045]],.012,.008),bj,0,0,0,pk);ms(plat([[-.033,.038],[.033,.038],[.033,-.024],[0,-.048],[-.033,-.024]],.006,.004),M('#2f4a94'),0,.0,.022,pk);ms(plat([[-.02,.014],[0,.004],[.02,.014],[.02,-.014],[0,-.026],[-.02,-.014]],.004,.002),M('#ffc93c'),0,.0,.031,pk);
+/* beg */if(o.beg!='tiada'||o.begTetap){ms(kb(.62,.6,.26,.11),bg,0,1.13,-.31,b);ms(kb(.44,.27,.12,.05),M(gelap(o.gc,.88)),0,1.0,-.45,b);
+for(const s of[-1,1]){ms(lok([[s*.22,1.4,-.24],[s*.222,1.45,-.03],[s*.225,1.34,.165],[s*.24,1.17,.2],[s*.26,1.0,.165],[s*.29,.92,-.02],[s*.27,.95,-.22]],[.05,.055,.055,.052,.042,.035,.035],[.024,.026,.026,.024,.02,.02,.02]),bg,0,0,0,b);
+const k=ms(kb(.105,.075,.03,.014),M('#7d7b86','l'),s*.241,1.15,.222,b);k.rotation.y=s*.1;ms(kb(.066,.04,.03,.01),bg,s*.2415,1.15,.228,b).rotation.y=s*.1}}
+/* ---- tangan ---- */
+g.arms=[-1,1].map(s=>{const a=new T.Group();a.position.set(s*.3,1.31,0);a.rotation.z=s*.3;b.add(a);
+/* lengan baju kembang dengan lipatan */ms(lok([[-s*.05,.05,0],[0,0,0],[s*.01,-.1,0],[s*.012,-.2,0]],[.075,.118,.132,.142],[.08,.122,.136,.146],[0,0,1]),bj,0,0,0,a);ms(new T.TorusGeometry(.126,.026,n(12,8),n(32,18)),bj,s*.012,-.2,0,a).rotation.x=PI/2;const tp=ms(new T.CircleGeometry(.13,n(28,18)),bj,s*.012,-.2,0,a);tp.rotation.x=PI/2;
+ms(kap(.092,.12),kl,0,-.2,0,a);
+const f=a.f=new T.Group();f.position.y=-.27;a.add(f);ms(lok([[0,.09,0],[0,.03,0],[0,-.08,0],[0,-.2,0],[0,-.31,0]],[.02,.088,.097,.108,.1],[.02,.088,.094,.098,.09],[0,0,1]),kl,0,0,0,f);
+const p=new T.Group();p.position.y=-.24;f.add(p);a.p=new T.Group();a.p.position.y=-.27;f.add(a.p);ms(kb(.205,.2,.175,.085),kl,0,-.02,0,p);for(const[x,y,r]of[[s*.052,-.125,.05],[-s*.035,-.145,.053]]){ms(kap(r,.07),kl,x,y,.01,p).rotation.z=s*.05}const j=ms(kap(.05,.09),kl,-s*.115,-.035,.045,p);j.rotation.set(.1,0,-s*.42);return a});
+/* ---- kepala ---- */
+const h=g.h=new T.Group();h.position.y=1.86;b.add(h);
+ms(kb(.76,.62,.66,.13,v=>{if(v.y<-.12)v.x*=1-(-.12-v.y)*.16}),kl,0,-.06,0,h);
+for(const s of[-1,1]){const e=ms(bola(.125),kl,s*.44,-.12,-.03,h);e.scale.set(.86,.98,.62);const d=ms(bola(.07,16,10),M(gelap(o.kulit,.9),'s'),s*.455,-.12,.025,h);d.scale.set(.75,.9,.5)}
+if(!A.TOPI[o.kepala]){
+/* tempurung belakang */ms(kb(.9,.8,.62,.29,v=>{if(v.y<0){v.x*=1+v.y*.32;v.z+=-v.y*.08}}),rm,0,.09,-.17,h);
+/* jambang */for(const s of[-1,1])ms(lok([[s*.4,.24,.16],[s*.415,.08,.2],[s*.405,-.06,.21],[s*.39,-.17,.2]],[.09,.085,.06,.012],[.045,.045,.035,.01],[s,0,.25]),rm,0,0,0,h);
+/* bonjol kanan */const bk=ms(bola(1,n(36,22),n(26,16)),rm,.375,.25,.06,h);bk.scale.set(.155,.215,.34);bk.rotation.z=.16;
+/* lok besar disikat ke kiri, dari belakang ke depan */
+ms(lok([[.34,.4,-.12],[.22,.6,-.02],[-.05,.665,.06],[-.27,.625,.08],[-.43,.6,.07]],[.1,.17,.15,.09,.006],[.09,.12,.1,.06,.01]),rm,0,0,0,h);
+ms(lok([[.2,.46,.0],[.0,.56,.12],[-.22,.5,.18],[-.42,.425,.18],[-.575,.43,.14]],[.1,.17,.15,.09,.006],[.09,.13,.1,.06,.01]),rm,0,0,0,h);
+ms(lok([[.36,.33,.1],[.27,.47,.22],[.06,.485,.31],[-.18,.37,.33],[-.4,.255,.3],[-.62,.29,.2]],[.09,.15,.165,.15,.1,.006],[.08,.13,.13,.115,.08,.01]),rm,0,0,0,h);
+ms(lok([[.37,.27,.2],[.26,.36,.32],[.08,.345,.375],[-.12,.265,.385],[-.32,.185,.365],[-.54,.2,.25]],[.075,.115,.115,.115,.078,.006],[.06,.095,.09,.08,.06,.01]),rm,0,0,0,h)}
+/* ---- muka ---- */
+const MK={...MUKA,ceria:{m:'o',b:0,u:'D'}};const muka=nm=>{const F=new T.Group();h.add(F);const q=MK[nm]||MK.ceria,H=M('#1a181b','s'),K=M(o.kening||o.rc,'r'),z=.33,mt=M('#4a1210','s');
+for(const s of[-1,1]){const X=s*.198,Y=-.045;let t=q.m;if(t=='k')t=s>0?'^':'o';const L=q.l||[0,0];
+if(t=='o'||t=='O')ms(kb(.118,t=='O'?.19:.165,.03,.013,0,6),H,X+L[0],Y+L[1],z,F);
+else if(t=='-')ms(kb(.13,.034,.03,.012,0,6),H,X,Y-.02,z,F);
+else{const P=t=='^'?[[-.07,-.035],[0,.04],[.07,-.035]]:[[s*.055,.055],[-s*.045,0],[s*.055,-.055]];ms(lok(P.map(([x,y])=>[x,y,0]),[.018,.021,.018],[.014,.016,.014],[0,0,1],14,8),H,X,Y,z+.004,F);for(const e of[P[0],P[2]])ms(bola(.018,10,8),H,X+e[0],Y+e[1],z+.004,F)}
+const k=ms(kb(.18,.066,.045,.018,0,6),K,X,.098+q.b*.7,z+.004,F);k.rotation.z=s*-(q.bz||0)*-.9}
+const Y=-.155,u=q.u;if(u=='D'||u=='s'){const w=u=='D'?.083:.07,t=u=='D'?.112:.03,S=new T.Shape();if(u=='D'){S.moveTo(-w+.012,0);S.quadraticCurveTo(0,-.018,w-.012,0);S.quadraticCurveTo(w,0,w,-.014);S.bezierCurveTo(w*.98,-t*.75,w*.5,-t,0,-t);S.bezierCurveTo(-w*.5,-t,-w*.98,-t*.75,-w,-.014);S.quadraticCurveTo(-w,0,-w+.012,0);
+ms(plat(0,.006,.002,S),mt,0,Y,z-.002,F);const C=new T.Shape();C.moveTo(-.062,-.078);C.quadraticCurveTo(0,-.03,.062,-.078);C.bezierCurveTo(.04,-t+.004,.02,-t+.003,0,-t+.003);C.bezierCurveTo(-.02,-t+.003,-.04,-t+.004,-.062,-.078);ms(plat(0,.004,.001,C),M('#e0554f','l'),0,Y,z+.005,F)}
+else ms(lok([[-.07,0,0],[-.035,-.026,0],[0,-.034,0],[.035,-.026,0],[.07,0,0]],[.01,.014,.015,.014,.01],[.01,.012,.013,.012,.01],[0,0,1],16,8),mt,0,Y-.01,z+.002,F)}
+else if(u=='n')ms(lok([[-.06,-.03,0],[0,.012,0],[.06,-.03,0]],[.01,.015,.01],[.01,.013,.01],[0,0,1],14,8),mt,0,Y-.03,z+.002,F);
+else if(u=='~')ms(kb(.1,.026,.02,.009,0,6),mt,0,Y-.03,z,F).rotation.z=.1;
+else{const d=ms(bola(.045),mt,0,Y-.04,z-.004,F);d.scale.set(u=='o'?1:.7,u=='o'?1.25:.7,.3)}
+if(q.a){const a=ms(bola(.028),M('#7fd0f5','l'),.26,-.17,z,F);a.scale.set(.9,1.4,.6)}return F};
+const nm0=o.muka=='senyum'?'ceria':o.muka;g.F=muka(nm0);
+if(A.TOPI[o.kepala])A.TOPI[o.kepala](h,o.kc);if(A.MATA[o.mata]){const q=new T.Group();q.scale.setScalar(.96);h.add(q);A.MATA[o.mata](q,o.mc)}if(A.BENDA[o.benda])A.BENDA[o.benda](g.arms[1].p);
+if(ringan){const G=[];g.traverse(q=>q.isGroup&&G.push(q));G.forEach(cantum)}g.nm=nm0;
+g.setMuka=n=>{if(n==g.nm)return;g.nm=n;h.remove(g.F);g.F.traverse(q=>q.geometry&&q.geometry.dispose());g.F=muka(n);if(ringan)cantum(g.F)};g.mood=x=>g.setMuka(x=='h'?'gembira':x=='s'?'sedih':nm0);return g};
+</script><script>
 /* Watak EduKids: satu rangka, semua pakaian dibina dengan kod. Rangka sama dengan watak dalam game (legs, b, h, arms, mood) */
 window.WATAK=((T,{ringan=0}={})=>{const Q=ringan?.42:1,n=(a,m=8)=>Math.max(m,Math.round(a*Q));
 const PI=Math.PI,MC={},cv=(w,h,f)=>{const c=document.createElement('canvas');c.width=w;c.height=h;f(c.getContext('2d'),w,h);const t=new T.CanvasTexture(c);t.wrapS=t.wrapT=T.RepeatWrapping;return t};
@@ -554,7 +634,7 @@ sudip:p=>{const g=new T.Group();ms(cyl(.022,.022,.46),M('#a5662f','l'),0,.05,0,g
 bunga:p=>{const g=new T.Group();ms(cyl(.014,.014,.42),M('#3f9a4f'),0,.05,0,g);for(let i=0;i<5;i++){const a=i*1.2566,q=ms(sph(.085),M('#ff4d5e','r'),Math.cos(a)*.1,.31+Math.sin(a)*.1,0,g);q.scale.z=.45}ms(sph(.045),M('#ffd45c','l'),0,.31,.05,g);g.position.set(0,-.02,.09);g.rotation.x=.3;p.add(g)}};
 const LALAI={kulit:'#f2bd8c',rambut:'pendek',rc:'#2a1a16',kepala:'tiada',kc:'#ffb52e',mata:'tiada',mc:'#30343f',baju:'tshirt',bc:'#ff6b4a',bawah:'panjang',wc:'#31508f',kasut:'#3a3f4d',beg:'tiada',gc:'#2fb0a6',benda:'tiada',muka:'senyum'};
 const MV={};const cantum=q=>{const L=q.children.filter(m=>m.isMesh&&!m.children.length&&(m.material.userData.gb||m.material.map)&&!m.material.transparent),K1={};L.forEach(m=>{const u=m.material.userData.gb,k=(u||m.material.uuid)+(m.castShadow?1:0);(K1[k]=K1[k]||[]).push(m)});for(const k in K1){const A=K1[k],u=A[0].material.userData.gb;if(!u&&A.length<2)continue;let nv=0,ni=0;const E=A.map(m=>{m.updateMatrix();const e=m.geometry,i=e.index?e.index.array:null,c=e.attributes.position.count;nv+=c;ni+=i?i.length:c;return[m,e,i,c]}),P=new Float32Array(nv*3),N=new Float32Array(nv*3),U=u?null:new Float32Array(nv*2),C=u?new Float32Array(nv*3):null,X=new(nv>65535?Uint32Array:Uint16Array)(ni),v=new T.Vector3(),nm=new T.Matrix3();let a=0,b=0;for(const[m,e,i,c]of E){const p=e.attributes.position,w=e.attributes.normal,z=e.attributes.uv;nm.getNormalMatrix(m.matrix);const f=m.matrix.determinant()<0,cl=m.material.color;for(let j=0;j<c;j++){v.fromBufferAttribute(p,j).applyMatrix4(m.matrix).toArray(P,(a+j)*3);v.fromBufferAttribute(w,j).applyMatrix3(nm).normalize().toArray(N,(a+j)*3);if(U){U[(a+j)*2]=z.getX(j);U[(a+j)*2+1]=z.getY(j)}else cl.toArray(C,(a+j)*3)}const l=i?i.length:c;for(let j=0;j<l;j+=3){const g=t=>a+(i?i[j+t]:j+t);X[b++]=g(0);X[b++]=g(f?2:1);X[b++]=g(f?1:2)}a+=c;q.remove(m);e.dispose()}const e=new T.BufferGeometry();e.setAttribute('position',new T.BufferAttribute(P,3));e.setAttribute('normal',new T.BufferAttribute(N,3));if(U)e.setAttribute('uv',new T.BufferAttribute(U,2));if(C)e.setAttribute('color',new T.BufferAttribute(C,3));e.setIndex(new T.BufferAttribute(X,1));const mt=u=='b'?MV.b=MV.b||new T.MeshBasicMaterial({vertexColors:true,toneMapped:false}):u?MV[u]=MV[u]||new T.MeshStandardMaterial({vertexColors:true,roughness:RG[u][0],metalness:RG[u][1],side:u=='k'||u=='r'?T.DoubleSide:T.FrontSide}):A[0].material;const o=new T.Mesh(e,mt);o.castShadow=A[0].castShadow;o.receiveShadow=true;q.add(o)}};
-const buat=o0=>{const o={...LALAI,...o0},g=new T.Group();g.o=o;const ks=M(o.kulit,'s');
+const buat=o0=>{const o={...LALAI,...o0};/* baju atau rambut lain belum ada versi kotak: guna badan biasa */if(o.gaya=='kotak'&&window.KOTAK&&o.baju=='sekolah'&&o.rambut=='jambul'&&o.bawah=='panjang')return KOTAK({T,M,ms,cantum,gelap,ringan,MUKA,TOPI,MATA,BENDA},o);const g=new T.Group();g.o=o;const ks=M(o.kulit,'s');
 g.legs=[-1,1].map(s=>{const l=new T.Group();l.position.set(s*.19,.62,0);g.add(l);return l});const b=g.b=new T.Group();g.add(b);
 g.arms=[-1,1].map(s=>{const a=new T.Group();a.position.set(s*.4,1.26,0);ms(cap(.105,.2),ks,0,-.12,0,a);const f=a.f=new T.Group();f.position.y=-.25;a.add(f);ms(cap(.095,.14),ks,0,-.08,0,f);const p=a.p=new T.Group();p.position.y=-.24;f.add(p);ms(sph(.125,28,20),ks,0,0,0,p).scale.set(.95,1.05,.88);const j=ms(cap(.043,.05),ks,-s*.085,.015,.07,p);j.rotation.set(.5,0,-s*.6);a.rotation.z=s*.3;b.add(a);return a});
 const B=BAJU[o.baju]||BAJU.tshirt;ms(cyl(.13,.15,.2),ks,0,1.4,0,b);pinggul(g,o.baju=='angkasa'?o.bc:B.rok?(o.baju=='kurung'?gelap(o.bc,.82):o.bc):o.wc);B.f(g,o.bc);
@@ -597,7 +677,8 @@ const SIAP=[
 ['Sara','peneroka hutan kembara cari',{baju:'tshirt',bc:'#ffc23d',bawah:'pendek',wc:'#7a8a4a',kepala:'jerami',kc:'#e8574a',rambut:'bob',rc:'#5a3522',beg:'sekolah',gc:'#7a5a3a',benda:'kanta',kasut:'#8a5a34'},'pegang'],
 ['Hakim','hoodie muzik lepak santai',{baju:'hoodie',bc:'#6a5fc7',wc:'#2f3a5a',kepala:'fon',kc:'#ff6b6b',rambut:'pendek',kasut:'#ffffff'},'menari'],
 ['Pahlawan','raya pahlawan tanjak silat melayu',{baju:'melayu',bc:'#2b2f42',wc:'#2b2f42',kepala:'tanjak',kc:'#8a2438',rambut:'pendek',kulit:'#c98a5c',kasut:'#23262f'},'pinggang'],
-['Pari Bunga','pari sayap ajaib bunga',{baju:'pinafore',bc:'#f08ab0',rambut:'bob',rc:'#8a4a2a',beg:'sayap',gc:'#bfe6ff',benda:'bunga',kasut:'#ff8fb0',kulit:'#fbd6b1'},'melambai']];
+['Pari Bunga','pari sayap ajaib bunga',{baju:'pinafore',bc:'#f08ab0',rambut:'bob',rc:'#8a4a2a',beg:'sayap',gc:'#bfe6ff',benda:'bunga',kasut:'#ff8fb0',kulit:'#fbd6b1'},'melambai'],
+['Iman','sekolah pelajar murid budak lelaki pengawas kotak',{gaya:'kotak',baju:'sekolah',bc:'#f3f1fb',bawah:'panjang',wc:'#272b57',rambut:'jambul',rc:'#3b3236',kening:'#2f292c',kulit:'#ffc29a',beg:'sekolah',gc:'#272b57',begTetap:1,kasut:'#2b282b',muka:'senyum'},'berdiri']];
 return{SIAP,buat,gerak,LALAI,BAJU,TOPI,RAMBUT,MATA,BEG,BENDA,MUKA,POSE,M,ms}});
 </script>
 <script>

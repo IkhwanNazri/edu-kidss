@@ -3,7 +3,7 @@
 App game pendidikan KSSR (Darjah 1-6) untuk phone. three.js r160, JavaScript biasa, satu fail HTML.
 
 - Artifact: https://claude.ai/artifact/V4UawSd3x3unhssZRWvdKm (slug e33c1d1e-3022-4f02-ba6e-de3d432fd468)
-- Versi masa nota ditulis: 1798215426-c823. Semak versi terkini dengan get_artifact sebelum kemas kini.
+- Versi masa nota ditulis: 1798215853-e9ee. Semak versi terkini dengan get_artifact sebelum kemas kini.
 - 64 game, 19 pulau, 29 topik worksheet. Kod dalam branch claude/project-thread-gmzjv3 (dah gabung harimau-baru) sama dengan app hidup: bina dengan `python3 build.py`, terus terbitkan dist.html.
 - Kod: repo IkhwanNazri/edu-kidss, folder main/. Tolak ke repo lepas setiap kemas kini besar.
 
@@ -16,6 +16,7 @@ App game pendidikan KSSR (Darjah 1-6) untuk phone. three.js r160, JavaScript bia
 - core.js: simpanan, nama game (NM), susunan pulau (EK.PG), senarai id (Z0), kredit, tahap
 - w3.js: enjin three.js dikongsi (tween, burst, hit, person, hero)
 - gaya.js: gaya visual kongsi (EK.gaya). pasang() tukar shader untuk semua game: ACES, cahaya tepi, AO tiruan, bayang lembut. air({c,c2,s,ombak,op,ka}) bahan air, bulu(mesh) bulu haiwan, glow(warna,saiz,op), sinar(n,{...}), angin(bahan,k), gumpal(geom). rendah() buang bulu, glow dan sinar bila phone perlahan (dipanggil adapt dalam w3.js)
+- kotak.js: watak gaya kotak "Iman" ikut gambar Ikhwan (gaya:'kotak' dalam SIAP, nombor 15). Rangka sama dengan watak.js. Setakat ini uniform sekolah lelaki dan rambut jambul sahaja; pilihan lain jatuh ke badan biasa. Mesti dimuat sebelum watak.js
 - pov.js: meja, tangan budak, model barang
 - meja.js: EK.buat(id,nama,{...}), rangka semua game baru. API g: say, bintang, ketuk, pilih, seret, alih, tw, tiap, tamat
 - dunia.js: orang ketiga (pilihan `dunia:{...}` dalam EK.buat). Tambahan: angkat, letak, pergi, tanya, tolok, sampai, rayau, kmr (kamera), tuju, halang, had
