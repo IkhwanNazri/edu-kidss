@@ -1,0 +1,3 @@
+import {boot} from './lib.mjs';const [w,h]=(process.argv[2]||'390x780').split('x').map(Number);const {b,p,s}=await boot(w,h,{snd:true});await p.waitForSelector('#utama.d3',{timeout:60000});await p.waitForTimeout(1500);await s('utama');
+if(process.argv[3]!='x'){await p.evaluate(()=>{EK.w3.go2()});await p.click('.ukd [data-k=home]');await p.waitForSelector('#utama.d3,#home.d3',{timeout:60000});await p.waitForTimeout(800);await s('peta');await p.click('.rmh');await p.waitForTimeout(700);console.log(await p.evaluate(()=>document.querySelector('.scr.on').id));await p.evaluate(()=>EK.show('ws'));await p.waitForTimeout(900);await s('ws');await p.click('#ws [data-back]');console.log(await p.evaluate(()=>document.querySelector('.scr.on').id));}
+await b.close();

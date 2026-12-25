@@ -52,7 +52,7 @@ const at=(i,j)=>a[Math.min(h-1,Math.max(0,j))*w+Math.min(w-1,Math.max(0,i))];for
 /* mulut harimau: kecilkan jarak antara bibir atas (y 455) dan dagu (y 565) */
 const dagu=(y,q)=>y<455?0:y<565?(y-455)*q:y<760?110*q*(1-ss(565,760,y)):0;
 const v=()=>new W.T.Vector3();
-EK.haiwan2d=k=>{const T=W.T,B=HB[k],kd=B.tg/(B.d||B.j).ay,kj=B.j?kd*B.j.sk:0;B.d&&siapkan(B.d);B.j&&siapkan(B.j);const g=new T.Group(),h=g.h=new T.Object3D();g.add(h);
+EK.haiwan2d=k=>{const T=W.T,B=HB[k],kd=B.tg/(B.d||B.j).ay,kj=B.j?kd*B.j.sk:0;B.d&&siapkan(B.d);B.j&&siapkan(B.j);const g=new T.Group(),h=g.h=new T.Object3D();g.add(h);g.padu=.37*B.tg;
 const buat=(I,s)=>{const ge=new T.BufferGeometry(),p=new T.BufferAttribute(new Float32Array(I.L.length*3),3);I.L.forEach((o,i)=>p.setXYZ(i,(o.x-I.ax)*s,(I.ay-o.y)*s,o.z));ge.setAttribute('position',p);ge.setAttribute('normal',new T.BufferAttribute(I.nm,3));ge.setAttribute('uv',new T.BufferAttribute(I.uv,2));ge.setIndex(I.ix);ge.computeBoundingSphere();ge.boundingSphere.radius*=1.15;ge.computeBoundingBox();const m=new T.Mesh(ge,new T.MeshLambertMaterial({map:I.tx[0],transparent:true,alphaTest:.2,side:T.DoubleSide,toneMapped:false}));m.material.color.setScalar(EK.HWcahaya||1.12);m.castShadow=true;m.renderOrder=1;g.add(m);return{m,L:I.L,t:I.tx,I,p,s,vn:0}};
 const J=B.j&&buat(B.j,kj),D=B.d?buat(B.d,kd):J,OS=D==J||!J?[D]:[D,J],SATU=B.j&&B.j.LK?B.j.LK/.62*kj:1;if(J&&D!=J)J.m.visible=false;let jw=0,lh=0,sq=1;
 let fs=0,jl=0,hala=1,vy=0,flip=1,lalu=null,akhir=0,lm=0,kl=1+Math.random()*3,mulut=1,t=Math.random()*9;const kini=v(),rp=v(),sk=v(),kn=v(),qt=new T.Quaternion(),q0=new T.Quaternion(),z3=v(),ek=new T.Euler(0,0,0,'YXZ');

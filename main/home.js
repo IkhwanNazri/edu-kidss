@@ -40,5 +40,5 @@ const PT=EK.potretW={};const satu=async i=>{const c=(''+i)[0]=='s',s=c&&(S.wsim|
 EK.potret=async L=>{for(let n=0;n<200&&!V;n++)await EK.wait(100);for(let i=0;i<L.length;i++){const[id,el]=L[i];if(!el.isConnected)return;const u=await satu(id);if(u)el.innerHTML=`<img src="${u}" alt="">`;await EK.wait(16)}};
 const ambilPot=async()=>{const i=W.wkey();if(S.pot&&S.pw==i||!V)return;const o=W.hero();o.mood('h');const g=new W.T.Group();o.h.position.set(0,0,0);g.add(o.h);S.pot=EK.foto(V,g,{n:120,zum:.86,bg:'#bfe6fb',dir:[.3,.4,4.8]});S.pw=i;save();EK.paint()};
 EK.G.home={async enter(){going=0;if(await W.open('home',st)){if(kid!=W.wkey())wira();tx=cj()*D;cx=tx;hero.position.set(tx+.1,.05,3.7);hero.rotation.y=0;label();st.size();st.d=st.d2;$('home').classList.add('d3');ambilPot()}},leave(){W.close()}};
-EK.home={st,go,tukar,get sp(){return sp},hero(){if(!V)return;if(W.cur==st){wira();tx=cj()*D;cx=tx;label()}ambilPot()}};
+EK.home={st,go,tukar,/* main page dibuka dulu, jadi ia pinjamkan alat 3D untuk potret */guna(v){if(!V){V=v;T=W.T;K=v.kit}},potret:()=>ambilPot(),get sp(){return sp},hero(){if(!V)return;if(W.cur==st){wira();tx=cj()*D;cx=tx;label()}ambilPot()}};
 }

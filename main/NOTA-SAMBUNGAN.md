@@ -3,7 +3,7 @@
 App game pendidikan KSSR (Darjah 1-6) untuk phone. three.js r160, JavaScript biasa, satu fail HTML.
 
 - Artifact: https://claude.ai/artifact/V4UawSd3x3unhssZRWvdKm (slug e33c1d1e-3022-4f02-ba6e-de3d432fd468)
-- Versi masa nota ditulis: 1798216510-1225. Semak versi terkini dengan get_artifact sebelum kemas kini.
+- Versi masa nota ditulis: 1798218917-6357. Semak versi terkini dengan get_artifact sebelum kemas kini.
 - 64 game, 19 pulau, 29 topik worksheet. Kod dalam branch claude/project-thread-gmzjv3 (dah gabung harimau-baru) sama dengan app hidup: bina dengan `python3 build.py`, terus terbitkan dist.html.
 - Kod: repo IkhwanNazri/edu-kidss, folder main/. Tolak ke repo lepas setiap kemas kini besar.
 
@@ -17,6 +17,12 @@ App game pendidikan KSSR (Darjah 1-6) untuk phone. three.js r160, JavaScript bia
 - w3.js: enjin three.js dikongsi (tween, burst, hit, person, hero)
 - gaya.js: gaya visual kongsi (EK.gaya). pasang() tukar shader untuk semua game: ACES, cahaya tepi, AO tiruan, bayang lembut. air({c,c2,s,ombak,op,ka}) bahan air, bulu(mesh) bulu haiwan, glow(warna,saiz,op), sinar(n,{...}), angin(bahan,k), gumpal(geom). rendah() buang bulu, glow dan sinar bila phone perlahan (dipanggil adapt dalam w3.js)
 - kotak.js: SEMUA watak (hero, orang dalam game, potret, Reka Watak) dibina di sini, gaya kepala kotak ikut gambar Ikhwan. Tambah baju dalam BJ, rambut dalam RM, topi dalam TP. watak.js masih pegang bahan, benda di tangan, gerak, SIAP dan nama pilihan; bentuk badan, rambut dan topi lama di situ tak dipakai lagi (tinggal kuncinya untuk Reka Watak). kotak.js mesti dimuat sebelum watak.js. Baju labuh guna kaki nipis (senarai lb) supaya tak tembus kain masa berjalan
+- utama.js: main page (skrin `utama`, dibuka dulu): watak pilihan budak, kawan, dan 3 kad Game (peta), Worksheet, Cerita. Butang rumah di peta balik ke sini. core.js simpan `induk` supaya butang balik pulang ke skrin utama terakhir
+- cerita.js (cr): buku pop-up 3D. Tambah cerita dengan satu isi dalam CR; h ialah muka surat. Tiada suara pencerita lagi
+- lagu.js: lagu peti muzik WebAudio (melodi domain awam sahaja; jangan guna Bintang Kecil versi Indonesia, ada hak cipta). Main page Skip to My Lou; Darjah 1 Twinkle Twinkle, 2 Frère Jacques, 3 Mary Had a Little Lamb, 4 London Bridge, 5 Row Your Boat, 6 Old MacDonald. Lagu hanya di main page dan peta
+- padu.js: watak tak tembus objek dalam semua game dunia. Imbas g.grp sendiri; benda yang patut boleh dilalui letak `userData`/sifat `tembus=1`, saiz sendiri `padu=jejari` atau senarai {x,z,r}, tutup terus `dunia:{padu:0}`
+- tahap.js: menu tahap berkunci dan bintang (EK.tahap, EK.lulus, EK.thp), simpan dalam S.th. Dipakai hutan.js dan board.js
+- hutan.js + hutan2.js (hn): Wira Hutan Bersih (dulu Jejak Hutan), 5 tahap. board.js (bo): Keliling Malaysia, 5 tahap dalam LV, animasi bina di papan (live) dan pada kad (kelas .bn)
 - pov.js: meja, tangan budak, model barang
 - meja.js: EK.buat(id,nama,{...}), rangka semua game baru. API g: say, bintang, ketuk, pilih, seret, alih, tw, tiap, tamat
 - dunia.js: orang ketiga (pilihan `dunia:{...}` dalam EK.buat). Tambahan: angkat, letak, pergi, tanya, tolok, sampai, rayau, kmr (kamera), tuju, halang, had
@@ -49,7 +55,10 @@ Id mesti dua huruf dan tak sama dengan mana-mana id DOM.
 Playwright: g_d.mjs (orang ketiga), g_m.mjs, g_n.mjs, g_10.mjs, g_h.mjs (peta). Contoh: `node g_d.mjs hn 360x640`
 Persediaan: lib.mjs cari dist.html di /home/claude/main (buat symlink ke folder main/) dan three@0.160.0 serta playwright dalam node_modules tempat skrip dijalankan. Salin *.mjs dan k2.py ke folder kerja lain supaya gambar ujian tak masuk repo.
 
+Tambahan: g_ut.mjs (main page), g_cr.mjs 0|1|2 (cerita), g_lg.mjs (lagu), g_bo.mjs dengan TH=1..5, semua.mjs (buka 64 game). Env HT=fail html. Skrip lama yang tunggu `#home.d3` mesti panggil EK.show('home') dulu sebab main page dibuka dulu.
+
 ## Belum selesai
+- Cerita belum ada suara pencerita (perlu kredit vidIQ, tanya Ikhwan dulu)
 - Belum diuji pada phone sebenar (kelancaran dan bunyi)
 - Suku kata, ayat English dan nama haiwan belum ada suara
 - Pembahagian darjah perlu disemak oleh cikgu
