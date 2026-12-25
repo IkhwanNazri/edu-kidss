@@ -4,7 +4,7 @@ App game pendidikan KSSR (Darjah 1-6) untuk phone. three.js r160, JavaScript bia
 
 - Artifact: https://claude.ai/artifact/V4UawSd3x3unhssZRWvdKm (slug e33c1d1e-3022-4f02-ba6e-de3d432fd468)
 - Versi masa nota ditulis: 1798146430-f866. Semak versi terkini dengan get_artifact sebelum kemas kini.
-- 57 game, 18 pulau.
+- 64 game, 19 pulau. Kod dalam branch ini sama dengan app hidup: bina dengan `python3 build.py`, terus terbitkan dist.html.
 - Kod: repo IkhwanNazri/edu-kidss, folder main/. Tolak ke repo lepas setiap kemas kini besar.
 
 ## Cara bina
@@ -50,4 +50,10 @@ Playwright: g_d.mjs (orang ketiga), g_m.mjs, g_n.mjs, g_10.mjs, g_h.mjs (peta). 
 - Suku kata, ayat English dan nama haiwan belum ada suara
 - Pembahagian darjah perlu disemak oleh cikgu
 
-- Baki idea: Kotak Deria, Kilang Bentuk, Kapal Melaka
+- Game baru jh, tm, tj, oa belum ada suara sendiri (guna suara am)
+
+## Game bandar dan jaga diri
+- tempat.js: alat bersama (EK.org orang dewasa berjalan, EK.van, EK.polis, EK.jalanRaya, EK.bangunan, EK.gerai, EK.brt barang, EK.gelap)
+- jaga.js (jh) Jaga Hutan, troli.js (tm) Teman Mak ke Pasar, sifat.js (tj) Tajam Tumpul, asing.js (oa) Jangan Ikut Orang
+- Dalam oa, kena tangkap mesti berakhir dengan polis selamatkan dan cuba lagi
+- Ujian tj: robot kadang-kadang terlajak di lantai licin bila komputer lembap; ulang ujian
