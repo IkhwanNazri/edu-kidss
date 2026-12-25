@@ -29,6 +29,7 @@ App game pendidikan KSSR (Darjah 1-6) untuk phone. three.js r160, JavaScript bia
 Id mesti dua huruf dan tak sama dengan mana-mana id DOM.
 
 ## Kehendak Ikhwan
+- Gaya visual sasaran: 25 keyword dalam GAYA-VISUAL.md, versi ringan untuk mobile. Belum diterapkan.
 - Semua guna three.js, 3D ceria dan interaktif, ada animasi
 - Game kemas, susun, sukan, hutan, haiwan: orang ketiga, tiada tangan
 - Game atas meja: tangan budak
