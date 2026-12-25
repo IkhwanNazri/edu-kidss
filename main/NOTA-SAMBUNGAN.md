@@ -64,3 +64,5 @@ Playwright: g_d.mjs (orang ketiga), g_m.mjs, g_n.mjs, g_10.mjs, g_h.mjs (peta). 
 - g.tanya = panel soalan putih di bawah dengan jawapan besar. Ketuk kad di atas untuk buka semula arahan
 - Ujian: `MD=1 node g_d.mjs <id> 390x780` uji dengan modal; tanpa MD modal dilangkau
 - Pengguna tolak gaya "buku latihan" (rata, pucat). Kekalkan gaya ceria sekarang
+- g.modal(teks, suara) = modal yang ditunggu (await) sampai Okay. g.lepasJoy() buang sentuhan lama joystick; panggil bila kunci permainan untuk babak
+- Keliling Malaysia: TV dibuang. Semua kejadian guna kad() dalam board.js; giliran Abang Din tutup sendiri

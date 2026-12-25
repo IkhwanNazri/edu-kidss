@@ -1,9 +1,9 @@
 /* rangka permainan atas meja: semua arahan muncul di tempat kejadian, tiada panel bawah */
 /* modal arahan: besar, di tengah, permainan berhenti sekejap sampai budak tekan Okay */
 {let el=null,tm=0;const W=EK.w3,$=EK.$;
-EK.modalTutup=()=>{clearTimeout(tm);if(!el)return;el.remove();el=null;W.jeda=0;$('app').classList.remove('mdb')};
+EK.modalTutup=()=>{clearTimeout(tm);if(!el)return;const sp=el._siap;el.remove();el=null;W.jeda=0;$('app').classList.remove('mdb');sp&&sp()};
 EK.rehat=ms=>new Promise(r=>{let t=performance.now(),l=ms;const f=()=>{const n=performance.now();if(!W.jeda)l-=n-t;t=n;l<=0&&!W.jeda?r():setTimeout(f,Math.max(16,Math.min(80,l)))};f()});
-EK.modal=(h,{av='',bc='#ffc91f',ulang,auto}={})=>{EK.modalTutup();if(W.fast&&!EK.modalUji)return;const d=el=document.createElement('div');d.className='md';d.setAttribute('role','dialog');d.setAttribute('aria-live','polite');d.style.cssText=`--av:${av||'none'};--bc:${bc||'#ffc91f'}`;d.innerHTML=`<div class="mk${av?'':' xa'}">${av?'<i class="ma"></i>':''}<div class="mt">${h}</div><div class="mb">${ulang?`<button class="ms" aria-label="Dengar lagi">${EK.I.snd(true)}</button>`:''}<button class="go">Okay</button></div></div>`;$('app').append(d);W.jeda=24;$('app').classList.add('mdb');const t0=performance.now(),tt=()=>{if(el!=d)return;EK.sfx.tap();EK.modalTutup()};d.onclick=e=>{if(e.target.closest('.ms')){clearTimeout(tm);ulang();return}if(e.target.closest('.go')||performance.now()-t0>500)tt()};
+EK.modal=(h,{siap,av='',bc='#ffc91f',ulang,auto}={})=>{EK.modalTutup();if(W.fast&&!EK.modalUji){siap&&siap();return}const d=el=document.createElement('div');d._siap=siap;const gd=W.cur&&EK[Object.keys(EK.G).find(k=>EK[k]&&EK[k].stt==W.cur)];gd&&gd.lepasJoy&&gd.lepasJoy();d.className='md';d.setAttribute('role','dialog');d.setAttribute('aria-live','polite');d.style.cssText=`--av:${av||'none'};--bc:${bc||'#ffc91f'}`;d.innerHTML=`<div class="mk${av?'':' xa'}">${av?'<i class="ma"></i>':''}<div class="mt">${h}</div><div class="mb">${ulang?`<button class="ms" aria-label="Dengar lagi">${EK.I.snd(true)}</button>`:''}<button class="go">Okay</button></div></div>`;$('app').append(d);W.jeda=24;$('app').classList.add('mdb');const t0=performance.now(),tt=()=>{if(el!=d)return;EK.sfx.tap();EK.modalTutup()};d.onclick=e=>{if(e.target.closest('.ms')){clearTimeout(tm);ulang();return}if(e.target.closest('.go')||performance.now()-t0>500)tt()};
 if(auto){d.classList.add('au');const ms=Math.max(2200,d.innerText.split(/\s+/).length*380);d.style.setProperty('--t',ms+'ms');tm=setTimeout(()=>el==d&&EK.modalTutup(),ms)}else d.querySelector('.go').focus({preventScroll:true,focusVisible:false})}}
 {
 const {$,qa,esc,S,sfx,sheet,shut,I,wait,calm}=EK,W=EK.w3;
@@ -24,7 +24,7 @@ const g={id,sec,q:[],say(...ar){const[h,k,rate]=ar;bb.innerHTML=h;g._tnyT&&g._tn
 bintang(i,n){bin.style.setProperty('--s',n>7?'14px':n>5?'18px':'24px');bin.innerHTML=Array.from({length:n},(_,j)=>`<span class="${j<i?'y':''}">${I.star}</span>`).join('')},
 /* semua janji hanya sambung jika permainan ini masih berjalan */
 hid(p){const my=run;return new Promise(r=>p.then(v=>my==run&&W.cur==st&&r(v)))},
-tnyTutup(){g._tnyT=null;sec.classList.remove('tny')},wait:ms=>g.hid(EK.rehat(ms)),tw:(d,f)=>g.hid(W.tw(d,f)),habis:ms=>g.hid(EK.habis(ms).then(()=>EK.rehat(0))),
+/* modal yang ditunggu sampai Okay */modal:(h,k)=>g.hid(new Promise(r=>{bb.innerHTML=h;if(k)EK.cakap(k);EK.modal(h,{av:bb.style.getPropertyValue('--av'),bc:o.warna,ulang:k?()=>EK.cakap(k):null,siap:r})})),tnyTutup(){g._tnyT=null;sec.classList.remove('tny')},wait:ms=>g.hid(EK.rehat(ms)),tw:(d,f)=>g.hid(W.tw(d,f)),habis:ms=>g.hid(EK.habis(ms).then(()=>EK.rehat(0))),
 panah(k){pt=k;idle=0;st.pn&&(st.pn.ke=null)},
 ketuk(list,k){return g.hid(new Promise(r=>{wt={list,r};g.panah(k||null)}))},
 /* tunggu sampai pilihan betul */
