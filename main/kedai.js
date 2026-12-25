@@ -4,7 +4,7 @@ const {$,qa,esc,S,save,sfx,toast,sheet,shut,finish,rnd,pick,shuf,wait}=EK;
 const IT={limau:['Limau',[200,250,230,235]],avokado:['Avokado',[400,450,430,435]],telur:['Telur',[100,150,140,145]],roti:['Roti',[300,350,320,325]],susu:['Susu',[400,450,410,415]],air:['Air mineral',[100,150,120,125]],sardin:['Sardin',[300,350,380,385]],sabun:['Sabun',[200,250,260,255]],pensel:['Pensel',[100,150,130,135]],buku:['Buku tulis',[200,250,220,245]]};
 const TH={};const pic=k=>TH[k]?`<img src="${TH[k]}" alt="${IT[k][0]}">`:'';
 /* pelanggan: nama, warna kulit, warna lengan baju */
-const PP=[['Mak Cik Siti','#b97a55','#c2607e','A',1],['Pak Abu','#a86a45','#e6e0d0','B',.94],['Uncle Lim','#d39a72','#3d6fa8','B',1],['Mak Cik Devi','#7d4a30','#d9822b','A',1.05],['Aina','#c08460','#c2607e','C',1.06],['Abang Joseph','#6b3f28','#5f8f3a','B',1.05],['Mei Mei','#d9a47c','#d9b13a','C',1.12]];
+const PP=[['Mak Cik Siti','#b97a55','#c2607e','A',1],['Pak Abu','#a86a45','#e6e0d0','B',.94],['Uncle Lim','#d39a72','#3d6fa8','B',1],['Mak Cik Devi','#7d4a30','#d38231','A',1.05],['Aina','#c08460','#c2607e','C',1.06],['Abang Joseph','#6b3f28','#5f8f3a','B',1.05],['Mei Mei','#d9a47c','#d5af3e','C',1.12]];
 const W=EK.w3;let T,V,cR,hR,hL,cu=[],tm=0,rackI=[],drawI=[],onC=[],trayI=[],paid=null,tapOn=null,busyH=Promise.resolve();
 const ID=[1.62,.95,3.55],IL=[-1.85,.34,4.05];
 const st={async init(){T=W.T;V=await EK.pov(W);st.sc=V.stage();st.cam=new T.PerspectiveCamera(34,1,.1,80);

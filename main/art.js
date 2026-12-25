@@ -2,7 +2,7 @@
 const C=(x,y,r,q=r)=>`M${x-r} ${y}a${r} ${q} 0 1 0 ${2*r} 0a${r} ${q} 0 1 0 ${-2*r} 0z`;
 const rot=(cx,cy,rx,ry,a,ox,oy)=>{let d='';for(let i=0;i<28;i++){const t=i/28*6.283,x=cx+rx*Math.cos(t),y=cy+ry*Math.sin(t),c=Math.cos(a),s=Math.sin(a);d+=(i?'L':'M')+(ox+(x-ox)*c-(y-oy)*s).toFixed(1)+' '+(oy+(x-ox)*s+(y-oy)*c).toFixed(1)}return d+'z'};
 const spike=(cx,cy,rx,ry,n,k)=>{let d='';for(let i=0;i<n*2;i++){const t=i/(n*2)*6.283,m=i%2?1:k;d+=(i?'L':'M')+(cx+rx*m*Math.cos(t)).toFixed(1)+' '+(cy+ry*m*Math.sin(t)).toFixed(1)}return d+'z'};
-const R='#f0483e',O='#ff8a2b',Y='#ffcf3f',G='#2f9e5b',L='#8fd14f',B='#2b7ec2',K='#8fdcf2',P='#8a4fd0',M='#ff8fb0',N='#9a5b2c',W='#ffe9c9',D='#4a3a36';
+const R='#e0564e',O='#e58d45',Y='#e7c357',G='#3f7f4b',L='#85b25a',B='#2c7ec1',K='#96d8eb',P='#6d549f',M='#f19db6',N='#9a5b2c',W='#ffe9c9',D='#4a3a36';
 const PAL=[R,O,Y,L,G,K,B,P,M,N,W,D];
 const full='M0 0H400V400H0z';
 /* p: kawasan [bentuk, warna asal]; l: garisan hiasan; f: isi hitam */
