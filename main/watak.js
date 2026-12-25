@@ -103,7 +103,7 @@ if(TOPI[o.kepala])TOPI[o.kepala](h,o.kc);g.F=muka(h,o.muka,o);if(MATA[o.mata])MA
 if(o.janggut)jl(h,o.jc||o.rc,[[-.07,-.125,.545,.05,1.5,.55,.5,.18],[.07,-.125,.545,.05,1.5,.55,.5,-.18]]);
 /* cantum bahagian yang tak bergerak sendiri: satu lukisan bagi setiap jenis bahan */
 if(ringan){const G=[];g.traverse(q=>q.isGroup&&G.push(q));G.forEach(cantum)}g.nm=o.muka;
-g.setMuka=n=>{if(n==g.nm)return;g.nm=n;h.remove(g.F);g.F.traverse(q=>q.geometry&&q.geometry.dispose());g.F=muka(h,n,o);if(ringan)cantum(g.F)};g.mood=x=>g.setMuka(x=='h'?'gembira':x=='s'?'sedih':'senyum');return g};
+g.setMuka=n=>{if(n==g.nm)return;g.nm=n;h.remove(g.F);g.F.traverse(q=>q.geometry&&q.geometry.dispose());g.F=muka(h,n,o);if(ringan)cantum(g.F)};g.mood=x=>g.setMuka(x=='h'?'gembira':x=='s'?'sedih':o.muka);return g};
 /* ---- pose: fungsi masa, pulangkan sudut ---- L/R: [z, x, siku, putar] */
 const s=Math.sin,POSE={
 berdiri:t=>({L:[.26,0,-.12],R:[.26,0,-.12],h:[0,s(t*.9)*.05,s(t*.7)*.03],y:s(t*2)*.008}),
@@ -116,7 +116,7 @@ pegang:t=>({L:[.26,0,-.15],R:[.22,-.6,-.95,0,0,[1.3,0,0]],h:[.05,.12,0],y:s(t*2)
 menari:t=>({L:[1.2+s(t*5)*.9,-.2,-.6],R:[1.2-s(t*5)*.9,-.2,-.6],h:[0,0,s(t*5)*.14],bz:s(t*5)*.12,y:Math.abs(s(t*5))*.1,l:[s(t*5)*.25,-s(t*5)*.25]}),
 salam:t=>{const q=.5+.5*s(t*1.6-1);return{L:[-.18,-.85,-.95,.55],R:[-.18,-.85,-.95,-.55],h:[.12+q*.12,0,0],bx:.06+q*.16,y:0}},
 pinggang:t=>({L:[.9,0,0,0,-1.8],R:[.9,0,0,0,-1.8],h:[-.04,s(t)*.1,0],y:s(t*2)*.01})};
-const gerak=(g,nm,t,dt=1)=>{const p=POSE[nm](t),k=dt>=1?1:1-Math.exp(-dt*11),l=(o,a,v)=>o[a]+=(v-o[a])*k;[['L',0,-1],['R',1,1]].forEach(([n,i,q])=>{const a=g.arms[i],v=p[n];l(a.rotation,'z',q*v[0]);l(a.rotation,'x',v[1]||0);l(a.f.rotation,'x',v[2]||0);l(a.rotation,'y',v[3]||0);l(a.f.rotation,'z',q*(v[4]||0));const w=v[5]||[0,0,0];l(a.p.rotation,'x',w[0]);l(a.p.rotation,'y',w[1]);l(a.p.rotation,'z',w[2])});l(g.h.rotation,'x',p.h[0]);l(g.h.rotation,'y',p.h[1]);l(g.h.rotation,'z',p.h[2]);l(g.b.rotation,'z',p.bz||0);l(g.b.rotation,'x',p.bx||0);l(g.position,'y',p.y||0);const L=p.l||[0,0];g.legs.forEach((q,i)=>{l(q.rotation,'x',L[i]);l(q.rotation,'z',(i?1:-1)*(p.lz||0))})};
+const gerak=(g,nm,t,dt=1,bd=0)=>{const p=POSE[nm](t),k=dt>=1?1:1-Math.exp(-dt*11),l=(o,a,v)=>o[a]+=(v-o[a])*k;[['L',0,-1],['R',1,1]].forEach(([n,i,q])=>{const a=g.arms[i],v=p[n];l(a.rotation,'z',q*v[0]);l(a.rotation,'x',v[1]||0);l(a.f.rotation,'x',v[2]||0);l(a.rotation,'y',v[3]||0);l(a.f.rotation,'z',q*(v[4]||0));const w=v[5]||[0,0,0];l(a.p.rotation,'x',w[0]);l(a.p.rotation,'y',w[1]);l(a.p.rotation,'z',w[2])});l(g.h.rotation,'x',p.h[0]);l(g.h.rotation,'y',p.h[1]);l(g.h.rotation,'z',p.h[2]);l(g.b.rotation,'z',p.bz||0);l(g.b.rotation,'x',p.bx||0);if(bd){l(g.b.position,'y',p.y||0);g.legs.forEach(q=>q.position.y=.62+g.b.position.y)}else l(g.position,'y',p.y||0);const L=p.l||[0,0];g.legs.forEach((q,i)=>{l(q.rotation,'x',L[i]);l(q.rotation,'z',(i?1:-1)*(p.lz||0))})};
 /* watak siap: [nama, kata kunci, pilihan, pose] */
 const SIAP=[
 ['Adam','sekolah pelajar murid budak lelaki',{baju:'sekolah',bc:'#ffffff',bawah:'panjang',wc:'#23386e',rambut:'pendek',kepala:'tiada',beg:'sekolah',gc:'#e8574a',benda:'buku',kasut:'#2a2d38'},'pegang'],

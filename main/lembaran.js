@@ -83,7 +83,7 @@ const buka=k=>{id=k;set=bs();$('wd').hidden=true;$('wl').className='wp';$('wl').
 const tunjuk=async()=>{const my=++run,c=await lukis(id,set,false,bw,.8);if(my==run&&$('wv')){$('wv').replaceChildren(c)}};
 const buat=async()=>{if(sib)return;sib=1;const b=$('wz'),k=id,L=[];try{b.disabled=true;for(let i=0;i<hl;i++){b.textContent=`Siapkan ${i+1}/${hl}`;L.push(await lukis(k,set+i,false,bw));await EK.wait(10)}if(sk&&!['hf','nb'].includes(k))for(let i=0;i<hl;i++){L.push(await lukis(k,set+i,true,false));await EK.wait(10)}const f=await pdf(L);await simpan(f,`EduKids ${LS.find(l=>l[0]==k)[2].replace(/[^\w -]/g,'')} ${set}.pdf`);sfx.ok();toast('PDF dah siap')}catch(e){console.warn(e);toast('PDF tak disimpan. Cuba lagi')}sib=0;if($('wz')){$('wz').disabled=false;$('wz').textContent='Simpan PDF'}};
 EK.G.ws={enter(){mula();dj=S.dj||1;senarai()},leave(){run++}};
-EK.ws={LS,lukis,pdf,buka,senarai};
+EK.simpanFail=simpan;EK.sediaSimpan=mula;EK.ws={LS,lukis,pdf,buka,senarai};
 /* butang di peta */
 const pt=document.createElement('button');pt.id='wsp';pt.setAttribute('aria-label','Worksheet');pt.innerHTML='<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M7 8V3h10v5M7 17H4V8h16v9h-3M7 14h10v7H7z"/></svg>Worksheet';pt.onclick=()=>{sfx.tap();EK.show('ws')};$('home').append(pt);
 }

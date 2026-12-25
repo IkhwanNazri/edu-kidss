@@ -79,3 +79,5 @@ Playwright: g_d.mjs (orang ketiga), g_m.mjs, g_n.mjs, g_10.mjs, g_h.mjs (peta). 
 - DAH masuk dalam game: WATAK(T,{ringan:1}) guna bahan ringan dan cantum bahagian (kira-kira 30 lukisan, 17k segi tiga seorang)
 - S.wk = nombor watak dipilih (ikut susunan SIAP dan EK.NW). W.hero() bina watak itu, W.wira() pulangkan pilihannya. Tangan dalam game meja ikut warna kulit dan lengan baju watak
 - Tukar watak membina semula tempat (W.open periksa st.wk). Orang lain guna W.person gaya lama atau {wk:{...}}
+- reka.js (skrin `wt`, Reka Watak): editor penuh dalam game. S.wo = pilihan watak reka sendiri (null kalau watak siap), S.wp = gerak di peta, S.wsim = 12 watak reka terakhir. W.wkey() = kunci watak semasa, dipakai untuk bina semula tempat dan potret
+- Benda di tangan hanya nampak di peta (W.hero(0,1,1)); dalam game tangan kosong
