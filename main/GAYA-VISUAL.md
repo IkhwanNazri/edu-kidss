@@ -1,34 +1,35 @@
 # Gaya visual: keyword Ikhwan (25 Dis 2026)
 
 Ikhwan nak rupa macam senarai ini, tapi disesuaikan untuk mobile dan ringan.
-Status: rujukan sahaja, belum diterapkan pada game. Lajur "Versi ringan" ialah cadangan Claude, belum diuji.
+Status: diterapkan pada semua 64 game lewat `gaya.js` dan `w3.js`. Semuanya satu laluan lukis, tiada post-processing. Belum diuji pada phone sebenar.
 
-| # | Keyword | Versi ringan untuk mobile |
+| # | Keyword | Apa yang dibuat |
 |---|---|---|
-| 1 | Noise displacement | Gerakkan vertex sekali masa bina, atau sin mudah dalam vertex shader |
-| 2 | Procedural modeling | Bina model dengan kod, kongsi geometri |
-| 3 | Instanced foliage | InstancedMesh (dah ada: EK.pokokI, EK.rumputI) |
-| 4 | PBR materials | MeshStandardMaterial; MeshPhysicalMaterial untuk objek utama sahaja |
-| 5 | Shadow mapping | Satu lampu berbayang, peta 1024 ke 1536 |
-| 6 | Water shader | Satu satah, dua lapis normal bergerak, tanpa render tambahan |
-| 7 | Volumetric light | Kon lutsinar bergradien (cara Teater Bayang) |
-| 8 | Sky lighting | Env map sedia ada + HemisphereLight |
-| 9 | Bloom + color grading | Sprite cahaya aditif; warna diubah dalam tone mapping, elak post-processing |
-| 10 | Procedural noise | Tekstur noise kecil dijana sekali dan dikongsi |
-| 11 | Normal mapping | Tekstur 256 berulang, untuk permukaan besar |
-| 12 | Ambient occlusion | Bayang sentuh V.blob atau warna vertex, bukan SSAO |
-| 13 | Roughness map | Kongsi tekstur noise yang sama |
-| 14 | Soft directional shadows | DirectionalLight + PCFSoft (dah ada) |
-| 15 | Subsurface scattering | Tipu dengan cahaya tepi hangat pada kulit dan daun |
-| 16 | Planar reflection | Env map; pantulan sebenar hanya jika satu objek dan resolusi rendah |
-| 17 | Water caustics | Tekstur kaustik bergerak di dasar air |
-| 18 | Fresnel rim light | Beberapa baris dalam onBeforeCompile |
-| 19 | Volumetric fog | Fog biasa + beberapa satah kabus lutsinar |
-| 20 | Emissive bloom | Bahan emissive + sprite cahaya di belakang |
-| 21 | ACES filmic tone mapping | Bandingkan dengan tone mapping sendiri dalam w3.js dulu |
+| 1 | Noise displacement | Betul: daun pokok digumpalkan sekali masa bina (`gumpal`); ombak dalam vertex shader |
+| 2 | Procedural modeling | Betul: model dibina dengan kod (hutan `alam.js` guna gambar) |
+| 3 | Instanced foliage | Betul: pokok, rumput, semak; goyang kena angin (`angin`) |
+| 4 | PBR materials | Betul: MeshStandard dan MeshPhysical. Hutan guna Lambert supaya ringan |
+| 5 | Shadow mapping | Betul: satu lampu berbayang |
+| 6 | Water shader | Betul: `air`, dua lapis normal bergerak |
+| 7 | Volumetric light | Tiruan: satah cahaya lutsinar (`sinar`) di luar dan tingkap bilik |
+| 8 | Sky lighting | Betul: env map + HemisphereLight; langit ada cahaya matahari dan jerebu |
+| 9 | Bloom + color grading | Grading betul dalam tone mapping; bloom tiruan (`glow`) |
+| 10 | Procedural noise | Betul: tekstur noise dikongsi dari real.js |
+| 11 | Normal mapping | Betul: tanah dan air |
+| 12 | Ambient occlusion | Tiruan: gelap ikut arah normal + bayang sentuh. SSAO tidak dibuat (berat) |
+| 13 | Roughness map | Betul: dari real.js |
+| 14 | Soft directional shadows | Betul: PCFSoft, tepi dilebarkan |
+| 15 | Subsurface scattering | Tiruan: tepi hangat pada bahan standard |
+| 16 | Planar reflection | Tidak dibuat (lukis dua kali). Diganti env map + warna langit ikut sudut pada air |
+| 17 | Water caustics | Tiruan: corak kaustik bergerak dalam bahan air |
+| 18 | Fresnel rim light | Betul |
+| 19 | Volumetric fog | Tiruan: fog biasa + jerebu di kaki langit |
+| 20 | Emissive bloom | Tiruan: sprite cahaya pada matahari dan robot |
+| 21 | ACES filmic tone mapping | Betul, warna dikekalkan ceria |
 | 22 | Subdivision surface | Geometri licin sejak bina, bukan masa main |
-| 23 | Walk cycle | Ayunan kaki dan tangan (dah ada dalam dunia.js), boleh diperhalus |
-| 24 | Fur shader | 6 ke 8 lapis shell, haiwan utama sahaja |
-| 25 | Soft shadow | Sama tetapan dengan 5 dan 14 |
+| 23 | Walk cycle | Betul: badan condong dan pusing, kaki terangkat, kepala mengimbang |
+| 24 | Fur shader | Betul: 5 lapis dalam satu draw call, haiwan 3D sahaja (haiwan bergambar 2.5D tidak perlu) |
+| 25 | Soft shadow | Sama dengan 5 dan 14 |
 
-Bila terapkan: cuba pada satu game dulu, ukur FPS pada phone sebenar, kemudian baru sebar. Kekalkan penurunan kualiti automatik (`adapt` dalam w3.js).
+Phone perlahan: `adapt` dalam w3.js turunkan resolusi, kemudian `EK.gaya.rendah()` buang bulu, glow dan sinar, kemudian bayang dimatikan.
+Kelajuan (penglukis perisian, jumlah 65 skrin): kira-kira 3% lebih lambat daripada versi sebelum gaya.

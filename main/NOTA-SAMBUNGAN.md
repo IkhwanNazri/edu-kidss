@@ -3,8 +3,8 @@
 App game pendidikan KSSR (Darjah 1-6) untuk phone. three.js r160, JavaScript biasa, satu fail HTML.
 
 - Artifact: https://claude.ai/artifact/V4UawSd3x3unhssZRWvdKm (slug e33c1d1e-3022-4f02-ba6e-de3d432fd468)
-- Versi masa nota ditulis: 1798159087-bdfc. Semak versi terkini dengan get_artifact sebelum kemas kini.
-- 60 game, 18 pulau. Terbaru: dr Kotak Deria (deria.js), bt Kilang Bentuk (bentuk.js), ml Kapal Melaka (melaka.js).
+- Versi masa nota ditulis: 1798146430-f866. Semak versi terkini dengan get_artifact sebelum kemas kini.
+- 64 game, 19 pulau, 29 topik worksheet. Kod dalam branch ini sama dengan app hidup: bina dengan `python3 build.py`, terus terbitkan dist.html.
 - Kod: repo IkhwanNazri/edu-kidss, folder main/. Tolak ke repo lepas setiap kemas kini besar.
 
 ## Cara bina
@@ -15,12 +15,19 @@ App game pendidikan KSSR (Darjah 1-6) untuk phone. three.js r160, JavaScript bia
 ## Fail penting
 - core.js: simpanan, nama game (NM), susunan pulau (EK.PG), senarai id (Z0), kredit, tahap
 - w3.js: enjin three.js dikongsi (tween, burst, hit, person, hero)
+- gaya.js: gaya visual kongsi (EK.gaya). pasang() tukar shader untuk semua game: ACES, cahaya tepi, AO tiruan, bayang lembut. air({c,c2,s,ombak,op,ka}) bahan air, bulu(mesh) bulu haiwan, glow(warna,saiz,op), sinar(n,{...}), angin(bahan,k), gumpal(geom). rendah() buang bulu, glow dan sinar bila phone perlahan (dipanggil adapt dalam w3.js)
 - pov.js: meja, tangan budak, model barang
 - meja.js: EK.buat(id,nama,{...}), rangka semua game baru. API g: say, bintang, ketuk, pilih, seret, alih, tw, tiap, tamat
-- dunia.js: orang ketiga (pilihan `dunia:{...}` dalam EK.buat). Tambahan: angkat, letak, pergi, tanya, tolok, sampai, rayau, kmr (kamera), tuju, halang, had, senyap (tiada bunyi tapak kaki). tanya: butang jadi menegak bila ada 3 pilihan dan perkataan lebih 7 huruf
+- dunia.js: orang ketiga (pilihan `dunia:{...}` dalam EK.buat). Tambahan: angkat, letak, pergi, tanya, tolok, sampai, rayau, kmr (kamera), tuju, halang, had
+- gambar.js: gambar haiwan dan hutan (webp base64). haiwan2d.js: harimau, gajah, zirafah bergambar (2.5D), kena cahaya dan bayang; duduk bila diam, jalan bila bergerak. EK.hwn(nama,1) beri model 3D lama
+  Tambahan: katak (duduk, lompat), arnab, belalang (bergerak melompat, `lon`), kucing (satu gambar jalan)
+- alam.js juga ada EK.kawan(g,{jejak}) kucing Oyen ikut pemain dan boleh dibelai, EK.hati(g,titik) hati naik
+- zoo.js (zo) dan katak.js (ka) kini dunia hutan orang ketiga, bukan atas meja
+- alam.js: EK.alam pokok, rumput, semakI, semak, batu, denai, tanah. Guna dalam game dunia dengan `alam:1`. Kini dalam hutan.js dan gunung.js
+- dunia `pusing:1`: joystick tetap di penjuru kiri bawah, leret tempat lain untuk pusing kamera
 - brg.js: EK.brg(nama) barang, EK.hwn(nama) haiwan
 - home.js: peta pulau; EK.hias.<id> ialah model kecil di peta
-- suara.js, suara2.js, suara_mod.js: klip suara dan EK.cakap
+- suara.js, suara2.js, suara3.js, suara_mod.js: klip suara dan EK.cakap
 
 ## Tambah game baru
 1. Fail baru dengan EK.hias.<id> dan EK.buat('<id>', ...)
@@ -29,12 +36,12 @@ App game pendidikan KSSR (Darjah 1-6) untuk phone. three.js r160, JavaScript bia
 Id mesti dua huruf dan tak sama dengan mana-mana id DOM.
 
 ## Kehendak Ikhwan
-- Gaya visual sasaran: 25 keyword dalam GAYA-VISUAL.md, versi ringan untuk mobile. Belum diterapkan.
+- Gaya visual: 25 keyword dalam GAYA-VISUAL.md, versi ringan untuk mobile. Dah diterapkan pada semua game lewat gaya.js; game baru dapat sendiri. Guna EK.gaya.air untuk air
 - Semua guna three.js, 3D ceria dan interaktif, ada animasi
 - Game kemas, susun, sukan, hutan, haiwan: orang ketiga, tiada tangan
 - Game atas meja: tangan budak
 - Tiada panel teks di bawah, tiada skrol di peta
-- Guna suara yang dah ada saja
+- Suara baru dalam suara3.js (Ashraf = abang, Nurin = adik; vidIQ mod dialog, 1 kredit setiap 100 huruf). Kunci: zl_, zk_, z_ zoo; k_ katak; h_ hutan; gq_, gf_, g_ safari
 - Balasan ringkas, Bahasa Melayu santai
 
 ## Ujian
@@ -45,4 +52,35 @@ Persediaan: lib.mjs cari dist.html di /home/claude/main (buat symlink ke folder 
 - Belum diuji pada phone sebenar (kelancaran dan bunyi)
 - Suku kata, ayat English dan nama haiwan belum ada suara
 - Pembahagian darjah perlu disemak oleh cikgu
-- Semua baki idea lama dah siap. Setiap pulau muat paling banyak 4 game; tambah pulau baru dalam EK.PG kalau penuh.
+
+- Game baru jh, tm, tj, oa belum ada suara sendiri (guna suara am)
+
+## Game bandar dan jaga diri
+- tempat.js: alat bersama (EK.org orang dewasa berjalan, EK.van, EK.polis, EK.jalanRaya, EK.bangunan, EK.gerai, EK.brt barang, EK.gelap)
+- jaga.js (jh) Jaga Hutan, troli.js (tm) Teman Mak ke Pasar, sifat.js (tj) Tajam Tumpul, asing.js (oa) Jangan Ikut Orang
+- Dalam oa, kena tangkap mesti berakhir dengan polis selamatkan dan cuba lagi
+- Ujian tj: robot kadang-kadang terlajak di lantai licin bila komputer lembap; ulang ujian
+
+## Dialog arahan (modal)
+- g.say(teks, kunciSuara) = arahan baru, keluar sebagai modal besar di tengah dan permainan berhenti (W.jeda) sampai Okay. g.say(teks) tanpa kunci = maklum balas, kad di atas sahaja
+- Arahan biasa ('gi4', 'jom', null, nombor) selepas 3 modal pertama tutup sendiri ikut panjang ayat
+- g.tanya = panel soalan putih di bawah dengan jawapan besar. Ketuk kad di atas untuk buka semula arahan
+- Ujian: `MD=1 node g_d.mjs <id> 390x780` uji dengan modal; tanpa MD modal dilangkau
+- Pengguna tolak gaya "buku latihan" (rata, pucat). Kekalkan gaya ceria sekarang
+- g.modal(teks, suara) = modal yang ditunggu (await) sampai Okay. g.lepasJoy() buang sentuhan lama joystick; panggil bila kunci permainan untuk babak
+- Keliling Malaysia: TV dibuang. Semua kejadian guna kad() dalam board.js; giliran Abang Din tutup sendiri
+
+## Worksheet (lembaran.js)
+- Butang Worksheet di peta. 29 topik dalam senarai LS: [id, darjah (0 = semua), tajuk, arahan, markah, fungsi lukis]
+- Soalan dijana ikut nombor set (rawak berbenih), jadi set sama beri soalan sama; skema lukis soalan sama dengan jawapan merah (p.j, p.g)
+- PDF ditulis sendiri (tiada library). Simpan guna claude.use('downloads') dalam app, pautan biasa di hosting lain
+- EK.ws.lukis(id,set,skema,hitamPutih,skala) dan EK.ws.pdf([canvas]) boleh guna untuk buat pek siap
+
+## Studio Watak (folder ../studio)
+- watak.js (kini dalam main/, studio guna fail yang sama): WATAK(THREE) pulangkan buat(pilihan), gerak(watak, pose, masa). Rangka sama dengan W.person (legs, b, h, arms, mood), jadi boleh ganti watak dalam game
+- studio.js + templat.html: skrin studio. Bina: `cd studio && python3 build.py`, hasil studio.html
+- DAH masuk dalam game: WATAK(T,{ringan:1}) guna bahan ringan dan cantum bahagian (kira-kira 30 lukisan, 17k segi tiga seorang)
+- S.wk = nombor watak dipilih (ikut susunan SIAP dan EK.NW). W.hero() bina watak itu, W.wira() pulangkan pilihannya. Tangan dalam game meja ikut warna kulit dan lengan baju watak
+- Tukar watak membina semula tempat (W.open periksa st.wk). Orang lain guna W.person gaya lama atau {wk:{...}}
+- reka.js (skrin `wt`, Reka Watak): editor penuh dalam game. S.wo = pilihan watak reka sendiri (null kalau watak siap), S.wp = gerak di peta, S.wsim = 12 watak reka terakhir. W.wkey() = kunci watak semasa, dipakai untuk bina semula tempat dan potret
+- Benda di tangan hanya nampak di peta (W.hero(0,1,1)); dalam game tangan kosong

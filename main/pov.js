@@ -44,7 +44,7 @@ c*=mix(vec3(.93,.86,.83),vec3(1.05,1.03,1.),bl);c=mix(c,c*vec3(1.02,.74,.66),cla
 .replace('#include <roughnessmap_fragment>','#include <roughnessmap_fragment>\nroughnessFactor=mix(roughnessFactor+(sk-.5)*.16,.22,nail);')
 .replace('#include <normal_fragment_maps>',`{float h=sk*(1.-nail);vec3 a=dFdx(-vViewPosition),b=dFdy(-vViewPosition);vec3 r1=cross(b,normal),r2=cross(normal,a);float dt=dot(a,r1);normal=normalize(abs(dt)*normal-sign(dt)*(dFdx(h)*r1+dFdy(h)*r2)*.0016);}`)};return m};
 const cloth=(c)=>{const t=cv(256,256,(x)=>{x.fillStyle='#808080';x.fillRect(0,0,256,256);for(let i=0;i<256;i+=4)for(let j=0;j<256;j+=4){x.fillStyle=(i+j)/4%2?'#8e8e8e':'#727272';x.fillRect(i,j,4,4)}},0);t.wrapS=t.wrapT=T.RepeatWrapping;t.repeat.set(7,14);return phy({color:c,roughness:.9,bumpMap:t,bumpScale:.35,sheen:.5,sheenRoughness:.6,sheenColor:new T.Color(c).lerp(new T.Color('#fff'),.4),side:T.DoubleSide})};
-P.kulit='#f3b98f';
+P.kulit='#f3b98f';P.kulitW=()=>EK.w3.wira().kulit;
 /* jam tangan getah budak */
 const gelang=(h,sl)=>{const z=sl.position.z,c=phy({color:'#1f9d8a',roughness:.45,clearcoat:.3}),r=ms(new T.TorusGeometry(.3,.06,14,44),c,h.in,0,-.03,.12);r.scale.set(1.02,.8,1.5)};
 /* tangan budak: jari pendek dan gebu, tapak lembut */
@@ -116,8 +116,8 @@ P.snap=(o,w,h,bg,z=1)=>{const s=new T.Scene();s.environment=P.env;s.background=n
 const DX=[0,.79,.613];P.fit=(st,tgt,Rv,Rw,top,bot)=>{st.d2=W.frame(st.cam,Rv,top,bot,Rw);st.d=st.d||st.d2;st.tgt=st.tgt||new T.Vector3();st.tgt.set(...tgt);st.look=st.look||st.tgt.clone()};
 P.camt=(st,dt)=>{const k=Math.min(1,dt*5);st.d+=(st.d2-st.d)*k;st.look.lerp(st.tgt,k);st.cam.position.set(st.look.x,st.look.y+st.d*DX[1],st.look.z+st.d*DX[2]);st.cam.lookAt(st.look)};
 /* tangan bergerak: f=1 kita, -1 orang seberang meja */
-const ez=k=>k*k*(3-2*k);P.lengan=()=>EK.S.kid?'#8a5cf0':'#ffc42b';
-P.rig=async(sc,{home,left=0,tone='#b97a55',sleeve,f=1,yaw=.3,g0=.32})=>{const h=await P.hand({left,tone:f>0?P.kulit:tone,sleeve:sleeve||P.lengan(),kid:f>0});h.f=f;h.home=home;h.g.rotation.order='YXZ';const base=f>0?0:Math.PI;h.g.position.set(...home);h.g.rotation.set(-.32,base+yaw*(left?-1:1),0);h.pose(g0);sc.add(h.g);h.off=pin=>pin?new T.Vector3(.1*f*(left?-1:1),.3,1.42*f):new T.Vector3(.06*f,.55,1.02*f);
+const ez=k=>k*k*(3-2*k);P.lengan=()=>{const o=EK.w3.wira();return{doktor:'#e9edf5',chef:'#f2f4f8',pinafore:'#f2f4f8',sekolah:'#eef1f7',angkasa:'#eef1f7'}[o.baju]||o.bc};
+P.rig=async(sc,{home,left=0,tone='#b97a55',sleeve,f=1,yaw=.3,g0=.32})=>{const h=await P.hand({left,tone:f>0?P.kulitW():tone,sleeve:sleeve||P.lengan(),kid:f>0});h.f=f;h.home=home;h.g.rotation.order='YXZ';const base=f>0?0:Math.PI;h.g.position.set(...home);h.g.rotation.set(-.32,base+yaw*(left?-1:1),0);h.pose(g0);sc.add(h.g);h.off=pin=>pin?new T.Vector3(.1*f*(left?-1:1),.3,1.42*f):new T.Vector3(.06*f,.55,1.02*f);
 h.go=(p,{pin=1,t=.28,arc=.35,grip}={})=>{h.act=1;const a=h.g.position.clone(),b=p.clone().add(h.off(pin)),ry=h.g.rotation.y,g=grip??(pin?.14:.18);return W.tw(t,k=>{const e=ez(k);h.g.position.lerpVectors(a,b,e);h.g.position.y+=Math.sin(e*3.14)*arc;h.g.rotation.y=ry+(base+.1*f-ry)*e;h.pose(g,pin)})};
 h.grip=(a,b,pin=1,t=.09)=>W.tw(t,k=>h.pose(a+(b-a)*k,pin));h.at=pin=>h.g.position.clone().sub(h.off(pin));
 h.carry=async(o,to,{pin=1,t=.36,arc=.6}={})=>{const d=o.position.clone().sub(h.at(pin));await h.go(to.clone().sub(d),{pin,t,arc,grip:pin?.52:.5})};

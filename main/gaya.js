@@ -8,7 +8,7 @@ G.pasang=t=>{T=t;
 rep('tonemapping_pars_fragment','vec3 CustomToneMapping( vec3 color ) { return color; }',`vec3 CustomToneMapping(vec3 c){c*=toneMappingExposure*.93;
 #define ACES(x) clamp((x*(2.51*x+.03))/(x*(2.43*x+.59)+.14),0.,1.)
 float p=max(max(c.r,max(c.g,c.b)),1e-4);c=mix(c*(ACES(p)/p),ACES(c),.22);float l=dot(c,vec3(.2126,.7152,.0722));
-c=mix(vec3(l),c,1.1);c*=mix(vec3(.96,.985,1.05),vec3(1.025,1.005,.975),smoothstep(.04,.6,l));return clamp(c,0.,1.);}`);
+c=mix(vec3(l),c,1.1);c*=mix(.72,1.,smoothstep(0.,.22,l));c*=mix(vec3(.96,.985,1.05),vec3(1.025,1.005,.975),smoothstep(.04,.6,l));return clamp(c,0.,1.);}`);
 /* AO tiruan dari arah normal, fresnel rim, dan tembus cahaya hangat (SSS tiruan) */
 T.ShaderChunk.lights_fragment_end+=`
 #if defined(STANDARD) && !defined(AIR)

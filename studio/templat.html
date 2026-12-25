@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ms"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Studio Watak EduKids</title>
+<style>/*FONT*/</style>
+<style>
+:root{color-scheme:light;--ltr:#8fd3f2;--ink:#22305c;--ink2:#5b678f;--pnl:#ffffff;--gr:#eef2f9;--sel:#ffcb3d}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{height:100%;margin:0;overflow:hidden}body{font:600 16px/1.3 "Baloo 2",sans-serif;color:var(--ink);background:var(--ltr);display:grid;grid-template-rows:minmax(0,52fr) auto minmax(0,48fr);transition:background .25s}
+button,input{font:inherit;color:inherit;border:0}button{cursor:pointer}:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+#pentas{position:relative;touch-action:none;min-height:0}#kanvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.atas{position:absolute;z-index:2;left:12px;right:12px;top:max(10px,env(safe-area-inset-top));display:flex;gap:8px;align-items:center}#nama{flex:1;min-width:0;background:none;font-weight:800;font-size:26px;padding:4px 2px;text-overflow:ellipsis;height:44px}
+.bt{min-width:44px;height:44px;border-radius:13px;background:#ffffffd9;display:grid;place-items:center;padding:0 12px;font-weight:700}.bt:disabled{opacity:.4}.bt:active:not(:disabled){background:var(--sel)}.bt svg{display:block}
+.sisi{position:absolute;z-index:2;right:12px;bottom:12px;display:grid;gap:8px;justify-items:end}#garis[aria-pressed=true]{background:var(--ink);color:#fff}#png{background:var(--sel);font-weight:800;height:48px;padding:0 16px}
+#tab{display:flex;background:var(--pnl);border-radius:20px 20px 0 0;padding:8px 8px 0;overflow-x:auto;scrollbar-width:none}#tab button{flex:1 0 auto;min-width:58px;height:46px;padding:0 10px;background:none;font-weight:700;color:var(--ink2);border-radius:12px}#tab [aria-selected=true]{background:var(--ink);color:#fff}
+#pilih{background:var(--pnl);overflow:auto;padding:6px 14px calc(24px + env(safe-area-inset-bottom));min-height:0}h2{font-size:18px;font-weight:800;margin:14px 0 8px;line-height:1.2}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:10px}.grid button{background:var(--gr);border-radius:16px;padding:6px 4px 8px;display:grid;justify-items:center;gap:2px;font-weight:700;font-size:14.5px;line-height:1.15;align-content:start}.grid canvas{width:88px;height:100px;display:block}.grid [aria-pressed=true]{background:var(--sel)}
+.warna{display:flex;flex-wrap:wrap;gap:9px;margin-top:12px}.warna button,.warna label{width:40px;height:40px;border-radius:50%;background:var(--w);box-shadow:inset 0 0 0 2px #22305c26;padding:0}.warna [aria-pressed=true]{box-shadow:0 0 0 3px #fff,0 0 0 6px var(--ink)}.warna label{background:conic-gradient(#ff5a5a,#ffc22e,#4fb86a,#3f8fd6,#6a5fc7,#f08ab0,#ff5a5a);position:relative}.warna label input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+#cari{display:flex;gap:8px;margin:10px 0 2px}#cari input{flex:1;min-width:0;height:48px;border-radius:14px;background:var(--gr);padding:0 14px}#cari input::placeholder{color:var(--ink2);opacity:1}#cari button{height:48px;border-radius:14px;padding:0 18px;background:var(--ink);color:#fff;font-weight:800}.padam{margin-top:16px;height:44px;border-radius:12px;padding:0 14px;background:none;color:#b3341f;font-weight:700;box-shadow:inset 0 0 0 2px #b3341f55}
+#lapor{position:fixed;z-index:9;left:50%;top:72px;transform:translate(-50%,-14px);background:var(--ink);color:#fff;border-radius:12px;padding:9px 16px;opacity:0;pointer-events:none;transition:.18s;max-width:88%;text-align:center}#lapor.on{opacity:1;transform:translate(-50%,0)}
+@media(min-width:820px){body{grid-template:auto minmax(0,1fr)/minmax(0,1fr) 420px}#pentas{grid-row:1/3}#tab{border-radius:0;padding:12px 12px 6px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<main id="pentas"><canvas id="kanvas" aria-label="Watak 3D. Leret untuk pusing"></canvas><div class="atas"><input id="nama" maxlength="18" aria-label="Nama watak" autocomplete="off"><button class="bt" id="undur" aria-label="Undur" disabled><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6 4 11l5 5M4 11h10a5 5 0 0 1 0 10h-2"/></svg></button><button class="bt" id="maju" aria-label="Ulang semula" disabled><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m15 6 5 5-5 5M20 11H10a5 5 0 0 0 0 10h2"/></svg></button><button class="bt" id="rawak">Rawak</button></div>
+<div class="sisi"><button class="bt" id="garis" aria-pressed="true">Pelekat</button><button class="bt" id="simpan">Simpan</button><button class="bt" id="png">Muat turun PNG</button></div></main>
+<div id="tab" role="tablist"><button role="tab" data-t="tokoh">Watak</button><button role="tab" data-t="baju">Baju</button><button role="tab" data-t="kepala">Kepala</button><button role="tab" data-t="muka">Muka</button><button role="tab" data-t="gerak">Gerak</button><button role="tab" data-t="barang">Barang</button></div>
+<div id="pilih"></div><div id="lapor" role="status"></div>
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+/*KOD*/
+</body></html>
