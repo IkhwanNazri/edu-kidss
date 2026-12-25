@@ -4,7 +4,7 @@ App game pendidikan KSSR (Darjah 1-6) untuk phone. three.js r160, JavaScript bia
 
 - Artifact: https://claude.ai/artifact/V4UawSd3x3unhssZRWvdKm (slug e33c1d1e-3022-4f02-ba6e-de3d432fd468)
 - Versi masa nota ditulis: 1798146430-f866. Semak versi terkini dengan get_artifact sebelum kemas kini.
-- 64 game, 19 pulau. Kod dalam branch ini sama dengan app hidup: bina dengan `python3 build.py`, terus terbitkan dist.html.
+- 64 game, 19 pulau, 29 topik worksheet. Kod dalam branch ini sama dengan app hidup: bina dengan `python3 build.py`, terus terbitkan dist.html.
 - Kod: repo IkhwanNazri/edu-kidss, folder main/. Tolak ke repo lepas setiap kemas kini besar.
 
 ## Cara bina
@@ -66,3 +66,9 @@ Playwright: g_d.mjs (orang ketiga), g_m.mjs, g_n.mjs, g_10.mjs, g_h.mjs (peta). 
 - Pengguna tolak gaya "buku latihan" (rata, pucat). Kekalkan gaya ceria sekarang
 - g.modal(teks, suara) = modal yang ditunggu (await) sampai Okay. g.lepasJoy() buang sentuhan lama joystick; panggil bila kunci permainan untuk babak
 - Keliling Malaysia: TV dibuang. Semua kejadian guna kad() dalam board.js; giliran Abang Din tutup sendiri
+
+## Worksheet (lembaran.js)
+- Butang Worksheet di peta. 29 topik dalam senarai LS: [id, darjah (0 = semua), tajuk, arahan, markah, fungsi lukis]
+- Soalan dijana ikut nombor set (rawak berbenih), jadi set sama beri soalan sama; skema lukis soalan sama dengan jawapan merah (p.j, p.g)
+- PDF ditulis sendiri (tiada library). Simpan guna claude.use('downloads') dalam app, pautan biasa di hosting lain
+- EK.ws.lukis(id,set,skema,hitamPutih,skala) dan EK.ws.pdf([canvas]) boleh guna untuk buat pek siap
