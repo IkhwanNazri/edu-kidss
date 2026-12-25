@@ -31,5 +31,5 @@ Status: diterapkan pada semua 64 game lewat `gaya.js` dan `w3.js`. Semuanya satu
 | 24 | Fur shader | Betul: 5 lapis dalam satu draw call, haiwan 3D sahaja (haiwan bergambar 2.5D tidak perlu) |
 | 25 | Soft shadow | Sama dengan 5 dan 14 |
 
-Phone perlahan: `adapt` dalam w3.js turunkan resolusi, kemudian `EK.gaya.rendah()` buang bulu, glow dan sinar, kemudian bayang dimatikan.
+Phone perlahan: `adapt` dalam w3.js buang bulu, glow dan sinar dulu (`EK.gaya.rendah()`), kemudian turunkan ketajaman 2 ke 1.5, matikan bayang, dan akhir sekali 1.25. Jangan benarkan bawah 1.25: ikhwan nampak kabur di phone.
 Kelajuan (penglukis perisian, jumlah 65 skrin): kira-kira 3% lebih lambat daripada versi sebelum gaya.
