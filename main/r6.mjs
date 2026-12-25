@@ -1,0 +1,11 @@
+import {boot} from './lib.mjs';
+const {b,p,s}=await boot(390,780,{kel:4});const W=t=>p.waitForTimeout(t);await p.waitForSelector('#home.d3',{timeout:60000});
+await p.evaluate(()=>EK.show('ke'));await p.waitForSelector('[data-l="4"]',{timeout:40000});await W(500);await s('p1');await p.click('[data-l="4"]');
+const tap=async(fn,arg)=>{const q=await p.evaluate(([f,a])=>{const o=eval(f)(a);if(!o)return null;const c=EK.w3.cur;c.sc.updateMatrixWorld();c.cam.updateMatrixWorld();const v=new THREE.Box3().setFromObject(o).getCenter(new THREE.Vector3()),r=EK.w3.cv.getBoundingClientRect(),[x,y]=EK.w3.proj(v);return[r.left+x,r.top+y]},[fn.toString(),arg]);if(!q)throw'tiada '+arg;await p.mouse.click(q[0],q[1])};
+for(let c=0;c<5;c++){await p.waitForFunction(()=>EK.ke.ready&&document.querySelector('.tip'),null,{timeout:40000});await W(900);if(!c)await s('p2');const q=await p.evaluate(()=>EK.ke.s);
+if(c==1){const bad=await p.evaluate(()=>EK.ke.rack.find(g=>!EK.ke.s.want[g.userData.k]).userData.k);await tap(k=>EK.ke.rack.find(g=>g.userData.k==k).o,bad);await W(120);console.log(await p.textContent('#kb'))}
+let first=1;for(const k in q.want)for(let i=0;i<q.want[k];i++){await tap(k=>EK.ke.rack.find(g=>g.userData.k==k).o,k);if(!c&&first){first=0;await p.evaluate(()=>EK.w3.stop());await p.evaluate(()=>{for(let i=0;i<13;i++)EK.w3.step(.03)});for(let i=0;i<4;i++)await p.evaluate(async()=>{await 0;for(let i=0;i<2;i++){EK.w3.step(.03);await new Promise(r=>setTimeout(r,2))}});await s('p3')}}
+await p.waitForSelector('.pad',{timeout:20000});for(const d of String(q.total))await p.click(`.pad [data-k="${d}"]`);if(!c){await W(700);await s('p4')}await p.click('.pad [data-k=ok]');await p.waitForSelector('#kg');await W(2200);let d=q.pay-q.total;for(const v of[2000,1000,500,100,50,20,10,5])while(d>=v){await tap(v=>EK.ke.draw.find(g=>g.userData.k==v),v);d-=v;await W(60)}
+if(c==2){await tap(v=>EK.ke.draw.find(g=>g.userData.k==v),100);await W(2500);const n=await p.evaluate(()=>EK.ke.s.tray.length);await tap(()=>EK.ke.trayI[EK.ke.trayI.length-1]);console.log('dulang',n,'->',await p.evaluate(()=>EK.ke.s.tray.length))}
+if(!c){await W(3500);await s('p5')}await p.click('#kg');}
+await p.waitForSelector('#xa',{timeout:30000});console.log(await p.textContent('#sheet'));await b.close();

@@ -1,0 +1,1 @@
+import {boot} from './lib.mjs';const t=Date.now();const {b,p}=await boot(390,780,{snd:false});await p.waitForSelector('#home.d3',{timeout:120000});console.log('peta siap',Date.now()-t,'ms');await b.close();

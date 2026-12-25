@@ -1,0 +1,10 @@
+import {chromium} from 'playwright';
+const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox']});
+for(const[w,h,lv]of[[390,780,1],[360,640,4]]){const p=await b.newPage({viewport:{width:w,height:h}});p.on('pageerror',e=>console.log('ERR',e.message));await p.route(/^https:/,r=>r.abort());
+await p.addInitScript(l=>localStorage.getItem('edukids-main-1')||localStorage.setItem('edukids-main-1',JSON.stringify({name:'Ikhwan',kel:l,hs:{co:50,fl:0,bo:0,ex:0}})),lv);await p.goto('file:///home/claude/main/dist.html');const s=n=>p.screenshot({path:`k_${w}_${n}.png`});await p.waitForTimeout(300);await s('0');
+await p.click('[data-go=ke]');await p.waitForTimeout(700);await s('1');await p.click(`[data-l="${lv}"]`);
+for(let c=0;c<5;c++){await p.waitForSelector('.shelf');await p.waitForTimeout(450);if(!c)await s('2');const q=await p.evaluate(()=>EK.ke.s);if(c==1){const bad=await p.evaluate(()=>[...document.querySelectorAll('.shelf button')].find(b=>!EK.ke.s.want[b.dataset.k]).dataset.k);await p.click(`.shelf [data-k=${bad}]`);await s('2x')}
+for(const k in q.want)for(let i=0;i<q.want[k];i++)await p.click(`.shelf [data-k=${k}]`);await p.waitForSelector('.pad');const t=String(lv>1?q.total:q.total/100);if(!c){await p.click('.pad [data-k="1"]');await p.click('.pad [data-k=ok]');await p.waitForTimeout(200)}for(const d of t)await p.click(`.pad [data-k="${d}"]`);if(!c)await s('3');await p.click('.pad [data-k=ok]');await p.waitForSelector('#kg');let d=q.pay-q.total;for(const v of[2000,1000,500,100,50,20,10,5])while(d>=v){await p.click(`.dr [data-v="${v}"]`);d-=v}
+if(c==2){await p.click('.dr [data-v="100"]');await p.click('#kg');await p.waitForTimeout(200);await s('4x');await p.click('.tray [data-v="100"]')}await p.waitForTimeout(300);if(!c)await s('4');await p.click('#kg');if(!c){await p.waitForTimeout(300);await s('5')}}
+await p.waitForSelector('#xa');await p.waitForTimeout(400);await s('6');console.log(w,await p.textContent('#sheet'),await p.evaluate(()=>JSON.stringify([EK.S.hs,EK.S.kel,document.documentElement.scrollWidth])));await p.close()}
+await b.close();

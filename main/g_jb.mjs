@@ -1,0 +1,5 @@
+import {mula} from './g1.mjs';const {b,p,s,W,tap}=await mula('jb',390,780);const w=f=>p.waitForFunction(f,null,{timeout:60000});
+await w(()=>EK.jb.tunggu);await tap('jb',"o=>o.k=='kayu'");await W(1300);await s('jbA');await w(()=>EK.jb.tunggu);await tap('jb',"o=>o.k=='keluli'");await W(1500);await s('jbB');await w(()=>EK.jb.tunggu&&EK.jb.tunggu.list.some(o=>o.bh));await W(300);await s('jbC');await tap('jb',"o=>o.bh");await W(500);
+/* uji terlalu awal: mesti runtuh */await tap('jb',"o=>!o.bh");await W(1500);await s('jbD');await w(()=>EK.jb.tunggu);
+for(let r=0;r<3;r++){for(let i=0;i<8;i++){await w(()=>EK.jb.tunggu);const t=await p.evaluate(()=>{const a=EK.jb.arah;return a&&a.o&&!a.o.bh});if(t)break;await tap('jb',"(o,i,L)=>o.bh&&!o.on&&L.filter(q=>q.bh&&!q.on).sort((a,b)=>b.n-a.n)[0]==o");await W(300)}if(r)await s('jbE'+r);await tap('jb',"o=>!o.bh");await W(1100);if(r)await s('jbF'+r);if(r<2)await w(()=>EK.jb.tunggu)}
+await p.waitForSelector('#xa',{state:'visible',timeout:60000});console.log('jb tamat');await b.close();

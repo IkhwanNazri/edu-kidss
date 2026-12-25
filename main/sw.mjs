@@ -1,0 +1,4 @@
+import {boot} from './lib.mjs';const {b,p}=await boot(390,780,{snd:false,dj:1});await p.waitForSelector('#home.d3',{timeout:60000});const W=t=>p.waitForTimeout(t),T=()=>p.evaluate(()=>[document.getElementById('dt').innerText,[...document.querySelectorAll('#pgn i')].map(i=>i.className).join('|')]+'');await W(800);console.log(await T());
+for(const d of[-1,-1,1]){await p.mouse.move(195,400);await p.mouse.down();await p.mouse.move(195+d*130,400,{steps:4});await p.mouse.up();await W(1200);console.log(d,await T())}
+await p.click('#dj button:nth-child(6)');await W(1300);console.log(await T());await p.click('#arr');await W(1300);console.log(await T(),await p.evaluate(()=>getComputedStyle(document.getElementById('arr')).display));
+await p.evaluate(()=>EK.show('gu'));await p.waitForFunction(()=>EK.w3.cur==EK.gu.stt);await W(500);await p.evaluate(()=>EK.show('home'));await W(1200);console.log('balik',await T());await b.close();
