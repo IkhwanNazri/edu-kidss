@@ -72,3 +72,8 @@ Playwright: g_d.mjs (orang ketiga), g_m.mjs, g_n.mjs, g_10.mjs, g_h.mjs (peta). 
 - Soalan dijana ikut nombor set (rawak berbenih), jadi set sama beri soalan sama; skema lukis soalan sama dengan jawapan merah (p.j, p.g)
 - PDF ditulis sendiri (tiada library). Simpan guna claude.use('downloads') dalam app, pautan biasa di hosting lain
 - EK.ws.lukis(id,set,skema,hitamPutih,skala) dan EK.ws.pdf([canvas]) boleh guna untuk buat pek siap
+
+## Studio Watak (folder ../studio)
+- watak.js: WATAK(THREE) pulangkan buat(pilihan), gerak(watak, pose, masa). Rangka sama dengan W.person (legs, b, h, arms, mood), jadi boleh ganti watak dalam game
+- studio.js + templat.html: skrin studio. Bina: `cd studio && python3 build.py`, hasil studio.html
+- Belum masuk dalam game. Tunggu pengguna setuju rupanya dulu
