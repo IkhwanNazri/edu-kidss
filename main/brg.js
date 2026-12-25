@@ -73,7 +73,7 @@ rumpair:g=>{for(let i=0;i<6;i++)for(let j=0;j<5;j++)s(.09,i%2?'#1fa88a':'#3fd0a0
 ikan:g=>{const k='#ff9a2e';s(.32,k,g,0,.4,0,.65,.85,1.35);for(const z of[.1,-.15])s(.33,'#fff',g,0,.4,z,.66,.84,.2);const t=kn(.22,.32,k,g,0,.4,-.55);t.rotation.x=PI/2;t.scale.x=.3;mk(g,0,.5,.33,.075)}};
 EK.NH={gajah:'Gajah',zirafah:'Zirafah',tikus:'Tikus',ular:'Ular',helang:'Helang',belalang:'Belalang',katak:'Katak',ulat:'Ulat',musang:'Musang',udang:'Udang',jerung:'Jerung',penyu:'Penyu',tenggiling:'Tenggiling',landak:'Landak',rama:'Rama-rama',padi:'Padi',rumput:'Rumput',daun:'Daun',rumpair:'Rumpai laut',ikan:'Ikan'};
 /* saiz seragam: lebih kurang 1 unit */
-EK.hwn=(k,lama)=>{siap();const g=new T.Group();if(HX[k]){const q=new T.Group();HX[k](q);g.add(q);g.q=q;if(q.sy)g.tick=t=>q.sy.forEach((w,i)=>w.rotation.z=(i?1:-1)*(.2+Math.sin(t*9)*.45))}else{const h=EK.haiwan(A,k,lama);h.scale.setScalar(.46);h.h.rotation.x=-.35;g.add(h);g.q=h}g.k=k;return g};
+EK.hwn=(k,lama)=>{siap();const g=new T.Group();if(EK.ada2d&&EK.ada2d(k)&&!lama){const h=EK.haiwan2d(k);h.scale.setScalar(.46);g.add(h);g.q=h}else if(HX[k]){const q=new T.Group();HX[k](q);g.add(q);g.q=q;if(q.sy)g.tick=t=>q.sy.forEach((w,i)=>w.rotation.z=(i?1:-1)*(.2+Math.sin(t*9)*.45))}else{const h=EK.haiwan(A,k,lama);h.scale.setScalar(.46);h.h.rotation.x=-.35;g.add(h);g.q=h}g.k=k;return g};
 EK.nmH=k=>EK.NH[k]||EK.HW[k][0];
 EK.S3=()=>{siap();return{A,T,K,M,V,s,c,b,kn,tr,lt}};
 }

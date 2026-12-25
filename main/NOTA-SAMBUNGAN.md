@@ -18,7 +18,9 @@ App game pendidikan KSSR (Darjah 1-6) untuk phone. three.js r160, JavaScript bia
 - pov.js: meja, tangan budak, model barang
 - meja.js: EK.buat(id,nama,{...}), rangka semua game baru. API g: say, bintang, ketuk, pilih, seret, alih, tw, tiap, tamat
 - dunia.js: orang ketiga (pilihan `dunia:{...}` dalam EK.buat). Tambahan: angkat, letak, pergi, tanya, tolok, sampai, rayau, kmr (kamera), tuju, halang, had
-- harimau.js: harimau bergambar (2.5D), ganti EK.haiwan(A,'harimau'). Duduk bila diam, berjalan bila kumpulannya bergerak. EK.hwn('harimau',1) beri model 3D lama (acara lari dalam sukan.js, sebab belum ada gambar belakang)
+- gambar.js: gambar haiwan dan hutan (webp base64). haiwan2d.js: harimau, gajah, zirafah bergambar (2.5D), kena cahaya dan bayang; duduk bila diam, jalan bila bergerak. EK.hwn(nama,1) beri model 3D lama
+- alam.js: EK.alam pokok, rumput, semakI, semak, batu, denai, tanah. Guna dalam game dunia dengan `alam:1`. Kini dalam hutan.js dan gunung.js
+- dunia `pusing:1`: joystick tetap di penjuru kiri bawah, leret tempat lain untuk pusing kamera
 - brg.js: EK.brg(nama) barang, EK.hwn(nama) haiwan
 - home.js: peta pulau; EK.hias.<id> ialah model kecil di peta
 - suara.js, suara2.js, suara_mod.js: klip suara dan EK.cakap
