@@ -3,7 +3,7 @@
 App game pendidikan KSSR (Darjah 1-6) untuk phone. three.js r160, JavaScript biasa, satu fail HTML.
 
 - Artifact: https://claude.ai/artifact/V4UawSd3x3unhssZRWvdKm (slug e33c1d1e-3022-4f02-ba6e-de3d432fd468)
-- Versi masa nota ditulis: 1798240829-a496. Semak versi terkini dengan get_artifact sebelum kemas kini.
+- Versi masa nota ditulis: 1798242631-0fc3. Semak versi terkini dengan get_artifact sebelum kemas kini.
 - 64 game, 19 pulau, 29 topik worksheet. Kod dalam branch claude/project-thread-gmzjv3 (dah gabung harimau-baru) sama dengan app hidup: bina dengan `python3 build.py`, terus terbitkan dist.html.
 - Kod: repo IkhwanNazri/edu-kidss, folder main/. Tolak ke repo lepas setiap kemas kini besar.
 
@@ -63,12 +63,13 @@ Tambahan: g_ut.mjs (main page), g_cr.mjs 0|1|2 (cerita), g_lg.mjs (lagu), g_bo.m
 - Suku kata, ayat English dan nama haiwan belum ada suara
 - Pembahagian darjah perlu disemak oleh cikgu
 
-- Game baru jh, tm, tj, oa belum ada suara sendiri (guna suara am)
+- Game baru jh, tm, tj belum ada suara sendiri (guna suara am)
 
 ## Game bandar dan jaga diri
 - tempat.js: alat bersama (EK.org orang dewasa berjalan, EK.van, EK.polis, EK.jalanRaya, EK.bangunan, EK.gerai, EK.brt barang, EK.gelap)
 - jaga.js (jh) Jaga Hutan, troli.js (tm) Teman Mak ke Pasar, sifat.js (tj) Tajam Tumpul, asing.js (oa) Jangan Ikut Orang
 - Dalam oa, kena tangkap mesti berakhir dengan polis selamatkan dan cuba lagi
+- oa ada suara sendiri (suara4.js, kunci o_*). `_uji` MEMATIKAN orang asing yang mengejar, jadi uji tangkapan dengan `g_oa.mjs A` dan `B`; suara dengan g_oa_suara.mjs
 - Ujian tj: robot kadang-kadang terlajak di lantai licin bila komputer lembap; ulang ujian
 
 ## Dialog arahan (modal)

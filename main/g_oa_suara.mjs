@@ -1,0 +1,5 @@
+/* log setiap suara yang betul-betul dimainkan, tiga babak penuh + satu jawapan salah setiap babak */
+import {mula} from './g1.mjs';const {b,p,s,W}=await mula('oa',390,780);const T=Date.now();
+await p.evaluate(()=>{window.LG=[];const c=EK.cakap;EK.cakap=async(k,...a)=>{const t=performance.now(),r=await c(k,...a);LG.push([(t/1000).toFixed(1),''+k,r]);return r};const g=EK.oa;g._uji=1;let sl={},n=0;setInterval(()=>{const a=g._tny;if(a){const B=[...document.querySelectorAll('#oa .phn button')];const w=B.find(b=>b.dataset.v!=a&&!b.disabled);if(!sl[a]){sl[a]=1;setTimeout(()=>{sl[a]=2;w.click()},4500)}else if(sl[a]==2)B.find(b=>b.dataset.v==a)?.click();return}if(g.kunci)return;const o=g.arah&&g.arah.o;if(g.tuju)g.hr.position.set(g.tuju.x,0,g.tuju.z);else if(o){g.hr.position.set(o.position.x,0,o.position.z-1.2);const k=document.querySelector('#oa .aks');k&&!k.hidden&&k.click()}},150)});
+await p.waitForFunction(()=>document.querySelector('#xa')?.offsetParent,null,{timeout:170000}).catch(()=>console.log('TAK TAMAT'));await W(1200);
+console.log((await p.evaluate(()=>LG.map(x=>x.join(' ')).join('\n'))));console.log(((Date.now()-T)/1000|0)+'s');await b.close();
