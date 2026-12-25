@@ -74,6 +74,8 @@ Playwright: g_d.mjs (orang ketiga), g_m.mjs, g_n.mjs, g_10.mjs, g_h.mjs (peta). 
 - EK.ws.lukis(id,set,skema,hitamPutih,skala) dan EK.ws.pdf([canvas]) boleh guna untuk buat pek siap
 
 ## Studio Watak (folder ../studio)
-- watak.js: WATAK(THREE) pulangkan buat(pilihan), gerak(watak, pose, masa). Rangka sama dengan W.person (legs, b, h, arms, mood), jadi boleh ganti watak dalam game
+- watak.js (kini dalam main/, studio guna fail yang sama): WATAK(THREE) pulangkan buat(pilihan), gerak(watak, pose, masa). Rangka sama dengan W.person (legs, b, h, arms, mood), jadi boleh ganti watak dalam game
 - studio.js + templat.html: skrin studio. Bina: `cd studio && python3 build.py`, hasil studio.html
-- Belum masuk dalam game. Tunggu pengguna setuju rupanya dulu
+- DAH masuk dalam game: WATAK(T,{ringan:1}) guna bahan ringan dan cantum bahagian (kira-kira 30 lukisan, 17k segi tiga seorang)
+- S.wk = nombor watak dipilih (ikut susunan SIAP dan EK.NW). W.hero() bina watak itu, W.wira() pulangkan pilihannya. Tangan dalam game meja ikut warna kulit dan lengan baju watak
+- Tukar watak membina semula tempat (W.open periksa st.wk). Orang lain guna W.person gaya lama atau {wk:{...}}

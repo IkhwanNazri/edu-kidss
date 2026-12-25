@@ -1,22 +1,7 @@
 (()=>{
 const T=THREE,K=WATAK(T),$=i=>document.getElementById(i),PI=Math.PI;
 /* ---- watak siap ---- */
-const TK=[
-['Adam','sekolah pelajar murid budak lelaki',{baju:'sekolah',bc:'#ffffff',bawah:'panjang',wc:'#23386e',rambut:'pendek',kepala:'tiada',beg:'sekolah',gc:'#e8574a',benda:'buku',kasut:'#2a2d38'},'pegang'],
-['Aina','sekolah pelajar murid tudung budak perempuan',{baju:'kurung',bc:'#3f78c9',kepala:'tudung',kc:'#ffffff',beg:'sekolah',gc:'#ff8fb0',kasut:'#2a2d38',kulit:'#f5c79b'},'melambai'],
-['Mei Lin','sekolah pinafore cina murid',{baju:'pinafore',bc:'#2457a8',rambut:'tocang',rc:'#1d1a1e',kulit:'#fbd6b1',benda:'pensel',kasut:'#2a2d38'},'pegang'],
-['Kavin','bola sukan jersi india murid',{baju:'jersi',bc:'#ffb52e',bawah:'pendek',wc:'#26304d',rambut:'keriting',rc:'#17131a',kulit:'#8d5a3a',benda:'bola',kasut:'#e8574a'},'pegang'],
-['Cikgu Hana','cikgu guru mengajar sekolah',{baju:'kurung',bc:'#2fa08a',kepala:'tudung',kc:'#f6d9a8',mata:'bulat',mc:'#5a3a2a',benda:'buku',kasut:'#6b4a3a'},'tunjuk'],
-['Doktor Lim','doktor klinik hospital sakit ubat',{baju:'doktor',bc:'#ffffff',wc:'#3f6f96',rambut:'jambul',rc:'#1d1a1e',mata:'bulat',mc:'#30343f',kulit:'#fbd6b1',kasut:'#ffffff'},'pinggang'],
-['Abang Bomba','bomba api kebakaran selamat',{baju:'bomba',bc:'#d9482f',wc:'#2f3340',kepala:'helmet',kc:'#ffc22e',rambut:'pendek',kulit:'#c98a5c',kasut:'#23262f'},'salam'],
-['Chef Ravi','chef masak dapur makan',{baju:'chef',bc:'#2fa7a0',wc:'#3a3f4d',kepala:'chef',rambut:'pendek',janggut:1,kulit:'#a9704a',benda:'sudip',kasut:'#23262f'},'melambai'],
-['Tok Wan','atuk datuk songkok raya kampung',{baju:'melayu',bc:'#1f9a7a',wc:'#1a7f65',kepala:'songkok',kc:'#24222c',rambut:'nipis',rc:'#d8d8de',kening:'#d8d8de',janggut:1,jc:'#e4e4ea',mata:'bulat',mc:'#8a6a2a',kulit:'#d99a6c',kasut:'#5a3a2a'},'salam'],
-['Nek Yah','nenek nek kampung bunga',{baju:'kurung',bc:'#9a62b8',rambut:'sanggul',rc:'#dcdce6',kening:'#c9c9d4',kulit:'#e8b48a',mata:'bulat',mc:'#8a4a5a',benda:'bunga',kasut:'#6b4a3a'},'pegang'],
-['Rizal','angkasa roket bulan bintang',{baju:'angkasa',bc:'#f4f6fa',rambut:'jambul',kulit:'#f2bd8c'},'melambai'],
-['Sara','peneroka hutan kembara cari',{baju:'tshirt',bc:'#ffc23d',bawah:'pendek',wc:'#7a8a4a',kepala:'jerami',kc:'#e8574a',rambut:'bob',rc:'#5a3522',beg:'sekolah',gc:'#7a5a3a',benda:'kanta',kasut:'#8a5a34'},'pegang'],
-['Hakim','hoodie muzik lepak santai',{baju:'hoodie',bc:'#6a5fc7',wc:'#2f3a5a',kepala:'fon',kc:'#ff6b6b',rambut:'pendek',kasut:'#ffffff'},'menari'],
-['Pahlawan','raya pahlawan tanjak silat melayu',{baju:'melayu',bc:'#2b2f42',wc:'#2b2f42',kepala:'tanjak',kc:'#8a2438',rambut:'pendek',kulit:'#c98a5c',kasut:'#23262f'},'pinggang'],
-['Pari Bunga','pari sayap ajaib bunga',{baju:'pinafore',bc:'#f08ab0',rambut:'bob',rc:'#8a4a2a',beg:'sayap',gc:'#bfe6ff',benda:'bunga',kasut:'#ff8fb0',kulit:'#fbd6b1'},'melambai']];
+const TK=K.SIAP;
 /* ---- pemapar ---- */
 const cvs=$('kanvas'),rd=new T.WebGLRenderer({canvas:cvs,antialias:true,alpha:true,preserveDrawingBuffer:false,powerPreference:'high-performance'});rd.shadowMap.enabled=true;rd.shadowMap.type=T.PCFSoftShadowMap;rd.toneMapping=T.LinearToneMapping;rd.toneMappingExposure=.86;rd.outputColorSpace=T.SRGBColorSpace;rd.autoClear=false;rd.setClearColor(0,0);
 const sc=new T.Scene(),cam=new T.PerspectiveCamera(24,1,.1,60);

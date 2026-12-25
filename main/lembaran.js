@@ -85,5 +85,5 @@ const buat=async()=>{if(sib)return;sib=1;const b=$('wz'),k=id,L=[];try{b.disable
 EK.G.ws={enter(){mula();dj=S.dj||1;senarai()},leave(){run++}};
 EK.ws={LS,lukis,pdf,buka,senarai};
 /* butang di peta */
-const pt=document.createElement('button');pt.id='wsp';pt.innerHTML='<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M7 8V3h10v5M7 17H4V8h16v9h-3M7 14h10v7H7z"/></svg>Worksheet';pt.onclick=()=>{sfx.tap();EK.show('ws')};$('home').append(pt);
+const pt=document.createElement('button');pt.id='wsp';pt.setAttribute('aria-label','Worksheet');pt.innerHTML='<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M7 8V3h10v5M7 17H4V8h16v9h-3M7 14h10v7H7z"/></svg>Worksheet';pt.onclick=()=>{sfx.tap();EK.show('ws')};$('home').append(pt);
 }
