@@ -99,3 +99,7 @@ Tambahan: g_ut.mjs (main page), g_cr.mjs 0|1|2 (cerita), g_lg.mjs (lagu), g_bo.m
 - Tukar watak membina semula tempat (W.open periksa st.wk). Orang lain guna W.person gaya lama atau {wk:{...}}
 - reka.js (skrin `wt`, Reka Watak): editor penuh dalam game. S.wo = pilihan watak reka sendiri (null kalau watak siap), S.wp = gerak di peta, S.wsim = 12 watak reka terakhir. W.wkey() = kunci watak semasa, dipakai untuk bina semula tempat dan potret
 - Benda di tangan hanya nampak di peta (W.hero(0,1,1)); dalam game tangan kosong
+
+## Hosting (Netlify)
+- netlify.toml di akar repo: setiap push ke `main` naikkan main/dist.html sebagai laman utama site game. Jalankan `python3 build.py` dan commit dist.html sebelum push
+- Site lama edu-kids.netlify.app (jualan ebook) dimuat naik manual. JANGAN sambung site itu ke repo ini: folder img/ tiada dalam repo dan halaman jualan akan diganti dengan game
