@@ -111,3 +111,4 @@ Tambahan: g_ut.mjs (main page), g_cr.mjs 0|1|2 (cerita), g_lg.mjs (lagu), g_bo.m
 - Kalau pengguna langkau dan guna menu melintang juga: menu utama kad di kanan; pilih game guna ikon (peta pulau hanya menegak); reka watak pilihan di kanan.
 - CSS mesti ditambah hujung `body`, sebab gaya app ada dalam body.
 - Belum diuji pada telefon sebenar.
+- Skrin penuh: sentuhan pertama buang address bar (Android). Worksheet dikecualikan. `manifest.webmanifest` dan `ikon-*.png` untuk "Add to Home screen"; iPhone perlu cara itu.

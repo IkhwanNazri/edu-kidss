@@ -1,6 +1,6 @@
 # Site game EduKids sahaja. Halaman jualan ebook (index.html di akar) kekal di site lama.
 [build]
-  command = "mkdir -p site && cp main/dist.html site/index.html"
+  command = "mkdir -p site && cp main/dist.html site/index.html && cp main/manifest.webmanifest main/ikon-192.png main/ikon-512.png site/"
   publish = "site"
 
 [[headers]]

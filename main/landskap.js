@@ -55,12 +55,15 @@ const arah=id=>!id||BEBAS.includes(id)?'':LEBAR.includes(id)?'landscape':'portra
 const tegak=matchMedia('(pointer:coarse) and (max-width:700px) and (orientation:portrait)'),lintang=matchMedia('(pointer:coarse) and (max-height:560px) and (orientation:landscape)');
 const el=D.createElement('div');el.id='pusing';el.setAttribute('role','dialog');el.innerHTML='<i></i><b></b><p>Kalau skrin tak berpusing, buka kunci putaran telefon.</p><button class="go">Pusing sekarang</button><button class="tg"></button>';$('app').append(el);
 const biar={};let kini='';
-const kunci=async a=>{try{if(!D.fullscreenElement)await D.documentElement.requestFullscreen();await screen.orientation.lock(a)}catch(e){}},lepas=()=>{try{screen.orientation.unlock()}catch(e){}};
+const kunci=async a=>{try{if(!penuh())await D.documentElement.requestFullscreen();await screen.orientation.lock(a)}catch(e){}},lepas=()=>{try{screen.orientation.unlock()}catch(e){}};
+/* buang address bar: pelayar hanya benarkan skrin penuh selepas sentuhan. Worksheet dikecualikan supaya simpan dan cetak PDF macam biasa */
+const app=()=>matchMedia('(display-mode:fullscreen),(display-mode:standalone)').matches||navigator.standalone,penuh=()=>!!D.fullscreenElement||app();
+D.addEventListener('click',e=>{if(!matchMedia('(pointer:coarse)').matches||penuh()||kini=='ws'||e.target.closest('input,[data-k=ws],#wsp'))return;const r=D.documentElement.requestFullscreen;if(r)Promise.resolve(r.call(D.documentElement,{navigationUI:'hide'})).then(()=>{const a=arah(kini);if(a&&!biar[a])kunci(a)}).catch(()=>{})},true);
 /* arah yang diperlukan tapi telefon belum ikut */
 const salah=id=>{const a=arah(id);return a=='landscape'&&tegak.matches||a=='portrait'&&lintang.matches?a:''};
 const semak=()=>{const on=D.querySelector('.scr.on'),a=on?salah(on.id):'',p=!!a&&!biar[a];if(p){const l=a=='landscape';el.classList.toggle('tgk',!l);el.querySelector('b').textContent=l?'Pusingkan telefon':'Tegakkan telefon';el.querySelector('.tg').textContent=l?'Main menegak':['utama','home','ws','wt','cr','me'].includes(on.id)?'Terus melintang':'Main melintang'}el.classList.toggle('on',p);W.tutup=p};
 el.querySelector('.go').onclick=()=>kunci(arah(kini));el.querySelector('.tg').onclick=()=>{biar[arah(kini)]=1;semak()};
-const asal=EK.show;EK.show=id=>{kini=id;asal(id);const a=arah(id);if(!a)lepas();else if(salah(id)?!biar[a]:D.fullscreenElement&&!biar[a])kunci(a);semak()};
+const asal=EK.show;EK.show=id=>{kini=id;asal(id);const a=arah(id);if(!a)lepas();else if(salah(id)?!biar[a]:penuh()&&!biar[a])kunci(a);semak()};
 /* peta pulau bentuknya tinggi: bila melintang, guna paparan ikon */
 const rata=matchMedia('(orientation:landscape) and (max-height:560px)');
 for(const m of[tegak,lintang])m.addEventListener('change',semak);
