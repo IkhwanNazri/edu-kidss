@@ -3766,7 +3766,7 @@ const kini=()=>{const L=K.SIAP[S.wk||0]||K.SIAP[0];return{o:{...K.LALAI,...(S.wo
 /* ---- pentas ---- */
 const st={async init(){T=W.T;V=await EK.pov(W);K=W.wk();const sc=st.sc=new T.Scene();sc.environment=V.env;sc.environmentIntensity=.9;sc.background=new T.Color('#8fd3f2');st.cam=new T.PerspectiveCamera(24,1,.1,60);const l=st.l=new T.DirectionalLight('#fff1dc',2.7);l.position.set(-3.2,6,5);l.castShadow=true;l.shadow.mapSize.set(1024,1024);Object.assign(l.shadow.camera,{left:-2.4,right:2.4,top:3.6,bottom:-1.2,near:1,far:16});l.shadow.bias=-.0006;l.shadow.normalBias=.02;l.target.position.set(0,1.1,0);sc.add(l,l.target,new T.HemisphereLight('#ffffff','#bcd9e6',.7));const d=st.d=new T.Group(),a=new T.Mesh(new T.CircleGeometry(1.6,64),new T.MeshBasicMaterial({color:'#c4e8f8',toneMapped:false})),b=new T.Mesh(new T.PlaneGeometry(9,9),new T.ShadowMaterial({color:'#1b2a55',opacity:.24}));a.rotation.x=b.rotation.x=-PI/2;b.position.y=.004;b.receiveShadow=true;d.add(a,b);sc.add(d);wt=null;
 st.h=W.touch(()=>{},dx=>{vy=dx*.011;ya+=vy;yT=null},()=>{})},
-size(){const w=W.cv.clientWidth,h=W.cv.clientHeight,hs=Math.max(120,h-$('wtb').offsetHeight);if(!w)return;kamera(st.cam,w/hs,zm);st.cam.setViewOffset(w,hs,0,0,w,h);st.cam.updateProjectionMatrix()},
+size(){const w=W.cv.clientWidth,h=W.cv.clientHeight,lt=w>h&&h<=560,hs=lt?h:Math.max(120,h-$('wtb').offsetHeight),ws=lt?w*.46:w;if(!w)return;kamera(st.cam,ws/hs,zm);st.cam.setViewOffset(ws,hs,0,0,w,h);st.cam.updateProjectionMatrix()},
 tick(dt){tm+=EK.calm?dt*.3:dt;if(Math.abs(vy)>.0001){ya+=vy*.5;vy*=.88}if(yT!=null)ya+=(yT-ya)*Math.min(1,dt*7);const z=zm;zm+=(zT-zm)*Math.min(1,dt*7);if(Math.abs(z-zm)>.0004)st.size();kj=Math.max(0,kj-dt);if(wt){K.gerak(wt,A.pose,tm,dt);wt.rotation.y=ya;const s=1+Math.sin(kj/.28*PI)*.05;wt.scale.set(2-s,s,2-s)}if(baris.length&&(++bz%2))satu()}};
 const kamera=(c,as,z=0,y=1.36)=>{c.clearViewOffset();c.aspect=as;const f=Math.tan(12*PI/180),d=Math.max(3.55/(2*f),2.35/(2*f*as))*(1-z*.55),Y=y+z*.5;c.position.set(0,Y+.28,d);c.lookAt(0,Y,0);c.updateProjectionMatrix()};
 const pasang=()=>{if(wt){st.sc.remove(wt);wt.traverse(m=>m.geometry&&m.geometry.dispose())}wt=W.person({wk:A.o});wt.traverse(m=>{if(m.isMesh)m.receiveShadow=true});K.gerak(wt,A.pose,tm);wt.rotation.y=ya;st.sc.add(wt);$('wtu').disabled=!U.length;$('wtm').disabled=!R.length};
@@ -3947,7 +3947,7 @@ const sun=new T.DirectionalLight('#fff2d6',2.7);sun.position.set(-4,8,6);sun.cas
 st.cam=new T.PerspectiveCamera(30,1,.1,90);watak();
 for(const b of qa('.ukd button',sec)){const g=new T.Group();benda[b.dataset.k](D,g);const w=new T.Group();w.add(g);b.firstChild.style.backgroundImage=`url(${EK.foto(V,w,{n:240,bg:getComputedStyle(b).getPropertyValue('--a').trim(),dir:[0,.12,5],zum:.72})})`}
 st.h=W.touch(e=>{const L=[HP,...KW.map(k=>k.p),...EK.utama.pet];const h=W.hit(e,L);if(!h)return;let x=h.object;while(x&&!L.includes(x))x=x.parent;if(!x)return;if(x.lp>0)return;x.lp=1;sfx.hop();if(EK.utama.pet.includes(x)&&x.k=='kucing')EK.ngiau&&EK.ngiau(1.1);W.burst(x.position.clone().setY(x.position.y+1.6),12,2.2,.07)})},
-size(){const w=W.cv.clientWidth,h=W.cv.clientHeight;if(!w)return;const bw=sec.querySelector('.ukd').offsetHeight+14,at=150,as=w/h,vis=(h-bw-at)/h,f=Math.tan(15*PI/180),d=Math.max(2.55/(2*f*vis),2.05/(f*as));st.cam.aspect=as;/* pusat bidang berada di antara tajuk dan kad */const cy=1.12,of=((bw-at)/2)/h*2*f*d;st.cam.position.set(0,cy-of+1.1,d);st.cam.lookAt(0,cy-of,0);st.cam.updateProjectionMatrix()},
+size(){const w=W.cv.clientWidth,h=W.cv.clientHeight;if(!w)return;const uk=sec.querySelector('.ukd'),lt=w>h&&h<=560,/* melintang: kad di kanan, watak di ruang kiri */wk=lt?w-uk.offsetWidth-28:w,bw=lt?6:uk.offsetHeight+14,at=lt?124:150,as=w/h,vis=(h-bw-at)/h,f=Math.tan(15*PI/180),d=Math.max(2.55/(2*f*vis),2.05/(f*wk/h))*(lt?1.12:1);st.cam.aspect=as;/* pusat bidang berada di antara tajuk dan kad */const cy=1.12,of=((bw-at)/2)/h*2*f*d;st.cam.position.set(0,cy-of+1.1,d);st.cam.lookAt(0,cy-of,0);lt?st.cam.setViewOffset(w,h,(w-wk)/2,0,w,h):st.cam.clearViewOffset();st.cam.updateProjectionMatrix()},
 tick(dt){tm+=EK.calm?dt*.25:dt;sr.rotation.z=tm*.05;AW.forEach(a=>{a.position.x+=dt*.12;if(a.position.x>11)a.position.x=-11});HB.forEach(g=>{const[x,y,i]=g.a;g.position.set(x+Math.sin(tm*.3+i)*.5,y+Math.sin(tm*.7+i*2)*.3,g.position.z);g.rotation.y=tm*.2});
 const G=W.wk(),lp=o=>{if(!(o.lp>0))return 0;o.lp=Math.max(0,o.lp-dt*1.7);return Math.sin((1-o.lp)*PI)*.7};if(hero){G.gerak(hero,G.POSE[S.wp]&&S.wp!='berdiri'?S.wp:'melambai',tm,dt);HP.position.y=HP.y0+lp(HP)}KW.forEach((k,i)=>{G.gerak(k.g,k.ps[Math.floor(Math.max(0,tm)/4+i*.7)%k.ps.length],tm+i*1.3,dt);k.p.position.y=k.p.y0+lp(k.p)});EK.utama.pet.forEach((o,i)=>{o.position.y=o.y0+lp(o)+Math.abs(Math.sin(tm*2+i))*.03})}};
 /* kawan: empat watak lain, tak ulang watak yang dipilih */
@@ -3969,9 +3969,9 @@ EK.IKON={"po":"UklGRqAHAABXRUJQVlA4IJQHAABQKgCdASqQAJAAPm0ulEekIiIhK3CbOIANiUAag
 const {$,qa,S,sfx,save,I}=EK,PG=EK.PG,NM=EK.NM,hm=$('home'),WR=['#ff7a2f','#f2488a','#1b9bea','#7b4be0','#2fb859','#ff4d5e'];
 const GRID='<svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="2.500" y="2.500" width="8" height="8" rx="2.500"/><rect x="13.500" y="2.500" width="8" height="8" rx="2.500"/><rect x="2.500" y="13.500" width="8" height="8" rx="2.500"/><rect x="13.500" y="13.500" width="8" height="8" rx="2.500"/></svg>',PETA='<svg width="26" height="24" viewBox="0 0 26 24" fill="none" stroke="currentColor" stroke-width="2.800" stroke-linejoin="round" aria-hidden="true"><path d="M2.500 5.500 9 2.500l8 3 6.500-3v16L17 21.500l-8-3-6.500 3zM9 2.500v16M17 5.500v16"/></svg>';
 const pil=document.createElement('div'),tk=document.createElement('button');pil.id='pil';hm.querySelector('.top').after(pil);tk.className='ic tkr';hm.querySelector('.coin').before(tk);
-const dj=()=>Math.max(1,Math.min(6,S.dj||1)),ada=()=>!!S.ikon;
+const dj=()=>Math.max(1,Math.min(6,S.dj||1)),rt=matchMedia('(orientation:landscape) and (max-height:560px)'),ada=()=>!!S.ikon||rt.matches;
 /* saiz ikon ikut ruang supaya tak perlu skrol */
-const saiz=()=>{const g=pil.querySelector('.pg');if(!g||!g.clientHeight)return;const n=g.children.length,[z,k,r]=[3,4].map(k=>{const r=Math.max(4,Math.ceil(n/k));return[Math.min((g.clientWidth-(k-1)*8)/k,g.clientHeight/r-41),k,r]}).sort((a,b)=>b[0]-a[0])[0];g.style.gridTemplateColumns=`repeat(${k},minmax(0,1fr))`;g.style.gridTemplateRows=`repeat(${r},minmax(0,1fr))`;g.style.setProperty('--z',Math.floor(Math.max(44,Math.min(z,132)))+'px');g.classList.toggle('e',k>3)};
+const saiz=()=>{const g=pil.querySelector('.pg');if(!g||!g.clientHeight)return;const n=g.children.length,[z,k,r]=(rt.matches?[4,5,6,7,8]:[3,4]).map(k=>{const r=Math.max(rt.matches?1:4,Math.ceil(n/k));return[Math.min((g.clientWidth-(k-1)*8)/k,g.clientHeight/r-41),k,r]}).sort((a,b)=>b[0]-a[0])[0];g.style.gridTemplateColumns=`repeat(${k},minmax(0,1fr))`;g.style.gridTemplateRows=`repeat(${r},minmax(0,1fr))`;g.style.setProperty('--z',Math.floor(Math.max(44,Math.min(z,132)))+'px');g.classList.toggle('e',k>3)};
 const lukis=()=>{const d=dj()-1;let h='';PG.forEach((p,j)=>p[0]==d&&p[1].forEach((k,n)=>{const b=Math.min(3,S.plays[k]||0);h+=`<button data-go="${k}" data-p="${j}" style="--w:${WR[(n+j*2)%6]}"><span><img src="data:image/webp;base64,${EK.IKON[k]}" alt="">${b?`<em>${I.star.repeat(b)}</em>`:''}</span><b>${NM[k]}</b></button>`}));pil.innerHTML=`<h2>Darjah ${d+1}</h2><div class="pg">${h}</div>`;qa('#pil [data-go]').forEach(b=>b.onclick=()=>{S.pg=+b.dataset.p;save();sfx.ok();EK.cakap('jom');EK.show(b.dataset.go)});qa('#dj button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.j==d));saiz()};
 const darjah=d=>{d=Math.max(1,Math.min(6,d));if(d==dj())return;sfx.flip();S.dj=d;S.pg=PG.findIndex(p=>p[0]==d-1);save();lukis()};
 const papar=()=>{const a=ada();hm.classList.toggle('ikn',a);tk.innerHTML=(a?PETA:GRID)+`<i>${a?'Peta':'Ikon'}</i>`;tk.setAttribute('aria-label',a?'Tukar ke peta':'Tukar ke ikon');a?lukis():pil.innerHTML=''};
@@ -3981,7 +3981,7 @@ EK.pilih={ada,papar,darjah};papar();
 }
 </script><script>
 /* Mod landscape untuk telefon: susun atur, pusing skrin, dan minta pusing bila menegak */
-{const W=EK.w3,$=EK.$,D=document;
+{const W=EK.w3,$=EK.$,S=EK.S,D=document;
 const css=D.createElement('style');css.textContent=`
 @media (orientation:landscape) and (max-height:560px){
 #app{max-width:none}
@@ -4005,27 +4005,48 @@ const css=D.createElement('style');css.textContent=`
 #ke .top h2,#co .top h2{font-size:20px}
 #sheet{max-height:96%;overflow:auto}#sheet h2{font-size:24px;margin:0}#sheet p{margin:4px 0}#sheet .gam{margin-top:8px}#sheet .gam img{height:92px;width:auto;max-width:100%;margin:0 auto;display:block}#sheet button{min-height:44px}
 #cot h2{visibility:hidden}#cot .chips{margin-top:-48px;margin-left:66px;margin-right:118px;overflow-x:auto}#pics button{width:44px;height:44px;min-width:44px;min-height:44px}
-.ukd{left:auto;right:0;width:min(62%,460px);padding-bottom:10px}.ujd{font-size:40px}
-.ukd i{aspect-ratio:auto;height:84px;background-size:contain;background-repeat:no-repeat;background-position:center}
+/* menu utama: watak di kiri, tiga kad besar di kanan */
+.ujd{left:0;right:auto;width:44%;top:max(64px,calc(48px + 4vh));font-size:clamp(40px,7vw,64px)}.ujd b{-webkit-text-stroke-width:11px}
+.ukd{left:auto;right:max(16px,env(safe-area-inset-right));width:52%;top:68px;bottom:22px;padding:0;gap:12px;align-items:center}
+.ukd button{gap:8px;padding:9px 9px 12px}.ukd i{aspect-ratio:1/1.1;height:auto;background-size:cover;background-position:center;background-repeat:no-repeat}.ukd b{font-size:clamp(17px,2.7vw,24px)}
+/* pilih game: darjah di kiri, ikon di kanan */
+#home .tkr{display:none}
+#dj{left:max(12px,env(safe-area-inset-left));right:auto;top:74px;bottom:12px;width:132px;padding:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,1fr);gap:10px;align-items:stretch}
+#dj button{max-width:none;aspect-ratio:auto;border-radius:20px;font-size:26px}#dj [aria-pressed=true]{transform:none;outline-width:4px}
+#home.ikn #pil{top:66px;bottom:6px;left:calc(156px + env(safe-area-inset-left));right:max(12px,env(safe-area-inset-right));padding:0}#pil h2{display:none}
+#home.ikn #wsp{position:absolute;top:10px;right:auto;left:calc(150px + env(safe-area-inset-left));width:auto;height:50px;font-size:17px;padding:0 14px 0 10px}#home.ikn #wsp>:not(svg){display:inline}
+/* reka watak: watak di kiri, pilihan di kanan */
+#wtb{position:absolute;right:0;top:0;bottom:0;width:54%;height:auto;border-radius:28px 0 0 28px}#wt>.top{width:46%}#wts{width:46%;flex:1;padding:8px 10px;justify-content:center}.wta{grid-auto-flow:column;align-items:center}.wta .go{min-height:48px;font-size:20px}
+#wtt{padding-right:10px}#wtt button{font-size:15px;padding:0 5px}
 .pg{max-width:none}
+#pusing i{width:46px!important;height:80px!important;border-width:5px!important}#pusing{gap:9px!important;padding:12px!important}
 }
 #pusing{position:absolute;inset:0;z-index:40;display:none;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:28px;text-align:center;background:#3b1f6bf2;color:#fff}
 #pusing.on{display:flex}#pusing b{font-size:30px;line-height:1.15}#pusing p{margin:0;font-size:17px;max-width:300px}
-#pusing i{width:74px;height:128px;border:7px solid #fff;border-radius:18px;animation:psg 1.8s ease-in-out infinite}
+#pusing i{flex:none;width:74px;height:128px;border:7px solid #fff;border-radius:18px;animation:psg 1.8s ease-in-out infinite}
 @keyframes psg{0%,25%{transform:rotate(0)}65%,100%{transform:rotate(-90deg)}}
+#pusing.tgk i{animation-direction:reverse}
 #pusing .go{min-width:220px}#pusing .tg{background:none;border:0;color:#fff;text-decoration:underline;font:700 16px 'Baloo 2',sans-serif;min-height:44px}
-`;D.head.append(css);
+`;D.body.append(css);
 /* kanvas berubah saiz (panel di tepi, telefon dipusing): bingkai semula */
 new ResizeObserver(()=>dispatchEvent(new Event('resize'))).observe(W.cv);
-/* menu boleh menegak; permainan diminta melintang */
-const MENU=['utama','home','ws','wt','cr','me'],telefon=matchMedia('(pointer:coarse) and (max-width:700px) and (orientation:portrait)');
-const el=D.createElement('div');el.id='pusing';el.setAttribute('role','dialog');el.innerHTML='<i></i><b>Pusingkan telefon</b><p>Permainan ini lebih seronok melintang. Kalau tak berpusing, buka kunci putaran skrin.</p><button class="go">Pusing sekarang</button><button class="tg">Main menegak</button>';$('app').append(el);
-let biar=false;
-const kunci=async()=>{try{await D.documentElement.requestFullscreen();await screen.orientation.lock('landscape')}catch(e){}};
-const semak=()=>{const on=D.querySelector('.scr.on'),p=!biar&&telefon.matches&&!!on&&!!EK.G[on.id]&&!MENU.includes(on.id);el.classList.toggle('on',p);W.tutup=p};
-el.querySelector('.go').onclick=kunci;el.querySelector('.tg').onclick=()=>{biar=true;semak()};
-const asal=EK.show;EK.show=id=>{asal(id);if(!MENU.includes(id)&&telefon.matches&&!biar)kunci();semak()};
-telefon.addEventListener('change',semak);
+/* arah skrin ikut game. LEBAR: dunia luas yang guna joystick, main melintang.
+   BEBAS: menu dan mewarna, elok dua-dua arah. Yang lain permainan meja (papan, jam, piza...): main menegak supaya barang besar */
+const LEBAR=['ex','zo','mc','km','sz','gn','hn','lk','jg','su','mj','tt','ji','jd','bt','ml','jh','tm','tj','oa'],BEBAS=['utama','home','ws','wt','cr','me','co'];
+const arah=id=>!EK.G[id]||BEBAS.includes(id)?'':LEBAR.includes(id)?'landscape':'portrait';
+const tegak=matchMedia('(pointer:coarse) and (max-width:700px) and (orientation:portrait)'),lintang=matchMedia('(pointer:coarse) and (max-height:560px) and (orientation:landscape)');
+const el=D.createElement('div');el.id='pusing';el.setAttribute('role','dialog');el.innerHTML='<i></i><b></b><p>Kalau skrin tak berpusing, buka kunci putaran telefon.</p><button class="go">Pusing sekarang</button><button class="tg"></button>';$('app').append(el);
+const biar={};let kini='';
+const kunci=async a=>{try{if(!D.fullscreenElement)await D.documentElement.requestFullscreen();await screen.orientation.lock(a)}catch(e){}},lepas=()=>{try{screen.orientation.unlock()}catch(e){}};
+/* arah yang diperlukan tapi telefon belum ikut */
+const salah=id=>{const a=arah(id);return a=='landscape'&&tegak.matches||a=='portrait'&&lintang.matches?a:''};
+const semak=()=>{const on=D.querySelector('.scr.on'),a=on?salah(on.id):'',p=!!a&&!biar[a];if(p){const l=a=='landscape';el.classList.toggle('tgk',!l);el.querySelector('b').textContent=l?'Pusingkan telefon':'Tegakkan telefon';el.querySelector('.tg').textContent=l?'Main menegak':'Main melintang'}el.classList.toggle('on',p);W.tutup=p};
+el.querySelector('.go').onclick=()=>kunci(arah(kini));el.querySelector('.tg').onclick=()=>{biar[arah(kini)]=1;semak()};
+const asal=EK.show;EK.show=id=>{kini=id;asal(id);const a=arah(id);if(!a)lepas();else if(salah(id)?!biar[a]:D.fullscreenElement&&!biar[a])kunci(a);semak()};
+/* peta pulau bentuknya tinggi: bila melintang, guna paparan ikon */
+const rata=matchMedia('(orientation:landscape) and (max-height:560px)');
+for(const m of[tegak,lintang])m.addEventListener('change',semak);
+rata.addEventListener('change',()=>{if($('home').classList.contains('on')&&!S.ikon)asal('home')});
 new MutationObserver(semak).observe($('app'),{subtree:true,attributes:true,attributeFilter:['class'],childList:false});
 }
 </script>

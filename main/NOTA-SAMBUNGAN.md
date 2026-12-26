@@ -104,7 +104,10 @@ Tambahan: g_ut.mjs (main page), g_cr.mjs 0|1|2 (cerita), g_lg.mjs (lagu), g_bo.m
 - netlify.toml di akar repo: setiap push ke `main` naikkan main/dist.html sebagai laman utama site game. Jalankan `python3 build.py` dan commit dist.html sebelum push
 - Site lama edu-kids.netlify.app (jualan ebook) dimuat naik manual. JANGAN sambung site itu ke repo ini: folder img/ tiada dalam repo dan halaman jualan akan diganti dengan game
 
-## Landscape telefon (main/landskap.js)
-- CSS untuk `orientation:landscape` dan `max-height:560px`: skrin penuh, panel soalan di kanan.
-- Menegak di telefon: skrin "Pusingkan telefon" untuk game sahaja (menu kekal menegak); boleh tekan "Main menegak".
-- iPhone tak boleh dipaksa pusing oleh web; pemain pusing sendiri. Belum diuji pada telefon sebenar.
+## Arah skrin telefon (main/landskap.js)
+- Setiap game ada arah sendiri. `LEBAR` = dunia joystick, main melintang (20 game). `BEBAS` = menu dan Mewarna, dua-dua arah. Yang lain main menegak, sebab barang atas meja jadi 40% lebih kecil bila melintang.
+- Game baru: tambah id dalam `LEBAR` kalau ia dunia luas; kalau tidak ia menegak.
+- Salah arah: skrin "Pusingkan/Tegakkan telefon", boleh langkau. Android cuba kunci arah sendiri; iPhone kena pusing sendiri.
+- Menu melintang: menu utama kad di kanan; pilih game guna ikon (peta pulau hanya menegak); reka watak pilihan di kanan.
+- CSS mesti ditambah hujung `body`, sebab gaya app ada dalam body.
+- Belum diuji pada telefon sebenar.

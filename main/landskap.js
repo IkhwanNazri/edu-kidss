@@ -1,5 +1,5 @@
 /* Mod landscape untuk telefon: susun atur, pusing skrin, dan minta pusing bila menegak */
-{const W=EK.w3,$=EK.$,D=document;
+{const W=EK.w3,$=EK.$,S=EK.S,D=document;
 const css=D.createElement('style');css.textContent=`
 @media (orientation:landscape) and (max-height:560px){
 #app{max-width:none}
@@ -23,26 +23,47 @@ const css=D.createElement('style');css.textContent=`
 #ke .top h2,#co .top h2{font-size:20px}
 #sheet{max-height:96%;overflow:auto}#sheet h2{font-size:24px;margin:0}#sheet p{margin:4px 0}#sheet .gam{margin-top:8px}#sheet .gam img{height:92px;width:auto;max-width:100%;margin:0 auto;display:block}#sheet button{min-height:44px}
 #cot h2{visibility:hidden}#cot .chips{margin-top:-48px;margin-left:66px;margin-right:118px;overflow-x:auto}#pics button{width:44px;height:44px;min-width:44px;min-height:44px}
-.ukd{left:auto;right:0;width:min(62%,460px);padding-bottom:10px}.ujd{font-size:40px}
-.ukd i{aspect-ratio:auto;height:84px;background-size:contain;background-repeat:no-repeat;background-position:center}
+/* menu utama: watak di kiri, tiga kad besar di kanan */
+.ujd{left:0;right:auto;width:44%;top:max(64px,calc(48px + 4vh));font-size:clamp(40px,7vw,64px)}.ujd b{-webkit-text-stroke-width:11px}
+.ukd{left:auto;right:max(16px,env(safe-area-inset-right));width:52%;top:68px;bottom:22px;padding:0;gap:12px;align-items:center}
+.ukd button{gap:8px;padding:9px 9px 12px}.ukd i{aspect-ratio:1/1.1;height:auto;background-size:cover;background-position:center;background-repeat:no-repeat}.ukd b{font-size:clamp(17px,2.7vw,24px)}
+/* pilih game: darjah di kiri, ikon di kanan */
+#home .tkr{display:none}
+#dj{left:max(12px,env(safe-area-inset-left));right:auto;top:74px;bottom:12px;width:132px;padding:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,1fr);gap:10px;align-items:stretch}
+#dj button{max-width:none;aspect-ratio:auto;border-radius:20px;font-size:26px}#dj [aria-pressed=true]{transform:none;outline-width:4px}
+#home.ikn #pil{top:66px;bottom:6px;left:calc(156px + env(safe-area-inset-left));right:max(12px,env(safe-area-inset-right));padding:0}#pil h2{display:none}
+#home.ikn #wsp{position:absolute;top:10px;right:auto;left:calc(150px + env(safe-area-inset-left));width:auto;height:50px;font-size:17px;padding:0 14px 0 10px}#home.ikn #wsp>:not(svg){display:inline}
+/* reka watak: watak di kiri, pilihan di kanan */
+#wtb{position:absolute;right:0;top:0;bottom:0;width:54%;height:auto;border-radius:28px 0 0 28px}#wt>.top{width:46%}#wts{width:46%;flex:1;padding:8px 10px;justify-content:center}.wta{grid-auto-flow:column;align-items:center}.wta .go{min-height:48px;font-size:20px}
+#wtt{padding-right:10px}#wtt button{font-size:15px;padding:0 5px}
 .pg{max-width:none}
+#pusing i{width:46px!important;height:80px!important;border-width:5px!important}#pusing{gap:9px!important;padding:12px!important}
 }
 #pusing{position:absolute;inset:0;z-index:40;display:none;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:28px;text-align:center;background:#3b1f6bf2;color:#fff}
 #pusing.on{display:flex}#pusing b{font-size:30px;line-height:1.15}#pusing p{margin:0;font-size:17px;max-width:300px}
-#pusing i{width:74px;height:128px;border:7px solid #fff;border-radius:18px;animation:psg 1.8s ease-in-out infinite}
+#pusing i{flex:none;width:74px;height:128px;border:7px solid #fff;border-radius:18px;animation:psg 1.8s ease-in-out infinite}
 @keyframes psg{0%,25%{transform:rotate(0)}65%,100%{transform:rotate(-90deg)}}
+#pusing.tgk i{animation-direction:reverse}
 #pusing .go{min-width:220px}#pusing .tg{background:none;border:0;color:#fff;text-decoration:underline;font:700 16px 'Baloo 2',sans-serif;min-height:44px}
-`;D.head.append(css);
+`;D.body.append(css);
 /* kanvas berubah saiz (panel di tepi, telefon dipusing): bingkai semula */
 new ResizeObserver(()=>dispatchEvent(new Event('resize'))).observe(W.cv);
-/* menu boleh menegak; permainan diminta melintang */
-const MENU=['utama','home','ws','wt','cr','me'],telefon=matchMedia('(pointer:coarse) and (max-width:700px) and (orientation:portrait)');
-const el=D.createElement('div');el.id='pusing';el.setAttribute('role','dialog');el.innerHTML='<i></i><b>Pusingkan telefon</b><p>Permainan ini lebih seronok melintang. Kalau tak berpusing, buka kunci putaran skrin.</p><button class="go">Pusing sekarang</button><button class="tg">Main menegak</button>';$('app').append(el);
-let biar=false;
-const kunci=async()=>{try{await D.documentElement.requestFullscreen();await screen.orientation.lock('landscape')}catch(e){}};
-const semak=()=>{const on=D.querySelector('.scr.on'),p=!biar&&telefon.matches&&!!on&&!!EK.G[on.id]&&!MENU.includes(on.id);el.classList.toggle('on',p);W.tutup=p};
-el.querySelector('.go').onclick=kunci;el.querySelector('.tg').onclick=()=>{biar=true;semak()};
-const asal=EK.show;EK.show=id=>{asal(id);if(!MENU.includes(id)&&telefon.matches&&!biar)kunci();semak()};
-telefon.addEventListener('change',semak);
+/* arah skrin ikut game. LEBAR: dunia luas yang guna joystick, main melintang.
+   BEBAS: menu dan mewarna, elok dua-dua arah. Yang lain permainan meja (papan, jam, piza...): main menegak supaya barang besar */
+const LEBAR=['ex','zo','mc','km','sz','gn','hn','lk','jg','su','mj','tt','ji','jd','bt','ml','jh','tm','tj','oa'],BEBAS=['utama','home','ws','wt','cr','me','co'];
+const arah=id=>!EK.G[id]||BEBAS.includes(id)?'':LEBAR.includes(id)?'landscape':'portrait';
+const tegak=matchMedia('(pointer:coarse) and (max-width:700px) and (orientation:portrait)'),lintang=matchMedia('(pointer:coarse) and (max-height:560px) and (orientation:landscape)');
+const el=D.createElement('div');el.id='pusing';el.setAttribute('role','dialog');el.innerHTML='<i></i><b></b><p>Kalau skrin tak berpusing, buka kunci putaran telefon.</p><button class="go">Pusing sekarang</button><button class="tg"></button>';$('app').append(el);
+const biar={};let kini='';
+const kunci=async a=>{try{if(!D.fullscreenElement)await D.documentElement.requestFullscreen();await screen.orientation.lock(a)}catch(e){}},lepas=()=>{try{screen.orientation.unlock()}catch(e){}};
+/* arah yang diperlukan tapi telefon belum ikut */
+const salah=id=>{const a=arah(id);return a=='landscape'&&tegak.matches||a=='portrait'&&lintang.matches?a:''};
+const semak=()=>{const on=D.querySelector('.scr.on'),a=on?salah(on.id):'',p=!!a&&!biar[a];if(p){const l=a=='landscape';el.classList.toggle('tgk',!l);el.querySelector('b').textContent=l?'Pusingkan telefon':'Tegakkan telefon';el.querySelector('.tg').textContent=l?'Main menegak':'Main melintang'}el.classList.toggle('on',p);W.tutup=p};
+el.querySelector('.go').onclick=()=>kunci(arah(kini));el.querySelector('.tg').onclick=()=>{biar[arah(kini)]=1;semak()};
+const asal=EK.show;EK.show=id=>{kini=id;asal(id);const a=arah(id);if(!a)lepas();else if(salah(id)?!biar[a]:D.fullscreenElement&&!biar[a])kunci(a);semak()};
+/* peta pulau bentuknya tinggi: bila melintang, guna paparan ikon */
+const rata=matchMedia('(orientation:landscape) and (max-height:560px)');
+for(const m of[tegak,lintang])m.addEventListener('change',semak);
+rata.addEventListener('change',()=>{if($('home').classList.contains('on')&&!S.ikon)asal('home')});
 new MutationObserver(semak).observe($('app'),{subtree:true,attributes:true,attributeFilter:['class'],childList:false});
 }
