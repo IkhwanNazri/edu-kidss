@@ -39,6 +39,8 @@ const css=D.createElement('style');css.textContent=`
 .pg{max-width:none}
 #pusing i{width:46px!important;height:80px!important;border-width:5px!important}#pusing{gap:9px!important;padding:12px!important}
 }
+.wpil{display:grid;grid-auto-flow:row;grid-template-rows:none;grid-auto-columns:auto;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;overflow:visible;margin:0;padding:6px 0 4px}.wpil button{padding:2px;border-radius:16px;gap:0;min-height:0}.wpil button>b{display:none}.wpil span,.wpil .reka i{width:100%!important;height:auto!important;aspect-ratio:1;border-radius:13px}.wpil img{transform:scale(1.62) translateY(12%)}.wpil .reka svg{width:60%;height:60%}.wpil [aria-pressed=true]{box-shadow:0 0 0 2px #fff,0 0 0 5px var(--grape)}#sheet{scrollbar-width:none}#sheet::-webkit-scrollbar{display:none}
+@media(max-height:719px){.wpil{grid-template-columns:repeat(6,minmax(0,1fr))}}
 #pusing{position:absolute;inset:0;z-index:40;display:none;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:28px;text-align:center;background:#3b1f6bf2;color:#fff}
 #pusing.on{display:flex}#pusing b{font-size:30px;line-height:1.15}#pusing p{margin:0;font-size:17px;max-width:300px}
 #pusing i{flex:none;width:74px;height:128px;border:7px solid #fff;border-radius:18px;animation:psg 1.8s ease-in-out infinite}
@@ -66,6 +68,10 @@ el.querySelector('.go').onclick=()=>kunci(arah(kini));el.querySelector('.tg').on
 const asal=EK.show;EK.show=id=>{kini=id;asal(id);const a=arah(id);if(!a)lepas();else if(salah(id)?!biar[a]:penuh()&&!biar[a])kunci(a);semak()};
 /* peta pulau bentuknya tinggi: bila melintang, guna paparan ikon */
 const rata=matchMedia('(orientation:landscape) and (max-height:560px)');
+/* selepas dipusing: lepaskan jari dan joystick lama, kemudian semak arah dan saiz sekali lagi bila skrin dah tenang */
+let lama=innerWidth>innerHeight;const henti=()=>{W.batal();const on=D.querySelector('.scr.on'),g=on&&EK[on.id];g&&g.lepasJoy&&g.lepasJoy()};
+const pusing=()=>{const l=innerWidth>innerHeight;semak();if(l==lama)return;lama=l;henti();for(const t of[120,450,1000])setTimeout(()=>{semak();W.cur&&dispatchEvent(new Event('resize'))},t);W.cur&&W.go2()};
+addEventListener('resize',pusing);D.addEventListener('fullscreenchange',semak);addEventListener('orientationchange',()=>{henti();setTimeout(semak,300)});
 for(const m of[tegak,lintang])m.addEventListener('change',semak);
 rata.addEventListener('change',()=>{if($('home').classList.contains('on')&&!S.ikon)asal('home')});
 new MutationObserver(semak).observe($('app'),{subtree:true,attributes:true,attributeFilter:['class'],childList:false});

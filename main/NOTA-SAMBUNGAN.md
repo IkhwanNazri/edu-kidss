@@ -112,3 +112,6 @@ Tambahan: g_ut.mjs (main page), g_cr.mjs 0|1|2 (cerita), g_lg.mjs (lagu), g_bo.m
 - CSS mesti ditambah hujung `body`, sebab gaya app ada dalam body.
 - Belum diuji pada telefon sebenar.
 - Skrin penuh: sentuhan pertama buang address bar (Android). Worksheet dikecualikan. `manifest.webmanifest` dan `ikon-*.png` untuk "Add to Home screen"; iPhone perlu cara itu.
+- `build.py` hasilkan dua fail: `dist.html` (penuh, untuk artifact) dan `laman.html` (Netlify; fail suara dimuat selepas skrin pertama). Commit kedua-duanya.
+- `potret.js`: gambar 16 watak sedia untuk pemilih. Jana semula kalau rupa watak berubah.
+- `W.batal()` dan `lepasJoy()` dipanggil bila telefon dipusing, supaya jari lama tak tersangkut.

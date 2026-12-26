@@ -1,7 +1,7 @@
 /* suara orang: satu fail panjang, dipotong ikut masa */
 {
 const {S}=EK;let buf={},nd=[],tok=0;
-const dec=async i=>{if(buf[i])return buf[i];const ac=EK.ac();if(!ac||!EK.suaraData)return null;const b=Uint8Array.from(atob(EK.suaraData[i].d),c=>c.charCodeAt(0)).buffer;return buf[i]=new Promise((r,j)=>ac.decodeAudioData(b,r,j)).catch(()=>null)};
+const dec=async i=>{if(buf[i])return buf[i];const ac=EK.ac();if(!ac||!EK.suaraData?.[i])return null;const b=Uint8Array.from(atob(EK.suaraData[i].d),c=>c.charCodeAt(0)).buffer;return buf[i]=new Promise((r,j)=>ac.decodeAudioData(b,r,j)).catch(()=>null)};
 const find=k=>{if(!EK.suaraData)return null;for(let i=0;i<EK.suaraData.length;i++)if(EK.suaraData[i].k[k])return[i,...EK.suaraData[i].k[k]];return null};
 let hbs=0,nxt=null,last='',tm=0,ld=0;const kini=()=>EK.ac()?.currentTime||0;
 EK.diam=()=>{tok++;nxt=null;last='';ld=0;clearTimeout(tm);hbs=0;const t=kini();nd.forEach(([n,g])=>{try{g.gain.cancelScheduledValues(t);g.gain.setTargetAtTime(0,t,.015);n.stop(t+.08)}catch(e){}});nd=[]};
