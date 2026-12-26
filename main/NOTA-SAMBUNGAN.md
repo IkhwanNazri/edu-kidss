@@ -103,3 +103,8 @@ Tambahan: g_ut.mjs (main page), g_cr.mjs 0|1|2 (cerita), g_lg.mjs (lagu), g_bo.m
 ## Hosting (Netlify)
 - netlify.toml di akar repo: setiap push ke `main` naikkan main/dist.html sebagai laman utama site game. Jalankan `python3 build.py` dan commit dist.html sebelum push
 - Site lama edu-kids.netlify.app (jualan ebook) dimuat naik manual. JANGAN sambung site itu ke repo ini: folder img/ tiada dalam repo dan halaman jualan akan diganti dengan game
+
+## Landscape telefon (main/landskap.js)
+- CSS untuk `orientation:landscape` dan `max-height:560px`: skrin penuh, panel soalan di kanan.
+- Menegak di telefon: skrin "Pusingkan telefon" untuk game sahaja (menu kekal menegak); boleh tekan "Main menegak".
+- iPhone tak boleh dipaksa pusing oleh web; pemain pusing sendiri. Belum diuji pada telefon sebenar.

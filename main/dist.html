@@ -820,9 +820,9 @@ for(const n of['down','move','up','cancel'])cv.addEventListener('pointer'+n,e=>{
 /* seret lawan ketuk */
 const touch=(tap,drag,end)=>{let s=null;return{onpointerdown(e){s={x:e.clientX,y:e.clientY,px:e.clientX,py:e.clientY,d:0};try{cv.setPointerCapture(e.pointerId)}catch(_){}},onpointermove(e){if(!s)return;const dx=e.clientX-s.px,dy=e.clientY-s.py;s.d=Math.max(s.d,Math.hypot(e.clientX-s.x,e.clientY-s.y));s.px=e.clientX;s.py=e.clientY;if(s.d>7&&drag)drag(dx,dy,e.clientX-s.x)},onpointerup(e){if(!s)return;const q=s;s=null;if(q.d<=7&&e.type!='pointercancel')tap&&tap(e);else end&&end(q.px-q.x)}}};
 /* bingkai: jarak kamera supaya jejari R muat dalam ruang antara pad atas dan bawah */
-const frame=(cam,R,top,bot,Rw=R)=>{const w=cv.clientWidth,h=cv.clientHeight,t=Math.tan(cam.fov*Math.PI/360),ah=Math.max(120,h-top-bot);cam.aspect=w/h;cam.setViewOffset(w,h,0,(bot-top)/2,w,h);cam.updateProjectionMatrix();return Math.max(R*h/ah,Rw*h/w)/t};
-const size=()=>{if(!cur||!rd)return;const p=cv.parentElement,w=p.clientWidth,h=p.clientHeight;if(!w)return;rd.setSize(w,h,false);cur.size&&cur.size(w,h)};
-const step=dt=>{if(W.jeda){if(W.jeda==1)return;W.jeda--}RL&&RL.tick(dt);EK.gaya.tick(dt);for(const t of tws.slice()){t.t+=dt;const k=Math.min(1,t.t/t.d);t.f(k);if(k>=1){tws.splice(tws.indexOf(t),1);t.r()}}for(let i=bits.length;i--;){const b=bits[i];b.t-=dt*1.1;b.v.y-=11*dt;b.o.position.addScaledVector(b.v,dt);b.o.scale.setScalar(Math.max(.01,b.t));if(b.t<=0){b.sc.remove(b.o);b.o.geometry.dispose();b.o.material.dispose();bits.splice(i,1)}}cur&&cur.tick(dt)};
+const frame=(cam,R,top,bot,Rw=R)=>{const w=cv.clientWidth,h=cv.clientHeight;/* panel di tepi (landscape): tiada ruang bawah yang perlu ditolak */if(cv.parentElement&&w<cv.parentElement.clientWidth*.8)bot=8;const t=Math.tan(cam.fov*Math.PI/360),ah=Math.max(120,h-top-bot);cam.aspect=w/h;cam.setViewOffset(w,h,0,(bot-top)/2,w,h);cam.updateProjectionMatrix();return Math.max(R*h/ah,Rw*h/w)/t};
+const size=()=>{if(!cur||!rd)return;const p=cv.parentElement;if(!p)return;const w=cv.clientWidth||p.clientWidth,h=cv.clientHeight||p.clientHeight;if(!w)return;rd.setSize(w,h,false);cur.size&&cur.size(w,h)};
+const step=dt=>{if(W.tutup)return;if(W.jeda){if(W.jeda==1)return;W.jeda--}RL&&RL.tick(dt);EK.gaya.tick(dt);for(const t of tws.slice()){t.t+=dt;const k=Math.min(1,t.t/t.d);t.f(k);if(k>=1){tws.splice(tws.indexOf(t),1);t.r()}}for(let i=bits.length;i--;){const b=bits[i];b.t-=dt*1.1;b.v.y-=11*dt;b.o.position.addScaledVector(b.v,dt);b.o.scale.setScalar(Math.max(.01,b.t));if(b.t<=0){b.sc.remove(b.o);b.o.geometry.dispose();b.o.material.dispose();bits.splice(i,1)}}cur&&cur.tick(dt)};
 /* kualiti automatik: buang kesan hiasan dulu, ketajaman kemudian, dan tak pernah bawah 1.25 supaya tak kabur. Masa memuat dan sangkut sekejap tak dikira */
 let qa=0,qn=0,ql=0,qs=0,qw=0,low=0;const TJ=[2,1.75,1.5,1.5,1.25],tajam=()=>Math.min(TJ[ql],devicePixelRatio||1);const dim=()=>low&&cur&&cur.sc.traverse(l=>{if(l.isLight)l.castShadow=false});const adapt=d=>{if(d>.4||W.fast||performance.now()<qw)return;qa+=Math.min(d,.12);if(++qn<45)return;const f=qa/qn;qa=qn=0;qs=f>.04?qs+1:0;if(qs<2||ql>=TJ.length-1)return;qs=0;ql++;rd.setPixelRatio(tajam());if(ql==1)EK.gaya.rendah();if(ql==3){low=1;dim()}size()};
 const loop=()=>{cancelAnimationFrame(raf);last=performance.now();qa=qn=qs=0;qw=last+2500;const f=n=>{if(!cur)return;raf=requestAnimationFrame(f);const raw=(n-last)/1000,dt=Math.min(.06,raw);last=n;adapt(raw);if(W.fast){for(let i=0;i<4;i++)step(.05);return}step(dt);cur&&rd.render(cur.sc,cur.cam)};raf=requestAnimationFrame(f)};
@@ -3978,6 +3978,55 @@ const papar=()=>{const a=ada();hm.classList.toggle('ikn',a);tk.innerHTML=(a?PETA
 tk.onclick=()=>{sfx.tap();S.ikon=ada()?0:1;save();EK.show('home')};
 let sx=null;pil.addEventListener('pointerdown',e=>{sx=e.clientX});addEventListener('pointerup',e=>{if(sx===null)return;const x=e.clientX-sx;sx=null;if(Math.abs(x)>60)darjah(dj()+(x<0?1:-1))});addEventListener('resize',saiz);
 EK.pilih={ada,papar,darjah};papar();
+}
+</script><script>
+/* Mod landscape untuk telefon: susun atur, pusing skrin, dan minta pusing bila menegak */
+{const W=EK.w3,$=EK.$,D=document;
+const css=D.createElement('style');css.textContent=`
+@media (orientation:landscape) and (max-height:560px){
+#app{max-width:none}
+.top{padding-top:max(8px,env(safe-area-inset-top));padding-left:max(12px,env(safe-area-inset-left));padding-right:max(12px,env(safe-area-inset-right))}
+.gm .at .top{pointer-events:none;padding-bottom:0}.gm .at .top>*{pointer-events:auto}.gm .at .top h2{visibility:hidden}
+.gm .at .bb,.gm .at .bb[style*="--av"]{margin:-52px auto 0!important;left:0;max-width:min(56%,460px);min-height:50px;font-size:17px;padding-top:4px;padding-bottom:4px}
+.gm .at .bb[style*="--av"]{padding-left:44px}.gm .at .bb[style*="--av"]::before{width:58px;height:58px;margin-top:-30px;left:-24px}
+.gm .at .bb big{font-size:26px}.gm .at .bb small{font-size:14px}
+.gm .phn:has(.qs){left:auto!important;right:max(8px,env(safe-area-inset-right))!important;width:44%;bottom:8px;max-height:calc(100% - 70px);overflow:auto;gap:8px!important;padding:10px 12px}
+.gm .phn .qs{font-size:18px;min-height:48px}.gm .phn .qs i{width:46px;height:46px}.gm .phn .qs small{font-size:14px}.gm .phn:has(.qs) button{min-height:42px!important;font-size:18px!important}
+.gm .pcg{left:auto;right:max(10px,env(safe-area-inset-right));width:min(46%,380px);bottom:10px}.gm .pcg button{height:70px}
+#joy{left:110px;bottom:22px}
+.md{padding:8px 16px}.md .mk,.md.kb .mk{max-width:600px;max-height:100%;overflow:auto;margin-top:0;padding:14px 24px 14px}.md .ma,.md.kb .ma{display:none}.md .mt{font-size:23px}.md .mt small{font-size:17px}
+#toast{top:64px}
+#ke:has(#kp:not(:empty))>canvas,#co>canvas{width:56%!important}
+#ke:has(#kp:not(:empty)) #ket,#cot{width:56%}
+#kp{position:absolute;right:0;bottom:0;width:44%;max-height:100%;overflow:auto;z-index:3}
+#co #cob{position:absolute;right:0;top:0;bottom:0;width:44%;overflow:auto;border-radius:28px 0 0 28px}
+#co #cog{right:44%}
+#co #cob button{font-size:16px;padding-left:4px;padding-right:4px}
+#ke .top h2,#co .top h2{font-size:20px}
+#sheet{max-height:96%;overflow:auto}#sheet h2{font-size:24px;margin:0}#sheet p{margin:4px 0}#sheet .gam{margin-top:8px}#sheet .gam img{height:92px;width:auto;max-width:100%;margin:0 auto;display:block}#sheet button{min-height:44px}
+#cot h2{visibility:hidden}#cot .chips{margin-top:-48px;margin-left:66px;margin-right:118px;overflow-x:auto}#pics button{width:44px;height:44px;min-width:44px;min-height:44px}
+.ukd{left:auto;right:0;width:min(62%,460px);padding-bottom:10px}.ujd{font-size:40px}
+.ukd i{aspect-ratio:auto;height:84px;background-size:contain;background-repeat:no-repeat;background-position:center}
+.pg{max-width:none}
+}
+#pusing{position:absolute;inset:0;z-index:40;display:none;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:28px;text-align:center;background:#3b1f6bf2;color:#fff}
+#pusing.on{display:flex}#pusing b{font-size:30px;line-height:1.15}#pusing p{margin:0;font-size:17px;max-width:300px}
+#pusing i{width:74px;height:128px;border:7px solid #fff;border-radius:18px;animation:psg 1.8s ease-in-out infinite}
+@keyframes psg{0%,25%{transform:rotate(0)}65%,100%{transform:rotate(-90deg)}}
+#pusing .go{min-width:220px}#pusing .tg{background:none;border:0;color:#fff;text-decoration:underline;font:700 16px 'Baloo 2',sans-serif;min-height:44px}
+`;D.head.append(css);
+/* kanvas berubah saiz (panel di tepi, telefon dipusing): bingkai semula */
+new ResizeObserver(()=>dispatchEvent(new Event('resize'))).observe(W.cv);
+/* menu boleh menegak; permainan diminta melintang */
+const MENU=['utama','home','ws','wt','cr','me'],telefon=matchMedia('(pointer:coarse) and (max-width:700px) and (orientation:portrait)');
+const el=D.createElement('div');el.id='pusing';el.setAttribute('role','dialog');el.innerHTML='<i></i><b>Pusingkan telefon</b><p>Permainan ini lebih seronok melintang. Kalau tak berpusing, buka kunci putaran skrin.</p><button class="go">Pusing sekarang</button><button class="tg">Main menegak</button>';$('app').append(el);
+let biar=false;
+const kunci=async()=>{try{await D.documentElement.requestFullscreen();await screen.orientation.lock('landscape')}catch(e){}};
+const semak=()=>{const on=D.querySelector('.scr.on'),p=!biar&&telefon.matches&&!!on&&!!EK.G[on.id]&&!MENU.includes(on.id);el.classList.toggle('on',p);W.tutup=p};
+el.querySelector('.go').onclick=kunci;el.querySelector('.tg').onclick=()=>{biar=true;semak()};
+const asal=EK.show;EK.show=id=>{asal(id);if(!MENU.includes(id)&&telefon.matches&&!biar)kunci();semak()};
+telefon.addEventListener('change',semak);
+new MutationObserver(semak).observe($('app'),{subtree:true,attributes:true,attributeFilter:['class'],childList:false});
 }
 </script>
 <script>EK.boot()</script>
