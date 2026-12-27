@@ -37,6 +37,10 @@ const css=D.createElement('style');css.textContent=`
 #wtb{position:absolute;right:0;top:0;bottom:0;width:54%;height:auto;border-radius:28px 0 0 28px}#wt>.top{width:46%}#wts{width:46%;flex:1;padding:8px 10px;justify-content:center}.wta{grid-auto-flow:column;align-items:center}.wta .go{min-height:48px;font-size:20px}
 #wtt{padding-right:10px}#wtt button{font-size:15px;padding:0 5px}
 .pg{max-width:none}
+/* tolok di sebelah butang, supaya watak tak terlindung */
+.kua{left:max(16px,env(safe-area-inset-left));right:calc(238px + env(safe-area-inset-right));bottom:44px}.aks.bs{left:auto;right:max(16px,env(safe-area-inset-right));bottom:18px;transform:none}.aks.bs:active{transform:translateY(6px)}
+/* tamat game: skor dan butang mesti nampak tanpa skrol */
+#sheet:has(.tigab){padding-top:8px;padding-bottom:10px}#sheet .tigab{position:absolute;right:16px;top:4px;height:44px;margin:0;gap:2px;transform:none}#sheet .tigab svg{width:36px!important;height:36px!important;margin:0!important}#sheet:has(.tigab) h2{padding-right:120px}#sheet .gain{margin:6px 0}#sheet .gain div{padding:5px 8px}#sheet .gain b{font-size:22px}#sheet .row{margin-top:8px}
 #pusing i{width:46px!important;height:80px!important;border-width:5px!important}#pusing{gap:9px!important;padding:12px!important}
 }
 .wpil{display:grid;grid-auto-flow:row;grid-template-rows:none;grid-auto-columns:auto;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;overflow:visible;margin:0;padding:6px 0 4px}.wpil button{padding:2px;border-radius:16px;gap:0;min-height:0}.wpil button>b{display:none}.wpil span,.wpil .reka i{width:100%!important;height:auto!important;aspect-ratio:1;border-radius:13px}.wpil img{transform:scale(1.62) translateY(12%)}.wpil .reka svg{width:60%;height:60%}.wpil [aria-pressed=true]{box-shadow:0 0 0 2px #fff,0 0 0 5px var(--grape)}#sheet{scrollbar-width:none}#sheet::-webkit-scrollbar{display:none}
@@ -52,7 +56,7 @@ const css=D.createElement('style');css.textContent=`
 new ResizeObserver(()=>dispatchEvent(new Event('resize'))).observe(W.cv);
 /* arah skrin ikut game. LEBAR: dunia luas yang guna joystick, main melintang.
    BEBAS: mewarna, elok dua-dua arah. Yang lain main menegak: menu, pilih game, pilih watak dan permainan meja (papan, jam, piza...) */
-const LEBAR=['ex','zo','mc','km','sz','gn','hn','lk','jg','su','mj','tt','ji','jd','bt','ml','jh','tm','tj','oa'],BEBAS=['co'];
+const LEBAR=['ex','zo','mc','km','sz','gn','hn','lk','jg','su','mj','tt','ji','jd','bt','ml','jh','tm','tj','oa','bm'],BEBAS=['co'];
 const arah=id=>!id||BEBAS.includes(id)?'':LEBAR.includes(id)?'landscape':'portrait';
 const tegak=matchMedia('(pointer:coarse) and (max-width:700px) and (orientation:portrait)'),lintang=matchMedia('(pointer:coarse) and (max-height:560px) and (orientation:landscape)');
 const el=D.createElement('div');el.id='pusing';el.setAttribute('role','dialog');el.innerHTML='<i></i><b></b><p>Kalau skrin tak berpusing, buka kunci putaran telefon.</p><button class="go">Pusing sekarang</button><button class="tg"></button>';$('app').append(el);
@@ -63,9 +67,15 @@ const app=()=>matchMedia('(display-mode:fullscreen),(display-mode:standalone)').
 D.addEventListener('click',e=>{if(!matchMedia('(pointer:coarse)').matches||penuh()||kini=='ws'||e.target.closest('input,[data-k=ws],#wsp'))return;const r=D.documentElement.requestFullscreen;if(r)Promise.resolve(r.call(D.documentElement,{navigationUI:'hide'})).then(()=>{const a=arah(kini);if(a&&!biar[a])kunci(a)}).catch(()=>{})},true);
 /* arah yang diperlukan tapi telefon belum ikut */
 const salah=id=>{const a=arah(id);return a=='landscape'&&tegak.matches||a=='portrait'&&lintang.matches?a:''};
-const semak=()=>{const on=D.querySelector('.scr.on'),a=on?salah(on.id):'',p=!!a&&!biar[a];if(p){const l=a=='landscape';el.classList.toggle('tgk',!l);el.querySelector('b').textContent=l?'Pusingkan telefon':'Tegakkan telefon';el.querySelector('.tg').textContent=l?'Main menegak':['utama','home','ws','wt','cr','me'].includes(on.id)?'Terus melintang':'Main melintang'}el.classList.toggle('on',p);W.tutup=p};
-el.querySelector('.go').onclick=()=>kunci(arah(kini));el.querySelector('.tg').onclick=()=>{biar[arah(kini)]=1;semak()};
-const asal=EK.show;EK.show=id=>{kini=id;asal(id);const a=arah(id);if(!a)lepas();else if(salah(id)?!biar[a]:penuh()&&!biar[a])kunci(a);semak()};
+const MENU=['utama','home','ws','wt','cr','me'];
+/* sebarang tukar skrin, termasuk butang Balik dan Menu, dikesan di sini */
+const ikut=id=>{kini=id;const a=arah(id);if(!a)lepas();else if(salah(id)?!biar[a]:penuh()&&!biar[a])kunci(a)};
+/* menu tak pernah dihalang: susunannya elok dua-dua arah, jadi budak sentiasa boleh keluar dari game */
+const semak=()=>{const on=D.querySelector('.scr.on');if(on&&on.id!=kini)ikut(on.id);const a=on&&!MENU.includes(on.id)?salah(on.id):'',p=!!a&&!biar[a];if(p){const l=a=='landscape';el.classList.toggle('tgk',!l);el.querySelector('b').textContent=l?'Pusingkan telefon':'Tegakkan telefon';el.querySelector('.tg').textContent=l?'Main menegak':'Main melintang'}el.classList.toggle('on',p);W.tutup=p};
+/* kalau telefon enggan berpusing sendiri, teruskan juga: butang mesti sentiasa ada kesan */
+el.querySelector('.go').onclick=async()=>{const a=arah(kini),k=kini;await Promise.race([kunci(a),new Promise(r=>setTimeout(r,900))]);setTimeout(()=>{if(kini==k&&salah(k)){biar[a]=1;EK.toast('Pusingkan telefon dengan tangan');semak()}},450)};
+el.querySelector('.tg').onclick=()=>{biar[arah(kini)]=1;semak()};
+const asal=EK.show;EK.show=id=>{asal(id);semak()};
 /* peta pulau bentuknya tinggi: bila melintang, guna paparan ikon */
 const rata=matchMedia('(orientation:landscape) and (max-height:560px)');
 /* selepas dipusing: lepaskan jari dan joystick lama, kemudian semak arah dan saiz sekali lagi bila skrin dah tenang */
