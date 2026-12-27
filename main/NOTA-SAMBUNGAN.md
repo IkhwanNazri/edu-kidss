@@ -115,3 +115,6 @@ Tambahan: g_ut.mjs (main page), g_cr.mjs 0|1|2 (cerita), g_lg.mjs (lagu), g_bo.m
 - `build.py` hasilkan dua fail: `dist.html` (penuh, untuk artifact) dan `laman.html` (Netlify; fail suara dimuat selepas skrin pertama). Commit kedua-duanya.
 - `potret.js`: gambar 16 watak sedia untuk pemilih. Jana semula kalau rupa watak berubah.
 - `W.batal()` dan `lepasJoy()` dipanggil bila telefon dipusing, supaya jari lama tak tersangkut.
+
+## Dance Brazil (watak.js)
+- `POSE.brazil` + `BZ` (sudut tangan, susunan langkah). `lutut()` membengkokkan verteks kaki di pinggul, lutut dan buku lali; hanya jalan bila pose ada `dl`, dan kaki pulih bila tukar pose. Baju labuh guna gerak kaki yang dikecilkan.
