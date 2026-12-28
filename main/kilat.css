@@ -1,0 +1,69 @@
+/* ==== butang berkilat ====
+   Gaya .butang-kilat Sistem Laporan Pegawai Bertugas: gradien 145deg tiga warna, cahaya di atas,
+   bayang dalam di bawah, bayang luar lembut ikut warna, mengecil bila ditekan.
+   Warna: --q1 terang, --q2 utama, --q3 gelap, --qb bayang luar. Dimuat selepas semua gaya lain. */
+:root{--kd:inset 0 -4px 10px #0000002e,inset 0 2px 5px #ffffff80}
+.ic,.coin,.who,.wk,#wtx,.mb .ms,.pcg button,.crl button,.gam button,#dj button,.ukd button,#cob .bar button:not(.go){--q1:#9f7aea;--q2:#7c3aed;--q3:#5b21b6;--qb:#5b21b6cc}
+.ic[data-back],.ic.rmh,#wtx,.thp .br,.crl button:nth-child(3),.chips [aria-pressed=true]{--q1:#fdba74;--q2:#f97316;--q3:#c2410c;--qb:#c2410ccc}
+.go,#wsp,#home .ar,.dpil [aria-pressed=true],#wd [aria-pressed=true],.mod2 [aria-pressed=true],.wo button[aria-pressed=true]{--q1:#fff0a8;--q2:#ffc93a;--q3:#f59e0b;--qb:#c27803b3}
+.opts button,.thp button,.smb,.phn button{--q1:#7dd3fc;--q2:#2b8ff0;--q3:#1d4ed8;--qb:#1d4ed8b3}
+.who,.gam button:nth-child(2),.opts button:nth-child(4n+2){--q1:#f9a8d4;--q2:#ec4899;--q3:#be185d;--qb:#be185db3}
+.gam button:nth-child(3),.opts button:nth-child(4n+3),.crl button:nth-child(2),.pcg button.t,#fl .bar .y{--q1:#5fe597;--q2:#1fae55;--q3:#15803d;--qb:#15803db3}
+.pcg button.u,#fl .bar .n{--q1:#fb7185;--q2:#e11d48;--q3:#be123c;--qb:#be123ccc}
+.opts button:nth-child(4n){--q1:#b79af5;--q2:#7c3aed;--q3:#5b21b6;--qb:#5b21b6b3}
+#sheet .alt,.mb .alt,#wn{--q1:#c4b0fb;--q2:#9068f0;--q3:#6d3fd6;--qb:#5b21b699}
+.ic.tkr{--q1:#5eead4;--q2:#14a899;--q3:#0f766e;--qb:#0f766eb3}
+.opts button.ok:nth-child(n){--q1:#5fe597;--q2:#1fae55;--q3:#15803d;--qb:#15803db3}
+.opts button.no:nth-child(n),.thp .kc{--q1:#ddd3ec;--q2:#b9aecb;--q3:#9487ad;--qb:#6a5a9680}
+
+:where(.go,.ic,.coin,.who,.wk,.opts button,.gam button,.thp button,.crl button,.phn button,.pcg button,.alt,.ms,.chips button,.dpil button,.mod2 button,.wo button,.ukd button,#dj button,#pal button,.bar button){position:relative}
+.go,.ic,.coin,.who,.wk,#wtx,#wsp,#wn,.smb,#home .ar,.opts button,.opts button:nth-child(n),.gam button:nth-child(n),.thp button,.crl button:nth-child(n),.pcg button,.pcg button.u,.pcg button.t,#sheet .alt,.mb .alt,.mb .ms,#cob .bar button:not(.go),#fl .bar button,.chips [aria-pressed=true],.dpil [aria-pressed=true],#wd [aria-pressed=true],.mod2 [aria-pressed=true],.wo button[aria-pressed=true]{isolation:isolate;background:linear-gradient(145deg,var(--q1),var(--q2) 46%,var(--q3))!important;box-shadow:var(--kd),0 10px 18px -8px var(--qb)!important}
+/* warna datang daripada permainan: kilat dilapis atas warna asal */
+.phn button,#sg button,#dj button,.ukd button{isolation:isolate;box-shadow:var(--kd),0 10px 18px -8px #3b1f6bb3}
+.phn button{background:linear-gradient(145deg,#ffffff70,#fff0 46%,#00000038),var(--k,#2b8ff0)}
+#sg button{background:linear-gradient(145deg,#ffffff70,#fff0 46%,#00000038),var(--w)}
+#dj button,.ukd button{background:linear-gradient(145deg,#ffffff59,#fff0 46%,#0000002e),linear-gradient(var(--a),var(--b))}
+/* butang putih berkilat */
+.chips button:not([aria-pressed=true]),.dpil button:not([aria-pressed=true]),#wd button:not([aria-pressed=true]),.mod2 button:not([aria-pressed=true]),.wo button:not([aria-pressed=true]){isolation:isolate;color:#3a2a6b;background:linear-gradient(#fff,#efe8fb)!important;box-shadow:inset 0 -3px 8px #5b21b61f,inset 0 1px 0 #fff,0 0 0 1px #5b21b624,0 8px 14px -8px #3c2382b3}
+#pal button{isolation:isolate;box-shadow:var(--kd),0 8px 14px -8px #3b1f6bcc}
+/* cahaya di bahagian atas */
+.go::before,.ic::before,.coin::before,.who::before,.wk::before,#wtx::before,#wsp::before,#wn::before,.smb::before,#home .ar::before,.opts button::before,.gam button::before,.thp button::before,.crl button::before,.pcg button::before,.phn button::before,#sheet .alt::before,.mb .alt::before,.mb .ms::before,.bar button::before,#sg button::before,#dj button::before,.ukd button::before,#pal button::before,.chips [aria-pressed=true]::before,.dpil [aria-pressed=true]::before,.mod2 [aria-pressed=true]::before{content:"";position:absolute;z-index:-1;left:7%;right:7%;top:2px;height:42%;border-radius:99px;background:linear-gradient(#ffffff8c,#fff0);pointer-events:none}
+.thp button::before,.crl button::before,.ukd button::before,.gam button::before{height:26px;left:4%;right:4%}
+.ic::before,.mb .ms::before,#home .ar::before,#wtx::before,#pal button::before{left:16%;right:16%}
+/* bentuk: pil untuk satu baris, bulat untuk ikon */
+.go,.wk,#wsp,#wn,#sheet .alt,.mb .alt,.bar button,.chips button,.dpil button,.mod2 button,.wo button,#sg button,.coin,.who{border-radius:99px!important}
+.ic,.ic[data-back],.ic[data-snd],.ic.rmh,.ic.tkr,#wtx,.mb .ms,#home .ar{border-radius:50%!important}
+.opts button,.phn button{border-radius:30px}
+.go,.ic,.coin,.who,.wk,#wtx,#wsp,#wn,#home .ar,.opts button,.gam button,.thp button,.crl button,.phn button,#sheet .alt,.mb .alt,.chips button,.bar button,#sg button,#dj button{border-width:3px!important}
+.smb,.ukd button,.pcg button{border-width:4px}
+/* tulisan: garis luar lebih halus supaya kilat nampak, masih jelas dibaca */
+.opts button:nth-child(n),.gam button:nth-child(n),#sheet .alt,.mb .alt,#cob .bar button:not(.go),#fl .bar .y,#fl .bar .n,.ukd b,#sg button{-webkit-text-stroke-width:3px}
+#dj button{-webkit-text-stroke-width:4px}
+.thp button,.crl button,.smb,.phn button,.pcg button,.wk,#wn,.coin,.who{text-shadow:0 1px 3px #0000006b}.phn .qs,.thp .kc,.thp i{text-shadow:none}
+/* tekan */
+.go,.ic,.wk,#wtx,#wsp,#wn,.smb,.opts button,.gam button,.thp button,.crl button,.phn button,.pcg button,.alt,.ms,.bar button,.chips button,.dpil button,.mod2 button{transition:transform .15s ease-out,filter .2s}
+.go:active,.ic:active,.wk:active,#wtx:active,#wsp:active,#wn:active,.smb:active,.opts button:active,.gam button:active,.thp button:active,.crl button:active,.phn button:active,.pcg button.dn,#sheet .alt:active,.mb .alt:active,.mb .ms:active,.bar button:active,.chips button:active,.dpil button:active,.mod2 button:active{transform:scale(.95);filter:brightness(1.07)}
+#sg button:active,#home .ar:active{filter:brightness(1.12)}
+.ukd button:active,.ukd .tk{transform:scale(.95)}
+/* panel dan jubin ikut bayang lembut yang sama */
+.pg img{border-width:3px;box-shadow:0 10px 16px -7px var(--w),0 3px 6px #3b1f6b33}
+#sheet{box-shadow:0 26px 50px -10px #1c0a4acc}
+.mk{box-shadow:0 0 0 6px var(--bc),0 26px 46px -6px #1c0a4acc}
+.bb{box-shadow:0 0 0 4px var(--bc),0 14px 22px -6px #3b1f6ba6}
+.phn:has(.qs){box-shadow:0 0 0 5px var(--bc),0 20px 34px -6px #1c0a4ab3}
+/* pembetulan muat */
+.mod2 button{font-size:15.5px;padding:0 4px;white-space:nowrap}
+#cob .bar .go{font-size:19px;padding:0 10px}
+/* rekod saya dan reka watak */
+.hero button,.wtf button,#wtt [aria-selected=true]{position:relative;isolation:isolate;border-radius:99px;box-shadow:var(--kd),0 10px 18px -8px #1c0a4a99}
+.hero .hb button{color:#3a2a6b;background:linear-gradient(#fff,#efe8fb)}.hero .hb #er2{color:#6b2f00;background:linear-gradient(145deg,#fff0a8,#ffc93a 46%,#f59e0b)!important}
+.wtf button,#wtt [aria-selected=true]{background:linear-gradient(145deg,#fdba74,#f97316 46%,#c2410c);text-shadow:0 1px 3px #0000006b}
+.wtf button::before,#wtt [aria-selected=true]::before,.hero .hb #er2::before{content:"";position:absolute;z-index:-1;left:7%;right:7%;top:2px;height:42%;border-radius:99px;background:linear-gradient(#ffffff8c,#fff0);pointer-events:none}
+.tri div,.gain div{box-shadow:var(--kd),0 10px 18px -8px #1c0a4a80}
+#fs{color:#fff}#fl .bar .y,#fl .bar .n{white-space:nowrap;padding:0 8px}#fl .bar .n,#fl .bar .y{font-size:18px}
+#cob .bar button:not(.go){padding:0 13px}
+/* butang tindakan dalam dunia 3D: Guna, Ambil, Siram */
+.aks{isolation:isolate;border-width:4px;background:linear-gradient(145deg,#fdba74,#fb5f3c 46%,#c81e4a);box-shadow:var(--kd),0 12px 20px -8px #b81f3ccc;text-shadow:0 1px 3px #0000006b}
+.aks::before{content:"";position:absolute;z-index:-1;left:9%;right:9%;top:2px;height:42%;border-radius:99px;background:linear-gradient(#ffffff8c,#fff0);pointer-events:none}
+#sheet .row .go,#sheet .row .alt{padding:0 8px;font-size:19px;line-height:1.05}
+.opts button:nth-child(n){padding:6px 4px;font-size:20px}

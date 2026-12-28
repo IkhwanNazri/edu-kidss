@@ -3,7 +3,7 @@
 App game pendidikan KSSR (Darjah 1-6) untuk phone. three.js r160, JavaScript biasa, satu fail HTML.
 
 - Artifact: https://claude.ai/artifact/V4UawSd3x3unhssZRWvdKm (slug e33c1d1e-3022-4f02-ba6e-de3d432fd468)
-- Versi masa nota ditulis: 1798426092-d56f. Semak versi terkini dengan get_artifact sebelum kemas kini.
+- Versi masa nota ditulis: 1798463037-5ead. Semak versi terkini dengan get_artifact sebelum kemas kini.
 - 69 game, 19 pulau, 29 topik worksheet. Kod dalam branch claude/project-thread-gmzjv3 (dah gabung harimau-baru) sama dengan app hidup: bina dengan `python3 build.py`, terus terbitkan dist.html.
 - Kod: repo IkhwanNazri/edu-kidss, folder main/. Tolak ke repo lepas setiap kemas kini besar.
 
@@ -144,3 +144,7 @@ Tambahan: g_ut.mjs (main page), g_cr.mjs 0|1|2 (cerita), g_lg.mjs (lagu), g_bo.m
 - `nn` Nilai Murni (Darjah 1): lintas jalan, buku cikgu, barang tercicir, kongsi bekal. Jangan guna id `nm` untuk game, sudah dipakai elemen DOM.
 - Belum ada suara sendiri, guna klip umum. Belum diuji pada phone sebenar.
 - Uji: `HT=dist.html TH=n node g_d.mjs <id> 780x360 105 9`.
+
+## Butang berkilat dan ikon khas
+- `kilat.css`: gaya semua butang, ikut `.butang-kilat` dalam repo laporan-pegawai-bertugas (`resources/css/app.css`). build.py dan demo.py masukkan di tempat `/*KILAT*/`, selepas gaya lain. Warna guna `--q1 --q2 --q3 --qb`. Butang baru: guna kelas sedia ada (`go`, `alt`, `ic`, `opts`), kilat masuk sendiri.
+- `ikon-gambar/<id>.webp`: gambar ikon daripada ikhwan (kr, bs, po). ikon.py guna gambar ini ganti foto model. Buang bingkai putih dan latar hitam sebelum simpan.

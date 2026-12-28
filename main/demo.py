@@ -3,7 +3,7 @@
 import json, os, re, shutil, subprocess, sys
 
 D = json.load(open('demo.json'))
-html = open('index.html').read().replace('/*FONT*/', open('font.css').read())
+html = open('index.html').read().replace('/*FONT*/', open('font.css').read()).replace('/*KILAT*/', open('kilat.css').read())
 nama = re.findall(r'<script src="(\w+\.js)"></script>', html)
 nama = list(dict.fromkeys(nama))
 kod = {n: open(n).read() for n in nama}
