@@ -3,8 +3,7 @@
 {
 const {shuf}=EK,W=EK.w3,PI=Math.PI;
 const TH=[['Rumah Terbakar','Guna hos, padam semua api'],['Kucing Tersangkut','Panjat tangga, selamatkan 3 kucing'],['Tangga Tinggi','Kira meter, bawa orang turun'],['Ular Masuk Rumah','Tangkap 3 ular dengan selamat'],['Kebakaran Pasar','Api besar! Selamatkan semua orang']];
-/* cantum mesh warna rata jadi satu lukisan */
-const satu=g=>{const T=W.T;g.updateMatrixWorld(true);const iv=g.matrixWorld.clone().invert(),P=[],N=[],C=[],bg=[];g.traverse(m=>{if(m.isMesh&&!m.isInstancedMesh&&m.material.color&&!m.material.map&&!m.material.isMeshBasicMaterial&&!m.material.transparent&&m.visible)bg.push(m)});for(const m of bg){const q=(m.geometry.index?m.geometry.toNonIndexed():m.geometry.clone()).applyMatrix4(iv.clone().multiply(m.matrixWorld)),k=m.material.color;P.push(q.attributes.position.array);N.push(q.attributes.normal.array);const n=q.attributes.position.count,a=new Float32Array(n*3);for(let i=0;i<n;i++)a.set([k.r,k.g,k.b],i*3);C.push(a);m.removeFromParent()}const jn=L=>{const o=new Float32Array(L.reduce((a,l)=>a+l.length,0));let i=0;for(const l of L){o.set(l,i);i+=l.length}return new T.BufferAttribute(o,3)};const q=new T.BufferGeometry();q.setAttribute('position',jn(P));q.setAttribute('normal',jn(N));q.setAttribute('color',jn(C));const m=new T.Mesh(q,EK.S3().K.C('bmV',()=>EK.S3().K.phy({color:'#fff',vertexColors:true,roughness:.36,clearcoat:.6})));m.castShadow=m.receiveShadow=true;g.add(m);return g};
+const satu=g=>EK.satu(g);
 /* trak bomba menghadap +x, panjang 7 */
 const trak=()=>{const{T,A,b,c,s,V}=EK.S3(),g=new T.Group(),q=new T.Group(),M='#e3262f',P='#f6f7fb';
 b(6.8,.42,2.1,'#3a3f4a',q,0,.72,0,.08);b(1.9,1.75,2.16,M,q,2.42,1.72,0,.24);b(4.6,1.5,2.16,M,q,-1.05,1.62,0,.12);b(6.7,.2,2.22,P,q,0,1.12,0,.05);b(6.7,.09,2.24,'#ffd21f',q,0,1.3,0,.03);

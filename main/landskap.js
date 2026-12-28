@@ -56,7 +56,7 @@ const css=D.createElement('style');css.textContent=`
 new ResizeObserver(()=>dispatchEvent(new Event('resize'))).observe(W.cv);
 /* arah skrin ikut game. LEBAR: dunia luas yang guna joystick, main melintang.
    BEBAS: mewarna, elok dua-dua arah. Yang lain main menegak: menu, pilih game, pilih watak dan permainan meja (papan, jam, piza...) */
-const LEBAR=['ex','zo','mc','km','sz','gn','hn','lk','jg','su','mj','tt','ji','jd','bt','ml','jh','tm','tj','oa','bm'],BEBAS=['co'];
+const LEBAR=['ex','zo','mc','km','sz','gn','hn','lk','jg','su','mj','tt','ji','jd','bt','ml','jh','tm','tj','oa','bm','gg','kd','nj','nn'],BEBAS=['co'];
 const arah=id=>!id||BEBAS.includes(id)?'':LEBAR.includes(id)?'landscape':'portrait';
 const tegak=matchMedia('(pointer:coarse) and (max-width:700px) and (orientation:portrait)'),lintang=matchMedia('(pointer:coarse) and (max-height:560px) and (orientation:landscape)');
 const el=D.createElement('div');el.id='pusing';el.setAttribute('role','dialog');el.innerHTML='<i></i><b></b><p>Kalau skrin tak berpusing, buka kunci putaran telefon.</p><button class="go">Pusing sekarang</button><button class="tg"></button>';$('app').append(el);
