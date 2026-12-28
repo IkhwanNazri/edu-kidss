@@ -3,7 +3,7 @@
 App game pendidikan KSSR (Darjah 1-6) untuk phone. three.js r160, JavaScript biasa, satu fail HTML.
 
 - Artifact: https://claude.ai/artifact/V4UawSd3x3unhssZRWvdKm (slug e33c1d1e-3022-4f02-ba6e-de3d432fd468)
-- Versi masa nota ditulis: 1798463037-5ead. Semak versi terkini dengan get_artifact sebelum kemas kini.
+- Versi masa nota ditulis: 1798472695-5285. Semak versi terkini dengan get_artifact sebelum kemas kini.
 - 69 game, 19 pulau, 29 topik worksheet. Kod dalam branch claude/project-thread-gmzjv3 (dah gabung harimau-baru) sama dengan app hidup: bina dengan `python3 build.py`, terus terbitkan dist.html.
 - Kod: repo IkhwanNazri/edu-kidss, folder main/. Tolak ke repo lepas setiap kemas kini besar.
 
@@ -148,3 +148,15 @@ Tambahan: g_ut.mjs (main page), g_cr.mjs 0|1|2 (cerita), g_lg.mjs (lagu), g_bo.m
 ## Butang berkilat dan ikon khas
 - `kilat.css`: gaya semua butang, ikut `.butang-kilat` dalam repo laporan-pegawai-bertugas (`resources/css/app.css`). build.py dan demo.py masukkan di tempat `/*KILAT*/`, selepas gaya lain. Warna guna `--q1 --q2 --q3 --qb`. Butang baru: guna kelas sedia ada (`go`, `alt`, `ic`, `opts`), kilat masuk sendiri.
 - `ikon-gambar/<id>.webp`: gambar ikon daripada ikhwan (kr, bs, po). ikon.py guna gambar ini ganti foto model. Buang bingkai putih dan latar hitam sebelum simpan.
+
+## Prestasi telefon (28 Dis, aduan lag di iPhone)
+Diukur dengan emulasi telefon sahaja, belum pada iPhone sebenar. Ukur semula: `MB=1 HT=dist.html node g_ukur.mjs <id game>`.
+- `w3.js`: `HP` (pointer:coarse) = mod telefon. Bahan ringan (`G.ringan` dalam gaya.js), bayang dilukis selang satu bingkai.
+- Mutu automatik `TJ=[2,2,1.75,1.5,1.25]`: langkah pertama buang kesan sahaja, ketajaman kekal. Jangan turun bawah 1.25. Tahap disimpan dalam localStorage `edukids-mutu` dan dicuba setahap lebih baik pada bukaan seterusnya.
+- Memori GPU dibuang kecuali 3 tempat terakhir. Adegan lama dimuat semula sendiri bila dibuka. Audio dinyahkod disimpan 4 fail terakhir sahaja.
+- Pulau darjah pada peta dibina bila perlu (`EK.home.semua()` bina semua, untuk penjana ikon).
+- Kad main page ialah gambar siap (`kad.js`). Model kad berubah = jalankan `g_kad.mjs`.
+- dt bingkai pertama pernah negatif dan membuat watak terbang pada peranti perlahan; kekalkan `Math.max(0, …)`.
+
+## Ikon gambar Darjah 1
+Gambar asal dalam `ikon-gambar/<id>.webp`, kemudian `ikon.py` jana `ikon.js` (senarai `EK.IKONG` = ikon yang sudah ada bingkai sendiri). Cari Barang (cb) belum ada gambar.

@@ -18,7 +18,11 @@ reflectedLight.indirectDiffuse*=mix(.66,1.05,smoothstep(-1.,.35,gY));
 reflectedLight.directDiffuse+=(diffuseColor.rgb*vec3(1.1,.82,.68)*.5+vec3(.05,.06,.075))*gF*gT*smoothstep(-.6,.7,gY);}
 #endif`;
 /* tepi bayang lebih lembut */
-const sm=T.ShaderChunk.shadowmap_pars_fragment,i=sm.indexOf('defined( SHADOWMAP_TYPE_PCF_SOFT )');if(i>0)T.ShaderChunk.shadowmap_pars_fragment=sm.slice(0,i)+sm.slice(i).replace('vec2 texelSize = vec2( 1.0 ) / shadowMapSize;','vec2 texelSize = vec2( 1.35 ) / shadowMapSize;')};
+const sm=T.ShaderChunk.shadowmap_pars_fragment,i=sm.indexOf('defined( SHADOWMAP_TYPE_PCF_SOFT )');if(i>0)T.ShaderChunk.shadowmap_pars_fragment=sm.slice(0,i)+sm.slice(i).replace('vec2 texelSize = vec2( 1.0 ) / shadowMapSize;','vec2 texelSize = vec2( 1.35 ) / shadowMapSize;')
+/* empat sudut dulu: kalau semua terang atau semua gelap, tak perlu 16 bacaan. Tepi bayang kekal lembut */
+.replace('shadow = (',`float k4=(texture2DCompare(shadowMap,uv+vec2(-dx,-dy),shadowCoord.z)+texture2DCompare(shadowMap,uv+vec2(2.*dx,-dy),shadowCoord.z)+texture2DCompare(shadowMap,uv+vec2(-dx,2.*dy),shadowCoord.z)+texture2DCompare(shadowMap,uv+vec2(2.*dx,2.*dy),shadowCoord.z))*.25;if(k4==0.||k4==1.)shadow=k4;else shadow = (`)};
+/* telefon: clearcoat dan sheen ialah dua lapis cahaya tambahan pada setiap piksel. Bahan biasa yang lebih licin nampak hampir sama */
+G.ringan=T=>{const B=T.MeshStandardMaterial;T.MeshPhysicalMaterial=class extends B{constructor(o={}){const{clearcoat:c=0,clearcoatRoughness,clearcoatMap,clearcoatNormalMap,sheen,sheenColor,sheenRoughness,transmission,thickness,ior,reflectivity,specularIntensity,specularColor,iridescence,...r}=o;super(r);if(c>.2){this.roughness=Math.min(this.roughness,this.roughness*(1-.5*c)+.05)}}}};
 G.tick=dt=>{U.t.value=(U.t.value+dt)%2000};
 /* phone perlahan: buang kesan tambahan */
 const daftar=o=>{o.userData.gy=1;if(G.low)o.visible=false;kesan.push(new WeakRef(o));return o};

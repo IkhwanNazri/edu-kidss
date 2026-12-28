@@ -11,6 +11,6 @@ for k,v in d.items():
 # gambar khas daripada ikhwan (ikon-gambar/<id>.webp) menggantikan foto model
 import glob,os
 for g in glob.glob('ikon-gambar/*.webp'):
-    f=io.BytesIO();Image.open(g).convert('RGB').resize((256,256),Image.LANCZOS).save(f,'webp',quality=82,method=6);o[os.path.basename(g)[:-5]]=base64.b64encode(f.getvalue()).decode()
-open('ikon.js','w').write('/* gambar kecil setiap permainan; jana semula dengan g_ikon.mjs dan ikon.py */\nEK.IKON='+json.dumps(o,separators=(',',':'))+';\n')
+    f=io.BytesIO();Image.open(g).convert('RGBA').resize((256,256),Image.LANCZOS).save(f,'webp',quality=82,method=6);o[os.path.basename(g)[:-5]]=base64.b64encode(f.getvalue()).decode()
+open('ikon.js','w').write('/* gambar kecil setiap permainan; jana semula dengan g_ikon.mjs dan ikon.py */\nEK.IKON='+json.dumps(o,separators=(',',':'))+';\n/* ikon bergambar: ada bingkai sendiri dan penjuru telus */\nEK.IKONG='+json.dumps([os.path.basename(g)[:-5] for g in sorted(glob.glob('ikon-gambar/*.webp'))])+';\n')
 print(len(o),sum(map(len,o.values()))//1024,'KB')

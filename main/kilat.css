@@ -67,3 +67,4 @@
 .aks::before{content:"";position:absolute;z-index:-1;left:9%;right:9%;top:2px;height:42%;border-radius:99px;background:linear-gradient(#ffffff8c,#fff0);pointer-events:none}
 #sheet .row .go,#sheet .row .alt{padding:0 8px;font-size:19px;line-height:1.05}
 .opts button:nth-child(n){padding:6px 4px;font-size:20px}
+.pg .gb img{border:0;border-radius:27%;box-shadow:0 9px 14px -6px #3b1f6b8c}
