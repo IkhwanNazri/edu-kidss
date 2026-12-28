@@ -3,8 +3,8 @@
 App game pendidikan KSSR (Darjah 1-6) untuk phone. three.js r160, JavaScript biasa, satu fail HTML.
 
 - Artifact: https://claude.ai/artifact/V4UawSd3x3unhssZRWvdKm (slug e33c1d1e-3022-4f02-ba6e-de3d432fd468)
-- Versi masa nota ditulis: 1798247716-3296. Semak versi terkini dengan get_artifact sebelum kemas kini.
-- 64 game, 19 pulau, 29 topik worksheet. Kod dalam branch claude/project-thread-gmzjv3 (dah gabung harimau-baru) sama dengan app hidup: bina dengan `python3 build.py`, terus terbitkan dist.html.
+- Versi masa nota ditulis: 1798472695-5285. Semak versi terkini dengan get_artifact sebelum kemas kini.
+- 69 game, 19 pulau, 29 topik worksheet. Kod dalam branch claude/project-thread-gmzjv3 (dah gabung harimau-baru) sama dengan app hidup: bina dengan `python3 build.py`, terus terbitkan dist.html.
 - Kod: repo IkhwanNazri/edu-kidss, folder main/. Tolak ke repo lepas setiap kemas kini besar.
 
 ## Cara bina
@@ -21,7 +21,7 @@ App game pendidikan KSSR (Darjah 1-6) untuk phone. three.js r160, JavaScript bia
 - cerita.js (cr): buku pop-up 3D. Tambah cerita dengan satu isi dalam CR; h ialah muka surat. Tiada suara pencerita lagi
 - lagu.js: lagu peti muzik WebAudio (melodi domain awam sahaja; jangan guna Bintang Kecil versi Indonesia, ada hak cipta). Ada 7 lagu dalam LG, dimainkan satu demi satu secara rawak: setiap lagu 4 pusingan (UL), kemudian tukar. Tukar darjah atau skrin TIDAK tukar lagu (kehendak Ikhwan). Lagu hanya di main page dan peta
 - pilih.js: paparan ikon di skrin pilih game (S.ikon, butang Peta/Ikon). Semua game satu darjah muat satu skrin; peta 3D tak dimuat dalam paparan ini. Uji: g_pilih.mjs <lebar> <tinggi>
-- ikon.js: gambar kecil 64 game. Bila tambah game atau tukar model hias.js, jalankan g_ikon.mjs (hasil ikon.json) kemudian `python3 ikon.py ikon.json` dan build.py
+- ikon.js: gambar kecil 69 game. Bila tambah game atau tukar model hias.js, jalankan g_ikon.mjs (hasil ikon.json) kemudian `python3 ikon.py ikon.json` dan build.py
 - mercu.js: 11 mercu tanda ikut gambar Ikhwan (N B A D S Q F P K J T), ganti BN dalam bandar.js lewat EK.bandar.buat(k, ringan). Tambah mercu: satu fungsi dalam M; mesh dicantum ikut bahan. R W M C L masih model lama. Semak rupa: g_mercu.mjs
 - suara5.js: b_<huruf> "telah dibina", b_rmh, b_htl (board.js); o_a0-2 budak mengadu, o_mk dan o_pg pesanan orang dewasa (asing.js)
 - padu.js: watak tak tembus objek dalam semua game dunia. Imbas g.grp sendiri; benda yang patut boleh dilalui letak `userData`/sifat `tembus=1`, saiz sendiri `padu=jejari` atau senarai {x,z,r}, tutup terus `dunia:{padu:0}`
@@ -59,7 +59,7 @@ Id mesti dua huruf dan tak sama dengan mana-mana id DOM.
 Playwright: g_d.mjs (orang ketiga), g_m.mjs, g_n.mjs, g_10.mjs, g_h.mjs (peta). Contoh: `node g_d.mjs hn 360x640`
 Persediaan: lib.mjs cari dist.html di /home/claude/main (buat symlink ke folder main/) dan three@0.160.0 serta playwright dalam node_modules tempat skrip dijalankan. Salin *.mjs dan k2.py ke folder kerja lain supaya gambar ujian tak masuk repo.
 
-Tambahan: g_ut.mjs (main page), g_cr.mjs 0|1|2 (cerita), g_lg.mjs (lagu), g_bo.mjs dengan TH=1..5, semua.mjs (buka 64 game). Env HT=fail html. Skrip lama yang tunggu `#home.d3` mesti panggil EK.show('home') dulu sebab main page dibuka dulu.
+Tambahan: g_ut.mjs (main page), g_cr.mjs 0|1|2 (cerita), g_lg.mjs (lagu), g_bo.mjs dengan TH=1..5, semua.mjs (buka 69 game). Env HT=fail html. Skrip lama yang tunggu `#home.d3` mesti panggil EK.show('home') dulu sebab main page dibuka dulu.
 
 ## Belum selesai
 - Cerita belum ada suara pencerita (perlu kredit vidIQ, tanya Ikhwan dulu)
@@ -118,3 +118,45 @@ Tambahan: g_ut.mjs (main page), g_cr.mjs 0|1|2 (cerita), g_lg.mjs (lagu), g_bo.m
 
 ## Dance Brazil (watak.js)
 - `POSE.brazil` + `BZ` (sudut tangan, susunan langkah). `lutut()` membengkokkan verteks kaki di pinggul, lutut dan buku lali; hanya jalan bila pose ada `dl`, dan kaki pulih bila tukar pose. Baju labuh guna gerak kaki yang dikecilkan.
+
+## Wira Bomba (bomba.js, id bm, Darjah 3)
+- 5 misi: padam api rumah, selamatkan kucing, tangga tinggi (sifir 3), tangkap ular, kebakaran pasar. Tahan butang SEMBUR (kelas `smb`) atau kekunci F; tangki diisi semula di pili bomba. Belum ada suara sendiri.
+- `pakai` dalam pilihan dunia (dunia.js) menukar baju watak pemain untuk satu game. `EK.noise` kini boleh dipakai fail lain.
+- Uji: `TH=1..5 node g_d.mjs bm 780x360`.
+
+## Keluar game dan arah skrin
+- Pepijat 27 Dis: lepas tamat game melintang, skrin "Tegakkan telefon" menutup menu dan butangnya tak berfungsi, sebab `show()` dalaman core.js tak lalu pembungkus landskap.js. Kini landskap.js membaca skrin sebenar (`semak` memanggil `ikut`), dan skrin dalam `MENU` tak pernah ditutup.
+- Uji: `HT=<html> node g_arah.mjs`.
+
+## Versi demo
+- demo.json: `game` (id yang boleh dimain), `cerita`, `worksheet`, `tapak` (domain yang dibenarkan; kosong = mana-mana). Kemudian `python3 demo.py` (perlu terser) menghasilkan demo.html, yang tak dicommit.
+- Kod game di luar senarai tidak dimasukkan langsung. Skrip akan beri AMARAN kalau ada kod game yang terpaksa ikut.
+- demo.js: halang klik kanan, simpan, salin dan lihat kod. Ini hanya menyusahkan orang; kod dalam browser tak boleh dilindungi 100%.
+- Senarai sekarang hanya contoh. Ikhwan akan beri senarai sebenar.
+- Uji: `HT=demo.html node g_demo.mjs`.
+- netlify.toml masih menaikkan game penuh (laman.html), bukan demo.
+
+## Empat game misi (misi.js, gaung.js, kandang.js, najis.js, murni.js)
+- `misi.js` ialah kerangka bersama: `EK.misi` (soal, papan, pergi, zon, tamat), `EK.ternak`, `EK.anjing`, `EK.babi`, `EK.satu`. Mesti dimuat sebelum bomba.js dan empat fail lain. Guna semula untuk game misi baru.
+- `gg` Panjat Gaung (Darjah 4), 5 gaung: tambah, tolak, darab, bahagi, campur. Betul naik satu langkah, salah gelongsor dua langkah.
+- `kd` Kemas Kandang (Darjah 1): mesin rumput, bina kandang, susun haiwan, kolam ikan.
+- `nj` Asing Najis (Darjah 4): kutip haiwan (anjing dan babi tak boleh disentuh), kutip najis, sertu kasut, bersihkan surau. Ikut mazhab Syafi'i; kandungan BELUM disemak ustaz atau guru.
+- `nn` Nilai Murni (Darjah 1): lintas jalan, buku cikgu, barang tercicir, kongsi bekal. Jangan guna id `nm` untuk game, sudah dipakai elemen DOM.
+- Belum ada suara sendiri, guna klip umum. Belum diuji pada phone sebenar.
+- Uji: `HT=dist.html TH=n node g_d.mjs <id> 780x360 105 9`.
+
+## Butang berkilat dan ikon khas
+- `kilat.css`: gaya semua butang, ikut `.butang-kilat` dalam repo laporan-pegawai-bertugas (`resources/css/app.css`). build.py dan demo.py masukkan di tempat `/*KILAT*/`, selepas gaya lain. Warna guna `--q1 --q2 --q3 --qb`. Butang baru: guna kelas sedia ada (`go`, `alt`, `ic`, `opts`), kilat masuk sendiri.
+- `ikon-gambar/<id>.webp`: gambar ikon daripada ikhwan (kr, bs, po). ikon.py guna gambar ini ganti foto model. Buang bingkai putih dan latar hitam sebelum simpan.
+
+## Prestasi telefon (28 Dis, aduan lag di iPhone)
+Diukur dengan emulasi telefon sahaja, belum pada iPhone sebenar. Ukur semula: `MB=1 HT=dist.html node g_ukur.mjs <id game>`.
+- `w3.js`: `HP` (pointer:coarse) = mod telefon. Bahan ringan (`G.ringan` dalam gaya.js), bayang dilukis selang satu bingkai.
+- Mutu automatik `TJ=[2,2,1.75,1.5,1.25]`: langkah pertama buang kesan sahaja, ketajaman kekal. Jangan turun bawah 1.25. Tahap disimpan dalam localStorage `edukids-mutu` dan dicuba setahap lebih baik pada bukaan seterusnya.
+- Memori GPU dibuang kecuali 3 tempat terakhir. Adegan lama dimuat semula sendiri bila dibuka. Audio dinyahkod disimpan 4 fail terakhir sahaja.
+- Pulau darjah pada peta dibina bila perlu (`EK.home.semua()` bina semua, untuk penjana ikon).
+- Kad main page ialah gambar siap (`kad.js`). Model kad berubah = jalankan `g_kad.mjs`.
+- dt bingkai pertama pernah negatif dan membuat watak terbang pada peranti perlahan; kekalkan `Math.max(0, …)`.
+
+## Ikon gambar Darjah 1
+Gambar asal dalam `ikon-gambar/<id>.webp`, kemudian `ikon.py` jana `ikon.js` (senarai `EK.IKONG` = ikon yang sudah ada bingkai sendiri). Cari Barang (cb) belum ada gambar.

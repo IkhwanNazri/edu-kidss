@@ -1,5 +1,5 @@
 import {chromium} from 'playwright';import fs from 'fs';
-export const boot=async(w,h,save={},opt={})=>{const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});const p=await b.newPage({viewport:{width:w,height:h}});
+export const boot=async(w,h,save={},opt={})=>{const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});const p=await b.newPage({viewport:{width:w,height:h},...(process.env.MB?{isMobile:true,hasTouch:true}:{})});
 p.on('pageerror',e=>console.log('ERR',e.message,e.stack?.split('\n').slice(1,4).join('|')));p.on('console',m=>['error','warning'].includes(m.type())&&!/ERR_FAILED|GPU stall|swiftshader|GL Driver/i.test(m.text())&&(globalThis.nc=(globalThis.nc||0)+1)<6&&console.log('C',m.text().slice(0,400)));
 await p.route(/^https:/,r=>r.request().url().includes('three.min')?r.fulfill({contentType:'text/javascript',body:fs.readFileSync('node_modules/three/build/three.min.js')}):r.abort());
 await p.addInitScript(s=>localStorage.getItem('edukids-main-1')||localStorage.setItem('edukids-main-1',s),JSON.stringify({name:'Ikhwan',credit:300,...(process.env.WK?{wk:+process.env.WK}:{}),...save}));
